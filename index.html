@@ -762,6 +762,19 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   .hero-head{gap:14px}
 }
 
+
+/* Центрирование орденов строго над колодкой планок */
+.card-awards{display:inline-flex;flex-direction:column;align-items:center;margin-top:10px;max-width:100%}
+.lead .card-awards{margin-top:14px}
+.card-awards .ords{margin-top:0;justify-content:center}
+.card-awards .card-rack{margin-top:0}
+.card-awards .ords+.card-rack{margin-top:7px}
+@media (max-width:700px){
+  .card-awards{margin-top:8px}
+  .lead .card-awards{margin-top:10px}
+  .card-awards .ords+.card-rack{margin-top:5px}
+}
+
 </style>
 </head>
 <body>
@@ -1893,10 +1906,12 @@ function awardOrderLabel(meta) {
 function ribs(p) {
   const list = personAwards(p);
   const ords = list.filter(a => a.v), bars = list.filter(a => !a.v);
+  if (!ords.length && !bars.length) return "";
+  const ordsHTML = ords.length ? `<div class="ords">${ords.map(order).join("")}</div>` : "";
   const rackHTML = bars.length
     ? `<div class="card-rack" aria-label="Орденская колодка">${chunkRackRows(bars, 6).map(row => `<div class="rack-row">${row.map(ribbonFlat).join("")}</div>`).join("")}</div>`
     : "";
-  return (ords.length ? `<div class="ords">${ords.map(order).join("")}</div>` : "") + rackHTML;
+  return `<div class="card-awards">${ordsHTML}${rackHTML}</div>`;
 }
 
 function isGeneralRank(rank) {
