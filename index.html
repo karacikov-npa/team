@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5e0a18">
+<title>Karacikov Team — Руководство</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=PT+Serif:wght@400;700&display=swap">
+<style>
+:root{--bg:#f6f1ee;--card:#fff;--ink:#241a1c;--muted:#7a6c70;--line:#eadcd9;--red:#a50f28;--gold:#b8892b;--shadow:0 12px 30px rgba(60,10,20,.09);
+--serif:"PT Serif",Georgia,serif;--sans:"Manrope",system-ui,Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--shadow:0 12px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--shadow:0 12px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.hero{background:radial-gradient(120% 140% at 85% 0,#8d1228 0,#5e0a18 55%,#3a0610 100%);color:#fff;padding:56px 0 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,transparent,#e3c46d 20%,#b8892b 50%,#e3c46d 80%,transparent)}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px}
+h1{font:700 clamp(40px,7vw,70px)/1 var(--serif);margin:0 0 16px;letter-spacing:-.02em}
+.hero p{max-width:480px;margin:0;color:rgba(255,255,255,.8);line-height:1.65}
+h2{font:700 26px var(--serif);margin:0}
+.sec{margin-top:44px}.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sec-h span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{display:flex;align-items:center;gap:14px;min-width:0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:box-shadow .2s,border-color .2s}
+.card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.ava{flex:0 0 46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:end center;background:linear-gradient(145deg,#a50f28,#5e0a18);box-shadow:inset 0 0 0 2px rgba(243,217,139,.6)}.ava svg{display:block;width:100%;height:100%}
+.info{flex:1;min-width:0}
+.info h3{margin:0;font:700 16px var(--serif)}
+.role{margin-top:4px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.rank{margin-top:6px;font-size:12px;font-weight:800;color:var(--red)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rank{color:#e9a0ab}}
+:root[data-theme="dark"] .rank{color:#e9a0ab}
+.pg{flex:0 0 auto;width:104px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
+.lead{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:26px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#5e0a18,#8d1228);border:1px solid #c9a24a;box-shadow:var(--shadow)}
+.lead .ava{width:68px;height:68px;flex-basis:68px}
+.lead h3{font:700 26px var(--serif);margin:0}.lead .role{color:rgba(255,255,255,.75);font-size:14px}.lead .rank{color:#f3d98b!important;font-size:14px}
+.lead .pg{width:190px}
+.empty{display:none;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
+@media (max-width:700px){.grid{grid-template-columns:1fr}.lead{grid-template-columns:auto 1fr}.lead .pg{grid-column:1/-1;justify-self:start;width:170px}.sec-h span{display:none}.pg{width:92px}}
+
+
+/* крупнее + карточка человека + награды */
+body{font-size:16px}.wrap{width:min(1200px,calc(100% - 32px))}
+h1{font-size:clamp(46px,8vw,84px)}.hero p{font-size:18px;max-width:560px}
+h2{font-size:30px}.sec{margin-top:52px}.sec-h span{font-size:14px}.grid{gap:18px}
+.card{padding:22px;gap:18px;cursor:pointer}.card:focus-visible,.lead:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ava{flex:0 0 60px;width:60px;height:60px}
+.info h3{font-size:20px}.role{font-size:14.5px;margin-top:5px}.rank{font-size:14px}
+.pg{width:132px}
+.lead{padding:32px;gap:28px;cursor:pointer}.lead .ava{width:88px;height:88px;flex-basis:88px}.lead h3{font-size:34px}.lead .role{font-size:17px}.lead .rank{font-size:17px}.lead .pg{width:240px}.lead .rb{width:54px;height:19px}.od{width:30px;height:41px;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}.lead .od{width:36px;height:49px}.ribs{align-items:center}
+.ribs{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}.rb{width:42px;height:15px;display:block;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.35),0 0 0 .5px rgba(0,0,0,.25)}
+@media (max-width:700px){.pg{width:106px}.lead .pg{width:190px}.card{padding:16px;gap:14px}.ava{flex-basis:50px;width:50px;height:50px}.info h3{font-size:18px}.lead{padding:22px}.lead h3{font-size:26px}.lead .ava{width:72px;height:72px;flex-basis:72px}}
+.sheet{position:relative}.sheet.pm{width:min(720px,100%)}
+.x{position:absolute;top:12px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 24px/1 var(--sans);cursor:pointer}
+.x:hover{border-color:var(--gold)}.x:focus-visible{outline:2px solid var(--gold)}
+.pbody{overflow:auto;padding:28px;overscroll-behavior:contain}
+.ph{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-right:34px}.ph .ava{width:76px;height:76px;flex-basis:76px}.ph .pt{flex:1;min-width:180px}.ph h2{font-size:28px;margin:0}.ph .pg{width:150px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.stat b{display:block;font:700 34px var(--serif);color:var(--red)}.stat span{font-size:13px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stat b{color:#e9a0ab}}
+:root[data-theme="dark"] .stat b{color:#e9a0ab}
+.sheet.pm h3{font:700 18px var(--serif);margin:26px 0 10px}.duty{margin:0;line-height:1.65;white-space:pre-line}.mut{color:var(--muted)}
+.aw{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.aw .rb{width:76px;height:27px;flex:0 0 auto;margin-top:3px}.aw p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:600 13px var(--sans)}
+.chip small{color:var(--muted);font-weight:600}button.chip{cursor:pointer}button.chip:hover{border-color:var(--gold)}
+.cx{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0 0 0 2px}.cx:hover{color:#d3364d}
+@media (max-width:700px){.stats{gap:8px}.stat{padding:12px 6px}.stat b{font-size:26px}.pbody{padding:20px}}
+.adm-link{margin-top:14px;background:none;border:0;color:var(--muted);opacity:.35;font:600 11px var(--sans);cursor:pointer;padding:6px}
+.adm-link:hover,.adm-link:focus-visible{opacity:.9}
+[hidden]{display:none!important}
+.ords{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:flex-end}.ords+.ribs{margin-top:10px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(18,8,10,.62);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px))}
+.sheet{width:min(1120px,100%);height:min(880px,100%);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.sheet.small{width:min(400px,100%);height:auto}.sheet.pm{height:auto;max-height:100%}
+.sheet h2{font:700 22px var(--serif);margin:0}.sheet h3{font:700 17px var(--serif);margin:0}
+.sheet input,.sheet textarea,.sheet select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:600 14px var(--sans);transition:border-color .15s,box-shadow .15s}
+.sheet input:focus,.sheet textarea:focus,.sheet select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,137,43,.22)}
+.sheet textarea{resize:vertical;line-height:1.5}
+.sheet label{display:block;margin-top:14px;font-size:12px;font-weight:700;color:var(--muted)}.sheet label input,.sheet label textarea,.sheet label select{margin-top:6px}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:700 13px var(--sans);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--gold)}.btn:focus-visible,.ib:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.pi:focus-visible,.subtabs button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}.btn.pri:hover{filter:brightness(1.1)}
+.gate{padding:28px}.hint{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 16px}.row{display:flex;gap:10px;margin-top:16px}.err{color:#d3364d;font-size:13px;min-height:18px;margin-top:8px}
+.eh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:var(--card);border-bottom:1px solid var(--line)}
+.ehb{display:flex;gap:8px}.status{margin-top:3px;font-size:12px;color:var(--muted);min-height:16px}
+.status.dirty{color:#b9831a}.status.dirty::before,.status.ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px}.status.ok{color:#2f8f5b}
+#editor:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
+.tabs{display:flex;gap:2px;padding:0 18px;background:var(--card);border-bottom:1px solid var(--line);overflow:auto}
+.tabs button{border:0;background:none;padding:12px 16px;font:700 14px var(--sans);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}.n{color:var(--muted);font:600 12px var(--sans);margin-left:4px}
+.tp{flex:1;min-height:0}
+#tp-people:not([hidden]){display:grid;grid-template-columns:300px 1fr}
+#tp-awards:not([hidden]),#tp-site:not([hidden]){display:flex;flex-direction:column}
+.side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--card)}
+.sh{display:flex;gap:8px;padding:12px}.sh input{min-width:0}
+.plist{overflow:auto;padding:0 8px 10px;flex:1;overscroll-behavior:contain}
+.pi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);cursor:pointer;margin-bottom:2px;font-family:var(--sans)}
+.pi:hover{background:var(--bg)}.pi.sel{background:var(--bg);border-color:var(--gold)}
+.pi .ava{flex:0 0 38px;width:38px;height:38px}.pn{display:flex;flex-direction:column;min-width:0;flex:1}
+.pn b{font:700 14px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc{font:700 12px var(--sans);color:var(--gold)}
+.pane{overflow:auto;padding:20px 24px;min-width:0;overscroll-behavior:contain}
+.ph2{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ph2 .pv .pg{width:104px}.pt2{flex:1;min-width:160px}.pt2 h3{font-size:22px}
+.subtabs{display:flex;gap:4px;margin:18px 0 6px;border-bottom:1px solid var(--line)}
+.subtabs button{border:0;background:none;padding:10px 14px;font:700 14px var(--sans);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+.subtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.r1{display:grid;grid-template-columns:1fr 1fr;gap:12px}.r3{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--muted);padding:7px 12px;border-radius:8px;font:700 12px var(--sans);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--red);color:#fff}
+.acts{margin-left:auto;display:flex;gap:6px}
+.ib{min-width:36px;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px var(--sans);cursor:pointer}
+.ib:hover{border-color:var(--gold)}.ib.del:hover,.ib.sure{background:#b3142b;border-color:#b3142b;color:#fff}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);margin:16px 0 8px}.lbl b{color:var(--ink)}
+.ordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.stick{position:sticky;top:-20px;z-index:2;margin:18px -24px 8px;padding:6px 24px 10px;background:var(--bg);border-bottom:1px solid var(--line)}.stick .lbl{margin-top:8px}
+.only{display:flex!important;align-items:center;gap:8px;margin:0!important;white-space:nowrap}.sheet .only input{width:18px;height:18px;margin:0;accent-color:var(--red)}
+.sheet label.ck{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);border:1px solid transparent}
+.ck:hover{background:var(--card)}.ck.on{background:rgba(165,15,40,.08);border-color:rgba(165,15,40,.25)}.ck.hide{display:none!important}
+.ordgrid .ck{background:var(--card);border-color:var(--line)}.ordgrid .ck.on{background:rgba(165,15,40,.08);border-color:rgba(165,15,40,.35)}
+.sheet .ck input{width:18px;height:18px;padding:0;margin:0;flex:0 0 auto;accent-color:var(--red)}
+.ck .rb{width:42px;height:15px;flex:0 0 auto}.ck .od{width:24px;height:32px;flex:0 0 auto}.ordgrid .ck .od{width:30px;height:40px}
+.ah{display:flex;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--card)}.ah input{max-width:320px}
+.eb{overflow:auto;flex:1;padding:16px 22px 22px;overscroll-behavior:contain}
+.sec3{margin:8px 0 12px!important}.sec3:not(:first-child){margin-top:24px!important}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.box label input,.box label textarea{background:var(--bg)}
+.er{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.er:focus-within{border-color:var(--gold)}.f{display:grid;gap:8px;min-width:0}.f input,.f select{background:var(--bg)}
+.apv{display:grid;place-items:center}.apv .rb{width:84px;height:31px}.apv .od{width:56px;height:76px}
+.sheet input[type=color]{width:46px;height:38px;padding:3px;cursor:pointer}.clr{display:flex!important;align-items:center;gap:8px;margin:0!important}
+.pv{display:grid;place-items:center}
+@media (max-width:800px){#tp-people:not([hidden]){grid-template-columns:1fr;grid-template-rows:minmax(120px,32%) 1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.pane{padding:16px}.stick{margin:18px -16px 8px;padding:6px 16px 10px}.r1{grid-template-columns:1fr}.eh{padding:12px 14px}.tabs{padding:0 8px}.er{grid-template-columns:76px 1fr;gap:12px}.apv .rb{width:70px;height:26px}.ph2 .pv .pg{width:84px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a0"/><stop offset=".35" stop-color="#d9ac45"/><stop offset=".7" stop-color="#b98a2a"/><stop offset="1" stop-color="#8a6416"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd3da"/><stop offset="1" stop-color="#8f959f"/></linearGradient>
+<radialGradient id="btn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff2b8"/><stop offset=".6" stop-color="#d1a23c"/><stop offset="1" stop-color="#7d5a12"/></radialGradient>
+<pattern id="zig" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L3 0L6 6" fill="none" stroke="#6b4a08" stroke-opacity=".38" stroke-width="1"/></pattern>
+<clipPath id="shape"><path d="M3 6Q3 4 5 4H112L142 21V39L112 56H5Q3 56 3 54Z"/></clipPath>
+<linearGradient id="slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8593"/><stop offset=".4" stop-color="#4d5762"/><stop offset="1" stop-color="#2b3138"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="rbsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".42" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+<pattern id="rbtex" width="1.1" height="11" patternUnits="userSpaceOnUse"><rect width=".45" height="11" fill="#fff" opacity=".16"/></pattern>
+<clipPath id="rbclip"><rect width="30" height="11" rx="1.3"/></clipPath>
+<clipPath id="odblk"><path d="M6 0H34V11L20 15.6L6 11Z"/></clipPath>
+</defs></svg>
+
+<header class="hero"><div class="wrap">
+<div><h1 id="ttl">Karacikov Team</h1><p id="sub">Руководящий состав команды: глава, старшие заместители и ответственные за основные направления.</p></div>
+</div></header>
+
+<main class="wrap">
+<section class="sec" id="s1"><div class="sec-h"><h2>Глава команды</h2></div><div id="lead"></div></section>
+<section class="sec" id="s2"><div class="sec-h"><h2>Старший руководящий состав</h2><span>Старшие заместители и ключевые помощники</span></div><div class="grid" id="sen"></div></section>
+<section class="sec"><div class="sec-h"><h2>Заместители и направления</h2><span>Ответственные за ключевые подразделения</span></div><div class="grid" id="dep"></div><div class="empty" id="emp">Ничего не найдено. Измените запрос.</div></section>
+</main>
+<footer class="wrap"><strong>Karacikov Team</strong> — руководящий состав<br><button class="adm-link" id="admBtn" type="button">Админ-раздел</button></footer>
+<div class="modal" id="modal" hidden><div class="sheet small" id="sheet" role="dialog" aria-modal="true" aria-label="Админ-раздел">
+<div id="gate" class="gate"><h2>Админ-раздел</h2><p class="hint">Введите код доступа, чтобы изменить состав и оформление.</p>
+<input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="Код" aria-label="Код доступа"><div class="err" id="err" role="alert"></div>
+<div class="row"><button class="btn pri" id="enter" type="button">Войти</button><button class="btn" data-close type="button">Отмена</button></div></div>
+<div id="editor" hidden>
+<header class="eh"><div><h2>Админ-раздел</h2><div class="status" id="status" role="status"></div></div>
+<div class="ehb"><button class="btn" id="closeEd" type="button">Закрыть</button><button class="btn pri" id="save" type="button">Сохранить</button></div></header>
+<nav class="tabs" role="tablist"><button type="button" role="tab" data-tab="people" aria-selected="true">Люди <span class="n" id="eN"></span></button><button type="button" role="tab" data-tab="awards" aria-selected="false">Каталог наград <span class="n" id="aN"></span></button><button type="button" role="tab" data-tab="site" aria-selected="false">Сайт</button></nav>
+<div class="tp" id="tp-people"><aside class="side"><div class="sh"><input id="eFilter" type="search" placeholder="Найти человека" aria-label="Найти человека"><button class="btn pri" id="add" type="button">+ Добавить</button></div><div class="plist" id="plist"></div></aside><section class="pane" id="pedit"></section></div>
+<div class="tp" id="tp-awards" hidden><div class="ah"><input id="awFilter" type="search" placeholder="Найти награду" aria-label="Найти награду"><button class="btn pri" id="addAw" type="button">+ Добавить награду</button></div><div class="eb" id="awards"></div></div>
+<div class="tp" id="tp-site" hidden><div class="eb"><section class="box"><h3>Шапка сайта</h3><label>Заголовок<input id="eTitle"></label><label>Описание<textarea id="eSub" rows="3"></textarea></label></section></div></div>
+</div></div></div>
+<div class="modal" id="pmodal" hidden><div class="sheet pm" role="dialog" aria-modal="true" aria-label="Информация о человеке"><button class="x" id="pclose" type="button" aria-label="Закрыть">×</button><div class="pbody" id="pbody"></div></div></div>
+
+<script>
+const DEFAULT_PEOPLE=[
+  {"id": "p1", "r": "Глава", "k": "Генерал-Полковник КК", "n": "Тимоша Карасиков", "g": "m", "L": 1, "w": "Возглавляет команду и определяет стратегию её развития. Утверждает ключевые решения, ставит задачи заместителям и отвечает за итоговый результат работы всех направлений.", "t": 150, "z": 15},
+  {"id": "p2", "r": "Старший заместитель", "k": "Генерал-Майор КК", "n": "Евгения Кузнецова", "g": "f", "S": 1, "w": "Первый заместитель главы. Координирует творческие направления: музыкальное, кинематографическое и медиа, следит за сроками и качеством и замещает главу в его отсутствие.", "t": 420, "z": 3},
+  {"id": "p3", "r": "Старший заместитель", "k": "Полковник КК", "n": "Елизавета Хорошева", "g": "f", "S": 1, "w": "Старший заместитель по кадровым, образовательным и спортивным вопросам. Курирует набор, обучение и развитие личного состава, организует аттестации и подготовку новичков.", "t": 380, "z": 3},
+  {"id": "p4", "r": "Ассистент", "k": "Подполковник КК", "n": "Эмилия Элизарова", "g": "f", "S": 1, "w": "Помощник главы: ведёт его график и документы, готовит встречи и отчёты, передаёт поручения и следит за их исполнением. Курирует организационную работу, личные обращения и обратную связь.", "t": 60, "z": 3},
+  {"id": "p5", "r": "Заместитель по контролю качества", "k": "Полковник КК", "n": "Никита Сальников", "g": "m", "S": 1, "w": "Отвечает за контроль качества во всей команде: проверяет выполнение задач, разбирает жалобы и ошибки, вводит стандарты работы. Курирует IT, игровое направление и дела Apple.", "t": 310, "z": 3},
+  {"id": "p6", "r": "Заместитель по музыкальному направлению", "k": "Полковник КК", "n": "Ирина Бакина", "g": "f", "w": "Руководит музыкальным направлением: организует проекты, концерты и записи, подбирает исполнителей и следит за качеством звука и материалов.", "t": 260, "z": 3},
+  {"id": "p7", "r": "Заместитель по кинематографическому направлению", "k": "Полковник КК", "n": "Валерия Ткачева", "g": "f", "w": "Руководит кинематографическим направлением: планирует съёмки и монтаж, распределяет роли и выпускает видео- и киноматериалы команды.", "t": 240, "z": 3},
+  {"id": "p8", "r": "Заместитель по медиа направлению", "k": "Полковник КК", "n": "Виталина Лустина", "g": "f", "w": "Отвечает за медиа: ведёт официальные страницы и публикации, готовит новости и анонсы, следит за единым стилем и репутацией команды.", "t": 330, "z": 3},
+  {"id": "p9", "r": "Заместитель по кадровому направлению", "k": "Полковник КК", "n": "Дарина Юсупова", "g": "f", "w": "Занимается кадровой работой: приём и перевод сотрудников, учёт личного состава, присвоение званий и ведение личных дел.", "t": 280, "z": 3},
+  {"id": "p10", "r": "Заместитель по отделу маркетплейса", "k": "Полковник КК", "n": "Юлия Долгова", "g": "f", "w": "Руководит отделом маркетплейса: организует работу площадки, контролирует каталог, заказы и цены, обрабатывает обращения покупателей и продавцов.", "t": 350, "z": 3},
+  {"id": "p11", "r": "Заместитель по собственной безопасности", "k": "Генерал-Майор КК", "n": "Олег Боров", "g": "m", "w": "Отвечает за собственную безопасность: проверяет соблюдение правил внутри команды, разбирает нарушения и злоупотребления, защищает команду от внутренних и внешних угроз.", "t": 450, "z": 3},
+  {"id": "p12", "r": "Заместитель по управлению делами города", "k": "Полковник КК", "n": "Анна Панина", "g": "f", "w": "Занимается управлением делами города: взаимодействует с городскими службами, организует работу объектов и мероприятий, решает организационные и бытовые вопросы.", "t": 480, "z": 3},
+  {"id": "p13", "r": "Заместитель по делам ФСБ", "k": "Полковник КК", "n": "Максим Федотов", "g": "m", "w": "Курирует дела ФСБ в команде: организует взаимодействие профильных подразделений, ведёт служебную документацию и контролирует исполнение поручений.", "t": 560, "z": 3},
+  {"id": "p14", "r": "Заместитель по IT направлению", "k": "Полковник КК", "n": "Виктор Вермеенко", "g": "m", "w": "Отвечает за IT: сайты и серверы, боты и сервисы команды, доступы и резервные копии. Решает технические проблемы и внедряет новые инструменты.", "t": 380, "z": 3},
+  {"id": "p15", "r": "Заместитель по игровому направлению", "k": "Полковник КК", "n": "Валентин Французов", "g": "m", "w": "Руководит игровым направлением: организует игры и турниры, ведёт правила и расписание, следит за честной игрой и активностью участников.", "t": 300, "z": 3},
+  {"id": "p16", "r": "Заместитель по образовательному направлению", "k": "Полковник КК", "n": "Александра Холбоева", "g": "f", "w": "Руководит образовательным направлением: готовит обучающие материалы, проводит занятия и экзамены, помогает новичкам освоиться.", "t": 420, "z": 3},
+  {"id": "p17", "r": "Заместитель по спортивному направлению", "k": "Полковник КК", "n": "Денис Рысев", "g": "m", "w": "Руководит спортивным направлением: организует соревнования и тренировки, ведёт зачёты и рейтинги, поддерживает физическую подготовку личного состава.", "t": 340, "z": 3},
+  {"id": "p18", "r": "Заместитель по личному направлению", "k": "Подполковник КК", "n": "Ева Курякина", "g": "f", "w": "Занимается личным направлением: принимает личные обращения сотрудников, помогает в индивидуальных вопросах и сопровождает особые поручения руководства.", "t": 120, "z": 3},
+  {"id": "p19", "r": "Заместитель по управлению бизнесами", "k": "Полковник КК", "n": "Ольга Краснова", "g": "f", "w": "Управляет бизнесами команды: следит за их работой и прибылью, назначает ответственных, утверждает планы развития и отчётность.", "t": 430, "z": 3},
+  {"id": "p20", "r": "Заместитель по авиационному направлению", "k": "Полковник КК", "n": "Алёна Ольхова", "g": "f", "w": "Руководит авиационным направлением: организует рейсы и обслуживание, ведёт расписание, контролирует безопасность и подготовку экипажей.", "t": 360, "z": 3},
+  {"id": "p21", "r": "Заместитель по железнодорожному направлению", "k": "Полковник КК", "n": "Алина Брускова", "g": "f", "w": "Руководит железнодорожным направлением: составляет расписание движения, организует работу станций и составов, следит за порядком и безопасностью перевозок.", "t": 330, "z": 3},
+  {"id": "p22", "r": "Заместитель по делам Артека", "k": "Полковник КК", "n": "Константин Федоренко", "g": "m", "w": "Занимается делами Артека: организует смены и программы, работу вожатых и мероприятий, взаимодействие с участниками и их родителями.", "t": 270, "z": 3},
+  {"id": "p23", "r": "Заместитель по организационному направлению", "k": "Полковник КК", "n": "Кристина Кондрашова", "g": "f", "w": "Отвечает за организационное направление: планирует и проводит собрания и мероприятия, распределяет задачи между отделами, ведёт календарь команды.", "t": 290, "z": 3},
+  {"id": "p24", "r": "Заместитель по делам бухгалтерии", "k": "Полковник КК", "n": "Алина Туманова", "g": "f", "w": "Ведёт бухгалтерию команды: учёт доходов и расходов, выплаты и бюджет, отчёты и проверка финансовых документов.", "t": 210, "z": 3},
+  {"id": "p25", "r": "Заместитель по делам Apple", "k": "Полковник КК", "n": "Мария Ливанова", "g": "f", "w": "Занимается делами Apple: курирует соответствующие проекты и устройства, их настройку и поддержку, обучает сотрудников работе с ними.", "t": 250, "z": 3},
+  {"id": "p26", "r": "Заместитель по политическим делам", "k": "Полковник КК", "n": "Владислав Даванков", "g": "m", "w": "Занимается политическими делами: ведёт переговоры и взаимодействие с другими организациями, готовит соглашения и официальные заявления.", "t": 200, "z": 3},
+  {"id": "p27", "r": "Заместитель по делам обратной связи", "k": "Полковник КК", "n": "Софья Лукьянова", "g": "f", "w": "Отвечает за обратную связь: принимает обращения, жалобы и предложения участников, анализирует их и добивается ответа и решения.", "t": 170, "z": 3},
+  {"id": "p28", "r": "Заместитель по военному направлению", "k": "Полковник КК", "n": "Матвей Мишустаков", "g": "m", "w": "Руководит военным направлением: организует подготовку и учения, ведёт учёт личного состава и снаряжения, отвечает за дисциплину и готовность подразделений.", "t": 500, "z": 3}
+];
+DEFAULT_PEOPLE.forEach((p,i)=>{p.id="p"+(i+1);if(p.L)p.a=["a1","a2","a3"]});
+let P=DEFAULT_PEOPLE.map(p=>({...p}));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function star(cx,cy,r){let p=[];for(let i=0;i<10;i++){const a=(i*36-90)*Math.PI/180,d=i%2?r*.382:r;p.push((cx+d*Math.cos(a)).toFixed(1)+","+(cy+d*Math.sin(a)).toFixed(1))}
+return `<polygon points="${p.join(" ")}" fill="url(#silver)" stroke="#6f7580" stroke-width=".7" stroke-linejoin="round"/>`}
+
+/* Генеральская вышитая звезда: гранёная, с золотой окантовкой и тенью */
+function gstar(cx,cy,r,edge,hi,lo){
+  const O=[],I=[];for(let i=0;i<5;i++){const a=(i*72-90)*Math.PI/180,b=a+Math.PI/5;O.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);I.push([cx+r*.382*Math.cos(b),cy+r*.382*Math.sin(b)])}
+  const P=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");let f="";
+  for(let i=0;i<5;i++){f+=`<polygon points="${P([[cx,cy],I[(i+4)%5],O[i]])}" fill="${hi||"#fbfcfe"}"/><polygon points="${P([[cx,cy],O[i],I[i]])}" fill="${lo||"#a3abb8"}"/>`}
+  const out=[];for(let i=0;i<5;i++)out.push(O[i],I[i]);
+  return `<g><polygon points="${P(out.map(p=>[p[0]+.8,p[1]+1.3]))}" fill="#3a2600" opacity=".35"/>${f}<polygon points="${P(out)}" fill="none" stroke="${edge||"#8f6a17"}" stroke-width="${edge?2.2:1.5}" stroke-linejoin="round"/></g>`}
+
+/* Расположение знаков различия — по Постановлению Правительства РФ № 835.
+   Продольная ось погона — горизонталь y=30, пуговица справа («выше» = ближе к пуговице),
+   «по бокам посередине между осью и краем» = ближе к боковым краям (y≈16 и y≈44).
+   Знаки сдвинуты к нижнему краю погона (влево), как на настоящих. */
+function board(rank){
+  const k=rank.toLocaleLowerCase("ru"),has=s=>k.includes(s);
+  let st="",gaps=0,gen=false,bars="";
+  const S=(xs,y,r)=>xs.map(x=>star(x,y,r)).join(""),G=(xs,y,r,e)=>xs.map(x=>gstar(x,y,r,e)).join("");
+  const bar=(x,w)=>`<rect x="${x-w/2}" y="3.5" width="${w}" height="53" fill="url(#silver)" stroke="#6f7580" stroke-width=".8"/><rect x="${x-w/2+1}" y="3.5" width="1.2" height="53" fill="#fff" opacity=".6"/>`;
+  if(has("генерал армии")||k.trim()==="генерал кк"||k.trim()==="генерал"){gen=1;st=gstar(66,30,21,"#b3142b")}
+  else if(has("генерал-полковник")){gen=1;st=G([32,62,92],30,12.5)}
+  else if(has("генерал-лейтенант")){gen=1;st=G([48,84],30,13)}
+  else if(has("генерал-майор")){gen=1;st=gstar(66,30,14)}
+  else if(has("подполковник")){gaps=2;st=S([46],16.5,10)+S([46],43.5,10)}
+  else if(has("полковник")){gaps=2;st=S([34],16.5,10)+S([34],43.5,10)+star(62,30,10)}
+  else if(has("майор")){gaps=2;st=star(50,30,9.6)}
+  else if(has("капитан")){gaps=1;st=S([30],15.5,6.5)+S([30],44.5,6.5)+S([52,72],30,6.5)}
+  else if(has("старший лейтенант")){gaps=1;st=S([34],15.5,6.5)+S([34],44.5,6.5)+star(62,30,6.5)}
+  else if(has("младший лейтенант")){gaps=1;st=star(50,30,6.5)}
+  else if(has("лейтенант")){gaps=1;st=S([44],15.5,6.5)+S([44],44.5,6.5)}
+  else if(has("старший прапорщик"))st=S([30,54,78],30,6.5);
+  else if(has("прапорщик"))st=S([36,62],30,6.5);
+  else if(has("старшина"))bars=`<rect x="14" y="20" width="88" height="20" fill="url(#silver)" stroke="#6f7580" stroke-width=".8"/><rect x="14" y="21" width="88" height="2" fill="#fff" opacity=".6"/>`;
+  else if(has("старший сержант"))bars=bar(50,20);
+  else if(has("младший сержант"))bars=bar(42,10)+bar(60,10);
+  else if(has("сержант"))bars=bar(36,10)+bar(52,10)+bar(68,10);
+  let stripes="";
+  if(gaps==2)stripes='<rect x="0" y="14" width="150" height="5" fill="#8f0f22"/><rect x="0" y="41" width="150" height="5" fill="#8f0f22"/><path d="M0 14H150M0 19H150M0 41H150M0 46H150" stroke="#5a0813" stroke-opacity=".45" stroke-width=".6"/>';
+  if(gaps==1)stripes='<rect x="0" y="27.5" width="150" height="5" fill="#8f0f22"/><path d="M0 27.5H150M0 32.5H150" stroke="#5a0813" stroke-opacity=".45" stroke-width=".6"/>';
+  const shape="M3 6Q3 4 5 4H112L142 21V39L112 56H5Q3 56 3 54Z";
+  const extra=gen?`<rect x="0" y="4" width="150" height="26" fill="url(#gloss)"/><rect width="150" height="60" fill="url(#zig)" opacity=".6"/>`:"";
+  const inner=gen?`<path d="M7 8.5Q7 7.5 8 7.5H110L136 22.5V37.5L110 52.5H8Q7 52.5 7 51.5Z" fill="none" stroke="#fff1b0" stroke-width=".9" opacity=".85"/><path d="M10 11H108L130 24" fill="none" stroke="#7a1020" stroke-opacity=".35" stroke-width=".6"/>`:"";
+  return `<svg class="pg" viewBox="0 0 150 60" role="img" aria-label="Погон: ${esc(rank)}">
+  <path d="${shape}" fill="url(#gold)"/>
+  <g clip-path="url(#shape)"><rect width="150" height="60" fill="url(#zig)"/>${extra}${stripes}<rect x="0" y="4" width="150" height="2" fill="#fff" fill-opacity=".3"/></g>
+  <path d="${shape}" fill="none" stroke="#7a1020" stroke-width="2.6" stroke-linejoin="round"/>${inner}
+  ${bars}${st}
+  <circle cx="126" cy="30" r="6.2" fill="url(#btn)" stroke="#6b4a08" stroke-width=".9"/>${star(126,30,3.6).replace('url(#silver)','#f6dc8c').replace('#6f7580','#6b4a08')}
+  </svg>`}
+
+const AV={
+m:'<svg viewBox="0 0 64 64"><path fill="#f3d98b" d="M9 64c1-15 10-23 23-23s22 8 23 23z"/><circle cx="32" cy="25" r="11" fill="#f3d98b"/><path fill="#c99a2e" d="M20.5 25c-1-11 5-17 12-17s13 6 11 17c-3-4-5-7-11-7s-8 3-12 7z"/></svg>',
+f:'<svg viewBox="0 0 64 64"><path fill="#c99a2e" d="M19 28c0-14 5-21 13-21s13 7 13 21v16H19z"/><path fill="#f3d98b" d="M9 64c1-15 10-23 23-23s22 8 23 23z"/><circle cx="32" cy="26" r="10.5" fill="#f3d98b"/><path fill="#c99a2e" d="M20 27c0-12 5-17 12-17s12 5 12 17c-4-5-7-9-12-9s-8 4-12 9z"/></svg>'};
+const ava=p=>`<div class="ava" aria-hidden="true">${AV[p.g==="f"?"f":"m"]}</div>`;
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const VER=5;
+const uid=()=>"x"+Math.random().toString(36).slice(2,8);
+const pl=(n,f)=>{const a=n%100,b=n%10;return a>10&&a<15?f[2]:b==1?f[0]:b>1&&b<5?f[1]:f[2]};
+const col=(x,d)=>/^#[0-9a-f]{6}$/i.test(x||"")?x:d;
+
+const ORDERS=[
+ {id:"o1",n:"Орден за заслуги перед Karacikov Team",d:"Высшая командная награда за выдающиеся заслуги перед Karacikov Team.",v:"z"},
+ {id:"o2",n:"Герой Российской Федерации",d:"Высшая степень отличия за героические поступки и выдающиеся заслуги.",v:"h"},
+ {id:"o3",n:"Орден Тимоши Карасикова",d:"Личный орден главы команды, вручается за исключительный вклад и особые заслуги.",v:"t"}];
+const DEFAULT_AWARDS=[...ORDERS,...[
+ ["За верную службу", "Вручается за добросовестную и безупречную службу в команде.", "#b3142b", "#f3d98b", "c"],
+ ["За отличие в службе", "За выдающиеся результаты и личный вклад в работу подразделения.", "#1f3a7a", "#ffffff", "c"],
+ ["За заслуги перед командой", "Высшая командная награда за особые заслуги.", "#2e6b3a", "#f3d98b", "c"],
+ ["За безупречную службу", "За длительную службу без взысканий.", "#6a2a7a", "#f3d98b", "c"],
+ ["За вклад в развитие команды", "За значимые идеи и решения, сделавшие команду сильнее.", "#0f5c6e", "#ffffff", "c"],
+ ["За личное мужество", "За решительные действия в сложной ситуации.", "#8a5a12", "#f6e7b4", "c"],
+ ["За образцовое выполнение задач", "За чёткую и своевременную работу по поручениям руководства.", "#222a35", "#e0b64a", "c"],
+ ["За инициативу и новаторство", "За предложения, которые изменили работу к лучшему.", "#c2410c", "#1f2937", "c"],
+ ["За многолетний добросовестный труд", "За стабильную работу на протяжении нескольких лет.", "#3b4a9a", "#f3d98b", "c"],
+ ["За лидерство", "За умение вести за собой и объединять людей.", "#7a1d3a", "#ffffff", "c"],
+ ["За укрепление дисциплины", "За наведение порядка и соблюдение правил в подразделении.", "#456b2a", "#ffffff", "c"],
+ ["За взаимовыручку", "За помощь коллегам в трудный момент.", "#14532d", "#f3d98b", "c"],
+ ["За организацию мероприятий", "За успешное проведение крупных событий команды.", "#5b2a86", "#ffffff", "c"],
+ ["За обучение личного состава", "За подготовку и рост новых сотрудников.", "#b3142b", "#f3d98b", "t"],
+ ["За развитие медиа-направления", "За вклад в публикации, новости и имидж команды.", "#1f3a7a", "#ffffff", "t"],
+ ["За вклад в музыкальное направление", "За музыкальные проекты и выступления.", "#2e6b3a", "#f3d98b", "t"],
+ ["За вклад в кинематографическое направление", "За съёмки, монтаж и выпуск материалов.", "#6a2a7a", "#f3d98b", "t"],
+ ["За техническое совершенствование", "За улучшение сайтов, ботов и инфраструктуры.", "#0f5c6e", "#ffffff", "t"],
+ ["За спортивные достижения", "За победы и организацию соревнований.", "#8a5a12", "#f6e7b4", "t"],
+ ["За образовательные инициативы", "За создание обучающих материалов и курсов.", "#222a35", "#e0b64a", "t"],
+ ["За безупречное ведение учёта", "За точность и аккуратность в отчётности.", "#c2410c", "#1f2937", "t"],
+ ["За кадровую работу", "За грамотный подбор и сопровождение сотрудников.", "#3b4a9a", "#f3d98b", "t"],
+ ["За развитие бизнес-направления", "За рост показателей и новые проекты.", "#7a1d3a", "#ffffff", "t"],
+ ["За надёжность", "Вручается тем, на кого всегда можно положиться.", "#456b2a", "#ffffff", "t"],
+ ["За оперативность", "За быстрое реагирование и решение вопросов.", "#14532d", "#f3d98b", "t"],
+ ["За стойкость", "За выдержку и упорство в достижении цели.", "#5b2a86", "#ffffff", "t"],
+ ["За профессионализм", "За высокий уровень мастерства в своей области.", "#b3142b", "#f3d98b", "e"],
+ ["За высокие результаты по итогам года", "Лучшим по итогам годовой оценки работы.", "#1f3a7a", "#ffffff", "e"],
+ ["За помощь новичкам", "За поддержку и быструю адаптацию новых сотрудников.", "#2e6b3a", "#f3d98b", "e"],
+ ["За наставничество", "За передачу опыта и воспитание смены.", "#6a2a7a", "#f3d98b", "e"],
+ ["За активное участие в жизни команды", "За постоянную вовлечённость и энергию.", "#0f5c6e", "#ffffff", "e"],
+ ["За честность и принципиальность", "За верность правилам и открытость в работе.", "#8a5a12", "#f6e7b4", "e"],
+ ["За усердие", "За старание и внимание к деталям.", "#222a35", "#e0b64a", "e"],
+ ["За командную работу", "За вклад в общий результат и умение сотрудничать.", "#c2410c", "#1f2937", "e"],
+ ["За вклад в безопасность", "За защиту команды и предотвращение нарушений.", "#3b4a9a", "#f3d98b", "e"],
+ ["За качество работы", "За стабильно высокий уровень выполнения задач.", "#7a1d3a", "#ffffff", "e"],
+ ["За творческий подход", "За оригинальные решения и находки.", "#456b2a", "#ffffff", "e"],
+ ["За дипломатичность", "За умение договариваться и снимать конфликты.", "#14532d", "#f3d98b", "e"],
+ ["За управленческое мастерство", "За эффективное руководство отделом.", "#5b2a86", "#ffffff", "e"],
+ ["За успешное завершение проекта", "За доведение сложного проекта до результата.", "#b3142b", "#f3d98b", "o"],
+ ["За отличную организацию работы отдела", "За порядок, ясные процессы и результат.", "#1f3a7a", "#ffffff", "o"],
+ ["За вклад в развитие города", "За улучшение городской инфраструктуры и жизни.", "#2e6b3a", "#f3d98b", "o"],
+ ["За обратную связь с участниками", "За внимательную работу с обращениями.", "#6a2a7a", "#f3d98b", "o"],
+ ["За улучшение процессов", "За упрощение и ускорение рабочих процедур.", "#0f5c6e", "#ffffff", "o"],
+ ["Юбилейная награда «1 год в команде»", "Вручается за первый год в команде.", "#8a5a12", "#f6e7b4", "o"],
+ ["Юбилейная награда «2 года в команде»", "Вручается за два года в команде.", "#222a35", "#e0b64a", "o"],
+ ["Юбилейная награда «3 года в команде»", "Вручается за три года в команде.", "#c2410c", "#1f2937", "o"],
+ ["Почётная грамота команды", "За заслуги, отмеченные руководством команды.", "#3b4a9a", "#f3d98b", "o"],
+ ["Знак отличия руководителя", "Вручается руководителям за выдающуюся работу.", "#7a1d3a", "#ffffff", "o"],
+ ["Высшая награда Karacikov Team", "Высшая награда команды, присуждается лично главой.", "#456b2a", "#ffffff", "o"],
+ ["За особый вклад в развитие Karacikov Team", "За значимый и долговременный вклад в рост команды.", "#0b6e4f", "#f6e7b4", "c"],
+ ["За выдающиеся организаторские способности", "За чёткую организацию сложных процессов.", "#9c1c1c", "#ffffff", "c"],
+ ["За мужество в трудной ситуации", "За твёрдость и решительность под давлением.", "#1a3c6e", "#f3d98b", "c"],
+ ["За безупречную дисциплину", "За неукоснительное соблюдение правил и приказов.", "#6b4423", "#f3d98b", "c"],
+ ["За высокие показатели в работе отдела", "Руководителям отделов за результаты по итогам периода.", "#4c1d95", "#f3d98b", "c"],
+ ["За подготовку молодых сотрудников", "За воспитание и рост новой смены.", "#0e7490", "#f3d98b", "c"],
+ ["За развитие партнёрских связей", "За налаженное сотрудничество с другими организациями.", "#a16207", "#ffffff", "c"],
+ ["За успехи в рекламе и продвижении", "За привлечение внимания и новых участников.", "#3f3f46", "#e0b64a", "c"],
+ ["За образцовое руководство подразделением", "За пример управления и результат подразделения.", "#be185d", "#f3d98b", "c"],
+ ["За вклад в создание контента", "За интересные и качественные материалы.", "#166534", "#ffffff", "c"],
+ ["За успешную реализацию крупного проекта", "За доведение масштабного проекта до конца.", "#1e40af", "#ef4444", "c"],
+ ["За улучшение условий службы", "За заботу о комфорте и удобстве личного состава.", "#7c2d12", "#fde68a", "c"],
+ ["За верность долгу", "За преданность задачам и товарищам.", "#334155", "#f87171", "c"],
+ ["За решение критических задач", "За оперативное устранение серьёзных проблем.", "#0b6e4f", "#f6e7b4", "t"],
+ ["За заслуги в обучении", "За передачу знаний и повышение уровня сотрудников.", "#9c1c1c", "#ffffff", "t"],
+ ["За вклад в развитие спорта", "За спортивные проекты и турниры.", "#1a3c6e", "#f3d98b", "t"],
+ ["За вклад в культурную жизнь команды", "За мероприятия, объединяющие людей.", "#6b4423", "#f3d98b", "t"],
+ ["За победу в соревновании", "Победителям внутренних и внешних состязаний.", "#4c1d95", "#f3d98b", "t"],
+ ["За призовое место в турнире", "За высокое место в турнирной таблице.", "#0e7490", "#f3d98b", "t"],
+ ["За вклад в маркетплейс", "За развитие площадки и работу с каталогом.", "#a16207", "#ffffff", "t"],
+ ["За вклад в развитие авиации", "За работу авиационного направления.", "#3f3f46", "#e0b64a", "t"],
+ ["За вклад в железнодорожное направление", "За порядок и развитие перевозок.", "#be185d", "#f3d98b", "t"],
+ ["За вклад в организацию детских смен", "За яркие и безопасные смены для участников.", "#166534", "#ffffff", "t"],
+ ["За точность и аккуратность", "За безошибочную работу с документами.", "#1e40af", "#ef4444", "t"],
+ ["За сохранение традиций команды", "За бережное отношение к истории и обычаям.", "#7c2d12", "#fde68a", "t"],
+ ["За вклад в единство команды", "За дружбу и сплочённость коллектива.", "#334155", "#f87171", "t"],
+ ["За личный пример", "За образцовое поведение и работу.", "#0b6e4f", "#f6e7b4", "e"],
+ ["За инициативу в решении сложных вопросов", "За смелые шаги там, где другие сомневались.", "#9c1c1c", "#ffffff", "e"],
+ ["За вклад в улучшение внутренних правил", "За разработку чётких и понятных правил.", "#1a3c6e", "#f3d98b", "e"],
+ ["За защиту интересов команды", "За отстаивание позиции команды.", "#6b4423", "#f3d98b", "e"],
+ ["За безупречную репутацию", "За долгие годы доброго имени.", "#4c1d95", "#f3d98b", "e"],
+ ["За аналитику и вдумчивость", "За глубокие разборы и верные выводы.", "#0e7490", "#f3d98b", "e"],
+ ["За вклад в финансовую устойчивость", "За грамотное управление бюджетом.", "#a16207", "#ffffff", "e"],
+ ["За вклад в техническую поддержку", "За быструю помощь участникам с техникой.", "#3f3f46", "#e0b64a", "e"],
+ ["За вклад в информационную безопасность", "За защиту данных и доступов.", "#be185d", "#f3d98b", "e"],
+ ["За работу с обращениями", "За внимание к вопросам и жалобам участников.", "#166534", "#ffffff", "e"],
+ ["За помощь в трудные времена", "За поддержку, оказанную вовремя.", "#1e40af", "#ef4444", "e"],
+ ["За заслуги в подготовке мероприятий", "За тщательную подготовку событий.", "#7c2d12", "#fde68a", "e"],
+ ["За преданность команде", "За долгую и искреннюю верность.", "#334155", "#f87171", "e"],
+ ["За отзывчивость", "За готовность прийти на помощь.", "#0b6e4f", "#f6e7b4", "o"],
+ ["За образовательные проекты", "За обучающие программы и методики.", "#9c1c1c", "#ffffff", "o"],
+ ["За безупречное исполнение приказов", "За точность и своевременность исполнения.", "#1a3c6e", "#f3d98b", "o"],
+ ["За талант руководителя", "За умение вдохновлять и вести людей.", "#6b4423", "#f3d98b", "o"],
+ ["За вклад в общие победы команды", "За участие в крупных командных успехах.", "#4c1d95", "#f3d98b", "o"],
+ ["Юбилейная награда «4 года в команде»", "Вручается за четыре года в команде.", "#0e7490", "#f3d98b", "o"],
+ ["Юбилейная награда «5 лет в команде»", "Вручается за пять лет в команде.", "#a16207", "#ffffff", "o"],
+ ["Памятный знак участника", "Памятный знак за участие в значимых событиях.", "#3f3f46", "#e0b64a", "o"],
+ ["Знак «Лучший сотрудник года»", "Присуждается лучшему сотруднику по итогам года.", "#be185d", "#f3d98b", "o"],
+ ["Знак «За безупречную работу отдела»", "Награда отделу с самыми стабильными результатами.", "#166534", "#ffffff", "o"],
+ ["Знак «Почётный ветеран команды»", "Вручается ветеранам команды за многолетнюю службу.", "#1e40af", "#ef4444", "o"]
+].map((x,i)=>({id:"a"+(i+1),n:x[0],d:x[1],c1:x[2],c2:x[3],s:x[4]}))];
+
+/* планка награды, как на форуме */
+function order(a){const v=a.v,G="url(#gold)",K="#6b4a08";
+  const bk=x=>`<g clip-path="url(#odblk)">${x}</g><path d="M6 .4H34V11L20 15.6 6 11Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".7"/>`;
+  const ring=`<circle cx="20" cy="17" r="2.3" fill="#e2b84e" stroke="#7a5410" stroke-width=".7"/>`;
+  let blk,med;
+  if(v==="h"){blk=bk('<rect x="6" width="9.4" height="16" fill="#fff"/><rect x="15.4" width="9.2" height="16" fill="#1c4fa0"/><rect x="24.6" width="9.4" height="16" fill="#d52b1e"/>');
+    med=ring+gstar(20,36,17,"#7a5410","#fff1a8","#cf9a22")}
+  else if(v==="z"){blk=bk('<rect x="6" width="28" height="16" fill="#7a1020"/><rect x="8" width="1.8" height="16" fill="#e6c25a"/><rect x="30.2" width="1.8" height="16" fill="#e6c25a"/>');
+    const pts=[];for(let i=0;i<16;i++){const t=(i*22.5-90)*Math.PI/180,r=i%2?10:17;pts.push((20+r*Math.cos(t)).toFixed(1)+","+(36+r*Math.sin(t)).toFixed(1))}
+    med=ring+`<polygon points="${pts.join(" ")}" fill="${G}" stroke="${K}" stroke-width="1" stroke-linejoin="round"/><circle cx="20" cy="36" r="8.5" fill="#8f0f22" stroke="#e6c25a" stroke-width="1.6"/>${star(20,36,6)}`}
+  else{blk=bk('<rect x="6" width="28" height="16" fill="#1b1b1f"/><rect x="17" width="6" height="16" fill="#b3142b"/><rect x="8" width="1.6" height="16" fill="#e6c25a"/><rect x="30.4" width="1.6" height="16" fill="#e6c25a"/>');
+    const rays=[45,135,225,315].map(d=>`<g transform="rotate(${d} 20 36)"><polygon points="18.4,30 21.6,30 20,19.5" fill="${G}" stroke="${K}" stroke-width=".6"/></g>`).join("");
+    const arms=[0,90,180,270].map(d=>`<g transform="rotate(${d} 20 36)"><polygon points="14.5,29.5 25.5,29.5 28,17.5 12,17.5" fill="${G}" stroke="${K}" stroke-width=".9" stroke-linejoin="round"/><polygon points="16.6,27.5 23.4,27.5 25.2,19.6 14.8,19.6" fill="#b3142b"/></g>`).join("");
+    med=ring+rays+arms+`<circle cx="20" cy="36" r="7.2" fill="${G}" stroke="${K}" stroke-width=".9"/><text x="20" y="39.2" text-anchor="middle" font-family="PT Serif,Georgia,serif" font-weight="700" font-size="8.5" fill="#7a1020">ТК</text>`}
+  return `<svg class="od" viewBox="0 0 40 54" role="img" aria-label="${esc(a.n)}"><title>${esc(a.n)}</title>${blk}${med}</svg>`}
+
+function ribbon(a){if(a.v)return order(a);const c1=col(a.c1,"#b3142b"),c2=col(a.c2,"#f3d98b"),s=a.s||"c";
+  const bar=(x,w)=>`<rect x="${x}" width="${w}" height="11" fill="${c2}"/><rect x="${x}" width=".55" height="11" fill="#000" opacity=".28"/><rect x="${x+w-.55}" width=".55" height="11" fill="#000" opacity=".28"/>`;
+  let b=`<rect width="30" height="11" fill="${c1}"/>`;
+  if(s==="c")b+=bar(11.5,7);
+  if(s==="e")b+=bar(0,4.5)+bar(25.5,4.5);
+  if(s==="t")b+=bar(7,4)+bar(19,4);
+  return `<svg class="rb" viewBox="0 0 30 11" preserveAspectRatio="none" role="img" aria-label="${esc(a.n)}"><title>${esc(a.n)}</title><g clip-path="url(#rbclip)">${b}<rect width="30" height="11" fill="url(#rbtex)"/><rect width="30" height="11" fill="url(#rbsheen)"/></g><rect x=".3" y=".3" width="29.4" height="10.4" rx="1.1" fill="none" stroke="#000" stroke-opacity=".55" stroke-width=".6"/><rect x="1" y="1" width="28" height="9" rx=".8" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".4"/></svg>`}
+
+let CFG={ver:VER,title:$("ttl").textContent,sub:$("sub").textContent,people:P,awards:clone(DEFAULT_AWARDS)};
+function norm(c){c.people.forEach(p=>{p.id=p.id||uid();p.a=Array.isArray(p.a)?p.a:[];if(p.z===undefined&&Array.isArray(p.d))p.z=p.d.length;delete p.d;p.w=p.w||""});
+  c.awards=Array.isArray(c.awards)?c.awards:clone(DEFAULT_AWARDS);
+  return c}
+norm(CFG);
+const awById=id=>CFG.awards.find(a=>a.id===id);
+const ribs=p=>{const l=(p.a||[]).map(awById).filter(Boolean),o=l.filter(a=>a.v),r=l.filter(a=>!a.v);return (o.length?`<div class="ords">${o.map(ribbon).join("")}</div>`:"")+(r.length?`<div class="ribs">${r.map(ribbon).join("")}</div>`:"")};
+function card(p){return `<article class="card" tabindex="0" role="button" data-id="${esc(p.id)}" aria-label="Подробнее: ${esc(p.n)}">${ava(p)}<div class="info"><h3>${esc(p.n)}</h3><div class="role">${esc(p.r)}</div><div class="rank">${esc(p.k)}</div>${ribs(p)}</div>${board(p.k)}</article>`}
+function lead(p){return `<article class="lead" tabindex="0" role="button" data-id="${esc(p.id)}" aria-label="Подробнее: ${esc(p.n)}">${ava(p)}<div><h3>${esc(p.n)}</h3><div class="role">${esc(p.r)}</div><div class="rank">${esc(p.k)}</div>${ribs(p)}</div>${board(p.k)}</article>`}
+function render(){
+  const v=P;
+  const L=v.find(p=>p.L),S=v.filter(p=>p.S),D=v.filter(p=>!p.L&&!p.S);
+  $("lead").innerHTML=L?lead(L):"";$("sen").innerHTML=S.map(card).join("");$("dep").innerHTML=D.map(card).join("");
+  $("s1").style.display=L?"":"none";$("s2").style.display=S.length?"":"none";$("emp").style.display=v.length?"none":"block";
+}
+
+/* ---- карточка человека ---- */
+const pm=$("pmodal");
+function openP(id){const p=P.find(x=>x.id===id);if(!p)return;
+  const aw=(p.a||[]).map(awById).filter(Boolean),ao=aw.filter(a=>a.v),ar=aw.filter(a=>!a.v),row=a=>`<div class="aw">${ribbon(a)}<div><b>${esc(a.n)}</b><p>${esc(a.d)}</p></div></div>`;
+  const zz=typeof p.z==="number"?p.z:"—";
+  const t=p.t===null||p.t===undefined||p.t===""?"—":esc(p.t);
+  $("pbody").innerHTML=`<div class="ph">${ava(p)}<div class="pt"><h2>${esc(p.n)}</h2><div class="rank">${esc(p.k)}</div><div class="role">${esc(p.r)}</div></div>${board(p.k)}</div>
+<div class="stats"><div class="stat"><b>${t}</b><span>личного состава в подчинении</span></div><div class="stat"><b>${zz}</b><span>${typeof p.z==="number"?pl(p.z,["заместитель","заместителя","заместителей"]):"заместителей"} в подчинении</span></div><div class="stat"><b>${aw.length}</b><span>${pl(aw.length,["награда или орден","награды или ордена","наград и орденов"])}</span></div></div>
+<h3>Чем занимается</h3><p class="duty">${p.w?esc(p.w):'<span class="mut">Описание пока не добавлено.</span>'}</p>
+${ao.length?`<h3>Ордена</h3>${ao.map(row).join("")}`:""}
+<h3>Награды</h3>${ar.length?ar.map(row).join(""):'<p class="duty mut">Наград нет.</p>'}`;
+  pm.hidden=false;$("pbody").scrollTop=0;$("pclose").focus()}
+function closeP(){pm.hidden=true}
+["lead","sen","dep"].forEach(k=>{const el=$(k);
+  el.addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c)openP(c.dataset.id)});
+  el.addEventListener("keydown",e=>{const c=e.target.closest("[data-id]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openP(c.dataset.id)}})});
+$("pbody").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openP(b.dataset.open)});
+$("pclose").onclick=closeP;pm.addEventListener("click",e=>{if(e.target===pm)closeP()});
+render();
+
+/* ---- АДМИН-РАЗДЕЛ ---- */
+const CODE="808",KEY="kk-config";
+let W=null,dbRef=null,dbErr="",dirty=false,closeAsked=false;
+const ST={sel:null,pt:"main"};
+function migrate(c){if(!c.ver||c.ver<VER){const have=new Set((c.awards||[]).map(a=>a.id));c.awards=(c.awards||[]).concat(clone(DEFAULT_AWARDS).filter(a=>!have.has(a.id)));c.ver=VER}return c}
+function apply(c){CFG=norm(migrate(clone(c)));P=CFG.people;$("ttl").textContent=CFG.title;$("sub").textContent=CFG.sub;render()}
+function valid(c){return c&&typeof c.title==="string"&&typeof c.sub==="string"&&Array.isArray(c.people)&&c.people.every(p=>p&&typeof p.n==="string"&&typeof p.r==="string"&&typeof p.k==="string")&&(c.awards===undefined||Array.isArray(c.awards))}
+let local=null;try{local=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(valid(local))apply(local);
+const dbReady=(async()=>{try{const db=await claude.use("db");if(!db){dbErr="общее хранилище недоступно";return}dbRef=db.doc("site/config");
+  const s=await dbRef.get();if(s.exists){const d=s.data();if(valid(d)&&(d.ts||0)>=(CFG.ts||0))apply(d)}}catch(e){dbErr=(e&&e.message)||"общее хранилище недоступно"}})();
+
+const RANKS=["Рядовой","Младший сержант","Сержант","Старший сержант","Старшина","Прапорщик","Старший прапорщик","Младший лейтенант","Лейтенант","Старший лейтенант","Капитан","Майор","Подполковник","Полковник","Генерал-майор","Генерал-лейтенант","Генерал-полковник","Генерал"].map(r=>r+" КК");
+const modal=$("modal"),sheet=$("sheet"),gate=$("gate"),editor=$("editor"),status=$("status");
+const grp=p=>p.L?"L":p.S?"S":"D";
+const cur=()=>W.people.find(p=>p.id===ST.sel);
+const isOrd=id=>{const a=W.awards.find(x=>x.id===id);return !!(a&&a.v)};
+function setStatus(t,c){status.textContent=t;status.className="status "+(c||"")}
+function mark(){dirty=true;closeAsked=false;setStatus("Есть несохранённые изменения","dirty")}
+function openModal(){modal.hidden=false;gate.hidden=false;editor.hidden=true;sheet.classList.add("small");$("code").value="";$("err").textContent="";setTimeout(()=>$("code").focus(),0)}
+function closeModal(){modal.hidden=true;W=null;dirty=false;closeAsked=false}
+function requestClose(){if(!editor.hidden&&dirty&&!closeAsked){closeAsked=true;setStatus("Изменения не сохранены. Нажмите «Закрыть» ещё раз, чтобы выйти без сохранения.","dirty");return}closeModal()}
+$("admBtn").onclick=openModal;
+modal.addEventListener("click",e=>{if(e.target===modal)requestClose();else if(e.target.hasAttribute("data-close"))closeModal()});
+$("closeEd").onclick=requestClose;
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!pm.hidden)closeP();else if(!modal.hidden)requestClose()});
+
+/* вкладки */
+const tabs=[...document.querySelectorAll(".tabs [data-tab]")];
+function showTab(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));["people","awards","site"].forEach(k=>$("tp-"+k).hidden=k!==t)}
+tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function tryEnter(){if($("code").value!==CODE){$("err").textContent="Неверный код. Попробуйте ещё раз.";$("code").select();return}
+  gate.hidden=true;editor.hidden=false;sheet.classList.remove("small");W=clone(CFG);dirty=false;closeAsked=false;
+  ST.sel=W.people[0]&&W.people[0].id;ST.pt="main";$("eTitle").value=W.title;$("eSub").value=W.sub;$("eFilter").value="";$("awFilter").value="";
+  setStatus("");showTab("people");renderList();renderPerson();renderCat()}
+$("enter").onclick=tryEnter;$("code").addEventListener("keydown",e=>{if(e.key==="Enter")tryEnter()});
+$("eTitle").oninput=e=>{W.title=e.target.value;mark()};$("eSub").oninput=e=>{W.sub=e.target.value;mark()};
+
+/* список людей */
+function renderList(){const q=$("eFilter").value.trim().toLocaleLowerCase("ru");
+  $("plist").innerHTML=W.people.map(p=>{if(q&&!(p.n+" "+p.r+" "+p.k).toLocaleLowerCase("ru").includes(q))return"";
+    const tag=p.L?" · Глава":p.S?" · Старший":"",c=(p.a||[]).length;
+    return `<button type="button" class="pi${p.id===ST.sel?" sel":""}" data-id="${esc(p.id)}">${ava(p)}<span class="pn"><b>${esc(p.n)}</b><small>${esc(p.k)}${tag}</small></span><span class="pc" title="Наград и орденов">${c?"★ "+c:""}</span></button>`}).join("")||'<p class="hint" style="padding:12px">Никого не найдено.</p>';
+  $("eN").textContent=W.people.length}
+$("eFilter").oninput=renderList;
+$("plist").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b)return;ST.sel=b.dataset.id;ST.pt="main";renderList();renderPerson();$("pedit").scrollTop=0});
+
+/* карточка человека */
+const seg=(name,label,items,val)=>`<div class="seg" data-seg="${name}" role="group" aria-label="${label}">${items.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${val===v}">${t}</button>`).join("")}</div>`;
+function rankOpts(p){const cur=RANKS.find(r=>r.toLowerCase()===p.k.toLowerCase());const list=cur?RANKS:[p.k,...RANKS];
+  return list.map(r=>`<option value="${esc(r)}"${(cur?r===cur:r===p.k)?" selected":""}>${esc(r)}</option>`).join("")}
+const num=(p,f,l)=>`<label>${l}<input type="number" min="0" data-f="${f}" value="${p[f]===null||p[f]===undefined?"":esc(p[f])}" placeholder="0"></label>`;
+function mainHTML(p){return `<div class="r1"><label>Имя и фамилия<input data-f="n" value="${esc(p.n)}"></label><label>Звание<select data-f="k">${rankOpts(p)}</select></label></div>
+<label>Должность<input data-f="r" value="${esc(p.r)}"></label>
+<div class="r3">${seg("g","Раздел",[["L","Глава"],["S","Старший состав"],["D","Заместитель"]],grp(p))}${seg("s","Аватар",[["m","Мужчина"],["f","Женщина"]],p.g==="f"?"f":"m")}</div>
+<label>Чем занимается<textarea data-f="w" rows="4" placeholder="Обязанности и зона ответственности">${esc(p.w||"")}</textarea></label>
+<div class="r1">${num(p,"t","Личного состава в подчинении (человек)")}${num(p,"z","Заместителей в подчинении (человек)")}</div>`}
+function counts(p){const a=p.a||[],o=a.filter(isOrd).length;return {o,r:a.length-o}}
+function giveHTML(p){const ids=new Set(p.a||[]),c=counts(p);
+  const ck=a=>`<label class="ck${ids.has(a.id)?" on":""}" data-t="${esc(a.n.toLowerCase())}"><input type="checkbox" data-ck="${esc(a.id)}"${ids.has(a.id)?" checked":""}>${ribbon(a)}<span>${esc(a.n)}</span></label>`;
+  const ords=W.awards.filter(a=>a.v),rb=W.awards.filter(a=>!a.v);
+  return `<div class="lbl">Ордена: выдано <b class="co">${c.o}</b> из ${ords.length}</div><div class="ordgrid">${ords.map(ck).join("")}</div>
+<div class="stick"><div class="lbl">Планки наград: выдано <b class="cr">${c.r}</b> из ${rb.length}</div><div class="r1"><input type="search" data-awf placeholder="Найти награду" aria-label="Найти награду"><label class="only"><input type="checkbox" data-only> только выданные</label></div></div>
+<div class="awlist">${rb.map(ck).join("")}</div>`}
+function renderPerson(){const p=cur(),el=$("pedit");
+  if(!p){el.innerHTML='<p class="hint" style="padding:24px">Выберите человека слева или добавьте нового.</p>';return}
+  const c=counts(p);
+  el.innerHTML=`<div class="ph2"><div class="pv">${board(p.k)}</div><div class="pt2"><h3>${esc(p.n)}</h3><div class="mut">${esc(p.k)} · ${esc(p.r)}</div></div>
+<div class="acts"><button class="ib" data-a="up" type="button" aria-label="Выше" title="Выше">↑</button><button class="ib" data-a="down" type="button" aria-label="Ниже" title="Ниже">↓</button><button class="ib del" data-a="del" type="button">Удалить</button></div></div>
+<div class="subtabs" role="tablist"><button type="button" role="tab" data-pt="main" aria-selected="${ST.pt==="main"}">Основное</button><button type="button" role="tab" data-pt="aw" aria-selected="${ST.pt==="aw"}">Награды и ордена <span class="n cn">${c.o+c.r}</span></button></div>
+<div>${ST.pt==="main"?mainHTML(p):giveHTML(p)}</div>`}
+function filterAw(){const pane=$("pedit"),q=(pane.querySelector("[data-awf]")||{value:""}).value.trim().toLocaleLowerCase("ru"),only=(pane.querySelector("[data-only]")||{}).checked;
+  pane.querySelectorAll(".awlist .ck").forEach(l=>{const on=l.querySelector("input").checked;l.classList.toggle("hide",(!!q&&!l.dataset.t.includes(q))||(only&&!on))})}
+$("pedit").addEventListener("input",e=>{const t=e.target;
+  if(t.hasAttribute("data-awf")){filterAw();return}
+  const f=t.dataset.f,p=cur();if(!f||!p)return;
+  if(f==="t"||f==="z")p[f]=t.value===""?null:Math.max(0,Math.floor(+t.value));else p[f]=t.value;
+  if(f==="k")$("pedit").querySelector(".pv").innerHTML=board(p.k);
+  if(f==="n"||f==="k"||f==="r"){$("pedit").querySelector(".pt2 h3").textContent=p.n;$("pedit").querySelector(".pt2 .mut").textContent=p.k+" · "+p.r;renderList()}
+  mark()});
+$("pedit").addEventListener("change",e=>{const t=e.target,p=cur();if(!p)return;
+  if(t.hasAttribute("data-only")){filterAw();return}
+  const id=t.dataset.ck;if(!id)return;
+  p.a=(p.a||[]).filter(x=>x!==id);if(t.checked)p.a.push(id);t.closest(".ck").classList.toggle("on",t.checked);
+  const c=counts(p),q=s=>$("pedit").querySelector(s);q(".co").textContent=c.o;q(".cr").textContent=c.r;q(".cn").textContent=c.o+c.r;
+  mark();renderList();filterAw()});
+$("pedit").addEventListener("click",e=>{const p=cur();if(!p)return;
+  const pt=e.target.closest("[data-pt]");if(pt){ST.pt=pt.dataset.pt;renderPerson();return}
+  const sb=e.target.closest(".seg button");
+  if(sb){const t=sb.closest(".seg").dataset.seg,v=sb.dataset.v;
+    if(t==="s"){p.g=v;sb.closest(".seg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===sb));renderList()}
+    else{delete p.L;delete p.S;if(v==="L"){W.people.forEach(o=>{if(o.L){delete o.L;o.S=1}});delete p.S;p.L=1}else if(v==="S")p.S=1;renderList();renderPerson()}
+    mark();return}
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const L=W.people,i=L.indexOf(p),a=b.dataset.a;
+  if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Точно удалить?";setTimeout(()=>{b.classList.remove("sure");b.textContent="Удалить"},3000);return}
+    L.splice(i,1);ST.sel=(L[i]||L[i-1]||{}).id}
+  if(a==="up"&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
+  if(a==="down"&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
+  mark();renderList();renderPerson()});
+$("add").onclick=()=>{const p={id:uid(),r:"Должность",k:"Полковник КК",n:"Новый руководитель",g:"m",a:[],w:"",t:0,z:0};W.people.push(p);ST.sel=p.id;ST.pt="main";
+  $("eFilter").value="";showTab("people");mark();renderList();renderPerson();$("plist").scrollTop=$("plist").scrollHeight;const n=$("pedit").querySelector("input");n.focus();n.select()};
+
+/* каталог наград */
+const STY=[["c","Центральная полоса"],["t","Две полосы"],["e","Боковые полосы"],["o","Однотонная"]];
+function catRow(a,i){const ctl=a.v?"":`<label class="clr">Основной цвет<input type="color" data-f="c1" value="${col(a.c1,"#b3142b")}"></label><label class="clr">Цвет полос<input type="color" data-f="c2" value="${col(a.c2,"#f3d98b")}"></label>`;
+  const sty=a.v?`<div class="mut" style="font-size:13px;align-self:center">Орден: меняются название и описание</div>`:`<select data-f="s" aria-label="Вид планки">${STY.map(([v,t])=>`<option value="${v}"${(a.s||"c")===v?" selected":""}>${t}</option>`).join("")}</select>`;
+  return `<div class="er" data-i="${i}"><div class="apv">${ribbon(a)}</div><div class="f">
+<div class="r1"><input data-f="n" value="${esc(a.n)}" placeholder="Название" aria-label="Название награды">${sty}</div>
+<input data-f="d" value="${esc(a.d)}" placeholder="За что вручается" aria-label="Описание награды">
+<div class="r3" style="margin-top:0">${ctl}<div class="acts"><button class="ib del" data-a="adel" type="button">Удалить</button></div></div></div></div>`}
+function renderCat(){const q=$("awFilter").value.trim().toLocaleLowerCase("ru"),f=a=>!q||(a.n+" "+a.d).toLocaleLowerCase("ru").includes(q);
+  const rows=l=>l.map(a=>catRow(a,W.awards.indexOf(a))).join("")||'<p class="hint">Ничего не найдено.</p>';
+  $("awards").innerHTML=`<h3 class="sec3">Ордена</h3>${rows(W.awards.filter(a=>a.v&&f(a)))}<h3 class="sec3">Планки наград <span class="n">${W.awards.filter(a=>!a.v).length}</span></h3>${rows(W.awards.filter(a=>!a.v&&f(a)))}`;
+  $("aN").textContent=W.awards.length}
+$("awFilter").oninput=renderCat;
+$("awards").addEventListener("input",e=>{const r=e.target.closest(".er"),f=e.target.dataset.f;if(!r||!f)return;
+  const a=W.awards[+r.dataset.i];a[f]=e.target.value;r.querySelector(".apv").innerHTML=ribbon(a);mark()});
+$("awards").addEventListener("change",e=>{if(e.target.dataset.f==="n"&&ST.pt==="aw")renderPerson()});
+$("awards").addEventListener("click",e=>{const b=e.target.closest('[data-a="adel"]');if(!b)return;
+  if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Точно удалить?";setTimeout(()=>{b.classList.remove("sure");b.textContent="Удалить"},3000);return}
+  const i=+b.closest(".er").dataset.i,id=W.awards[i].id;W.awards.splice(i,1);W.people.forEach(p=>p.a=(p.a||[]).filter(x=>x!==id));mark();renderCat();renderList();renderPerson()});
+$("addAw").onclick=()=>{W.awards.push({id:uid(),n:"Новая награда",d:"",c1:"#b3142b",c2:"#f3d98b",s:"c"});$("awFilter").value="";mark();renderCat();renderPerson();
+  const l=$("awards").lastElementChild;l.scrollIntoView({block:"center"});const n=l.querySelector("input");n.focus();n.select()};
+
+/* сохранение */
+async function persist(c){let err="";await dbReady;
+  if(dbRef){try{await dbRef.set(clone(c))}catch(e){err=(e&&e.message)||"ошибка записи"}}else err=dbErr||"общее хранилище недоступно";
+  try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}
+  return err}
+$("save").onclick=async()=>{const c=clone(W);c.ver=VER;c.ts=Date.now();apply(c);setStatus("Сохранение…");const err=await persist(CFG);dirty=false;
+  setStatus(err?"Сохранено только на этом устройстве: "+err:"Сохранено для всех посетителей",err?"":"ok")};
+</script>
+</body>
+</html>
