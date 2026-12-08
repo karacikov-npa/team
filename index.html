@@ -22,6 +22,7 @@
   --red:#a50f28;
   --accent:#a50f28;
   --gold:#b8892b;
+  --paper:#fffdf9;
   --shadow:0 12px 30px rgba(60,10,20,.09);
   --serif:"PT Serif",Georgia,serif;
   --sans:"Manrope",system-ui,Arial,sans-serif;
@@ -32,12 +33,12 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--accent:#e9a0ab;
+    --bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--accent:#e9a0ab;--paper:#221a1c;
     --shadow:0 12px 30px rgba(0,0,0,.4);color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--accent:#e9a0ab;
+  --bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--accent:#e9a0ab;--paper:#221a1c;
   --shadow:0 12px 30px rgba(0,0,0,.4);color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -49,9 +50,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--san
 .wrap{width:min(1200px,calc(100% - 32px));margin:0 auto}
 .hero{background:radial-gradient(120% 140% at 85% 0,#8d1228 0,#5e0a18 55%,#3a0610 100%);color:#fff;padding:56px 0 52px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,transparent,#e3c46d 20%,#b8892b 50%,#e3c46d 80%,transparent)}
-.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px}
-h1{font:700 clamp(46px,8vw,84px)/1 var(--serif);margin:0 0 16px;letter-spacing:-.02em}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.hero-t{flex:1;min-width:260px}
+h1{font:700 clamp(44px,8vw,82px)/1 var(--serif);margin:0 0 16px;letter-spacing:-.02em}
 .hero p{max-width:560px;margin:0;color:rgba(255,255,255,.82);font-size:18px;line-height:1.65}
+.hero-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;border:1px solid rgba(230,196,109,.6);background:rgba(255,255,255,.09);backdrop-filter:blur(8px);color:#fff;font:700 15px var(--sans);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:background .18s,border-color .18s,transform .15s}
+.hero-btn:hover{background:rgba(255,255,255,.16);border-color:#f3d98b;transform:translateY(-1px)}
+.hero-btn:focus-visible{outline:2px solid #f3d98b;outline-offset:3px}
+.hero-btn svg{width:20px;height:20px;flex:0 0 auto;color:#f3d98b}
+.hero-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:rgba(243,217,139,.22);border:1px solid rgba(243,217,139,.45);color:#f9e6a6;font:800 12px var(--sans)}
+
 h2{font:700 30px var(--serif);margin:0}
 .sec{margin-top:52px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
@@ -64,8 +73,10 @@ h2{font:700 30px var(--serif);margin:0}
 .card:focus-visible,.lead:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .card{display:flex;align-items:center;gap:18px;min-width:0;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
-.ava{flex:0 0 60px;width:60px;height:60px;border-radius:50%;overflow:hidden;display:grid;place-items:end center;background:linear-gradient(145deg,#a50f28,#5e0a18);box-shadow:inset 0 0 0 2px rgba(243,217,139,.6)}
+.ava{position:relative;flex:0 0 60px;width:60px;height:60px;border-radius:50%;overflow:hidden;display:grid;place-items:end center;background:linear-gradient(145deg,#a50f28,#5e0a18);box-shadow:inset 0 0 0 2px rgba(243,217,139,.6)}
 .ava svg{display:block;width:100%;height:100%}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block}
+.ava::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(243,217,139,.6);z-index:2;pointer-events:none}
 .info{flex:1;min-width:0}
 .info h3{margin:0;font:700 20px var(--serif)}
 .role{margin-top:5px;color:var(--muted);font-size:14.5px;line-height:1.45}
@@ -95,9 +106,10 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 
 /* Модальные окна */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(18,8,10,.62);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px))}
-.sheet{position:relative;width:min(1140px,100%);height:min(880px,100%);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.sheet{position:relative;width:min(1180px,100%);height:min(900px,100%);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
 .sheet.small{width:min(400px,100%);height:auto}
 .sheet.pm{width:min(740px,100%);height:auto;max-height:100%}
+.sheet.dm{width:min(880px,100%);height:min(880px,100%)}
 .sheet h2{font:700 22px var(--serif);margin:0}
 .sheet h3{font:700 17px var(--serif);margin:0}
 .x{position:absolute;top:12px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 24px/1 var(--sans);cursor:pointer}
@@ -107,7 +119,7 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 /* Профиль человека */
 .pbody{overflow:auto;padding:28px;overscroll-behavior:contain}
 .ph{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-right:34px}
-.ph .ava{width:76px;height:76px;flex-basis:76px}
+.ph .ava{width:82px;height:82px;flex-basis:82px}
 .ph .pt{flex:1;min-width:180px}
 .ph h2{font-size:28px;margin:0}
 .ph .pg{width:150px}
@@ -125,6 +137,51 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 .aw-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .aw-head .rb{width:28px;height:10px;flex:0 0 auto}
 .aw p{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.ord-tag{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);font:600 12px var(--sans)}
+button.ord-tag{cursor:pointer;color:var(--accent);border-color:rgba(184,137,43,.45);transition:border-color .15s,background .15s}
+button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
+
+/* Модалка приказов (публичный архив) */
+.dm-h{padding:20px 58px 16px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.dm-h p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.dm-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.dm-bar input{flex:1;min-width:200px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:700 12px var(--sans);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.pill:hover{border-color:var(--gold);color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.dm-body{overflow:auto;flex:1;padding:20px 24px 28px;overscroll-behavior:contain;display:flex;flex-direction:column;gap:18px}
+
+/* Бланк официального приказа */
+.dec-doc{position:relative;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:24px 26px;box-shadow:0 8px 24px rgba(40,10,16,.07);transition:box-shadow .3s,border-color .3s}
+.dec-doc.flash{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,137,43,.35),0 14px 36px rgba(165,15,40,.18)}
+.dec-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dec-org{font:800 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.dec-no{font:700 22px var(--serif);margin:3px 0 0;color:var(--ink)}
+.dec-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.dec-dt{font:600 13px var(--sans);color:var(--muted)}
+.dec-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font:700 11px var(--sans);background:rgba(165,15,40,.1);color:var(--accent);border:1px solid rgba(165,15,40,.22)}
+.dec-ttl{font:700 18px var(--serif);margin:16px 0 10px;color:var(--ink)}
+.dec-txt{margin:0;font:400 14.5px/1.7 var(--serif);white-space:pre-line;color:var(--ink)}
+.dec-refs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);align-items:center}
+.pchip{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 5px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:600 12.5px var(--sans);cursor:pointer;transition:border-color .15s}
+.pchip:hover{border-color:var(--gold)}
+.pchip .ava{width:24px;height:24px;flex-basis:24px}
+.dec-aw-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.dec-aw-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font:600 12px var(--sans)}
+.dec-aw-chip .rb{width:28px;height:10px}
+.dec-aw-chip .od{width:18px;height:24px}
+
+.dec-sig{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.dec-sig-l b{display:block;font:700 13.5px var(--serif);color:var(--ink)}
+.dec-sig-l span{display:block;font:600 12px var(--sans);color:var(--muted);margin-top:2px}
+.dec-sig-c{position:relative;display:flex;align-items:center;justify-content:center;min-width:128px;min-height:66px}
+.dec-seal{width:76px;height:76px;display:block;transform:rotate(-8deg);opacity:.86}
+.sig-img{position:relative;z-index:2;max-width:150px;max-height:58px;object-fit:contain;margin-left:-34px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sig-img{filter:invert(1) brightness(1.4)}}
+:root[data-theme="dark"] .sig-img{filter:invert(1) brightness(1.4)}
+.sig-auto{position:relative;z-index:2;width:124px;height:46px;margin-left:-28px;display:block}
+.dec-sig-r{text-align:right;font:700 14.5px var(--serif);color:var(--ink)}
 
 /* Формы и кнопки админки */
 .sheet input,.sheet textarea,.sheet select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:600 14px var(--sans);transition:border-color .15s,box-shadow .15s}
@@ -134,13 +191,14 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 .sheet label input,.sheet label textarea,.sheet label select{margin-top:6px}
 .btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:700 13px var(--sans);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 .btn:hover{border-color:var(--gold)}
-.btn:focus-visible,.ib:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.pi:focus-visible,.subtabs button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn:focus-visible,.ib:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.pi:focus-visible,.subtabs button:focus-visible,.pill:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .btn.pri:hover{filter:brightness(1.1)}
-.btn:disabled{opacity:.6;cursor:wait}
+.btn.sm{padding:7px 12px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .gate{padding:28px}
 .hint{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 16px}
-.row{display:flex;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
 .err{color:#d3364d;font-size:13px;min-height:18px;margin-top:8px}
 
 /* Интерфейс редактора */
@@ -152,12 +210,12 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 .status.dirty::before,.status.ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px}
 #editor:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
 .tabs{display:flex;gap:2px;padding:0 18px;background:var(--card);border-bottom:1px solid var(--line);overflow:auto}
-.tabs button{border:0;background:none;padding:12px 16px;font:700 14px var(--sans);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button{border:0;background:none;padding:12px 15px;font:700 13.5px var(--sans);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
 .n{color:var(--muted);font:600 12px var(--sans);margin-left:4px}
 .tp{flex:1;min-height:0}
-#tp-people:not([hidden]){display:grid;grid-template-columns:300px 1fr}
-#tp-awards:not([hidden]),#tp-site:not([hidden]){display:flex;flex-direction:column}
+#tp-people:not([hidden]),#tp-decrees:not([hidden]){display:grid;grid-template-columns:300px 1fr}
+#tp-mass:not([hidden]),#tp-awards:not([hidden]),#tp-site:not([hidden]){display:flex;flex-direction:column}
 .side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--card)}
 .sh{display:flex;gap:8px;padding:12px}
 .sh input{min-width:0}
@@ -169,10 +227,11 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 .pn{display:flex;flex-direction:column;min-width:0;flex:1}
 .pn b{font:700 14px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pn small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc{font:700 12px var(--sans);color:var(--gold)}
+.pc{font:700 12px var(--sans);color:var(--gold);flex:0 0 auto}
 .pane{overflow:auto;padding:20px 24px;min-width:0;overscroll-behavior:contain}
 .ph2{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .ph2 .pv .pg{width:104px}
+.ph2 .ava{width:56px;height:56px;flex-basis:56px}
 .pt2{flex:1;min-width:160px}
 .pt2 h3{font-size:22px}
 .subtabs{display:flex;gap:4px;margin:18px 0 6px;border-bottom:1px solid var(--line)}
@@ -184,27 +243,80 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg button{border:0;background:none;color:var(--muted);padding:7px 12px;border-radius:8px;font:700 12px var(--sans);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--red);color:#fff}
-.acts{margin-left:auto;display:flex;gap:6px}
-.ib{min-width:36px;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px var(--sans);cursor:pointer}
-.ib:hover{border-color:var(--gold)}
-.ib.del:hover,.ib.sure{background:#b3142b;border-color:#b3142b;color:#fff}
+.acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ib{min-width:34px;height:34px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px var(--sans);cursor:pointer}
+.ib:hover:not(:disabled){border-color:var(--gold)}
+.ib:disabled{opacity:.35;cursor:not-allowed}
+.ib.del:hover:not(:disabled),.ib.sure{background:#b3142b;border-color:#b3142b;color:#fff}
 .lbl{font-size:12px;font-weight:700;color:var(--muted);margin:16px 0 8px}
 .lbl b{color:var(--ink)}
-.ordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+
+/* Фото в редакторе человека */
+.ph-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ph-box .ava{width:58px;height:58px;flex-basis:58px}
+.ph-ctrls{flex:1;min-width:200px;display:grid;gap:8px}
+.ph-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ph-ctrls input[type="url"]{padding:8px 10px;font-size:13px;background:var(--bg)}
+
+/* Чекбоксы наград + номер и дата приказа */
+.ordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
 .stick{position:sticky;top:-20px;z-index:2;margin:18px -24px 8px;padding:6px 24px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
 .stick .lbl{margin-top:8px}
-.only{display:flex!important;align-items:center;gap:8px;margin:0!important;white-space:nowrap}
+.only{display:flex!important;align-items:center;gap:8px;margin:0!important;white-space:nowrap;cursor:pointer}
 .sheet .only input{width:18px;height:18px;margin:0;accent-color:var(--red)}
-.sheet label.ck{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);border:1px solid transparent}
-.ck:hover{background:var(--card)}
-.ck.on{background:rgba(165,15,40,.08);border-color:rgba(165,15,40,.25)}
-.ck.hide{display:none!important}
-.ordgrid .ck{background:var(--card);border-color:var(--line)}
-.ordgrid .ck.on{background:rgba(165,15,40,.08);border-color:rgba(165,15,40,.35)}
+.cki{border-radius:10px;border:1px solid transparent;margin-bottom:2px}
+.cki:hover{background:var(--card)}
+.cki.on{background:rgba(165,15,40,.06);border-color:rgba(165,15,40,.24)}
+.cki.hide{display:none!important}
+.ordgrid .cki{background:var(--card);border-color:var(--line)}
+.ordgrid .cki.on{background:rgba(165,15,40,.07);border-color:rgba(165,15,40,.35)}
+.sheet label.ck{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
 .sheet .ck input{width:18px;height:18px;padding:0;margin:0;flex:0 0 auto;accent-color:var(--red)}
 .ck .rb{width:34px;height:12px;flex:0 0 auto}
 .ck .od{width:24px;height:32px;flex:0 0 auto}
 .ordgrid .ck .od{width:30px;height:40px}
+.ck-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 10px 9px 38px}
+.ck-meta input{width:auto;padding:5px 8px;font-size:12px;border-radius:8px;background:var(--card)}
+.ck-meta input[data-mno]{width:104px}
+.ck-meta input[data-mdt]{width:142px}
+.ck-meta span{font-size:11px;font-weight:700;color:var(--muted)}
+
+/* Конструктор приказов и панель подписи */
+.tpl-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.tpl-box h4{margin:0 0 6px;font:700 14px var(--sans);color:var(--ink)}
+.mini-list{max-height:170px;overflow:auto;margin-top:8px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:grid;gap:2px}
+.mini-list .ck{padding:5px 8px;border-radius:8px;font-size:12.5px}
+.mini-list .ck:hover{background:var(--card)}
+.mini-list .ava{width:24px;height:24px;flex-basis:24px}
+.sig-pad-wrap{margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.sig-canvas{width:260px;height:82px;background:#fff;border:1px dashed var(--gold);border-radius:10px;cursor:crosshair;touch-action:none;display:block}
+.sig-pad-btns{display:flex;flex-direction:column;gap:6px}
+.prev-wrap{margin-top:18px}
+.prev-wrap .dec-doc{box-shadow:none}
+.ok-note{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:rgba(47,143,91,.12);color:#2f8f5b;font:700 12px var(--sans)}
+
+/* Массовая выдача наград */
+.mass-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.mass-col{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.mass-col:first-child{border-right:1px solid var(--line)}
+.mass-ch{padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line);display:grid;gap:8px}
+.mass-ch-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mass-ch h3{font-size:16px}
+.mass-qbtns{display:flex;gap:6px;flex-wrap:wrap}
+.mass-list{overflow:auto;flex:1;padding:8px 12px;overscroll-behavior:contain}
+.mass-list .ck{padding:7px 9px;border-radius:9px;border:1px solid transparent;margin-bottom:2px}
+.mass-list .ck:hover{background:var(--card)}
+.mass-list .ck.on{background:rgba(165,15,40,.08);border-color:rgba(165,15,40,.28)}
+.mass-list .ava{width:28px;height:28px;flex-basis:28px}
+.mass-tag{margin-left:auto;font:700 11px var(--sans);color:var(--muted)}
+.mass-tag.has{color:#2f8f5b}
+.mass-bar{padding:14px 18px;background:var(--card);display:grid;gap:10px}
+.mass-fields{display:grid;grid-template-columns:140px 165px 1fr;gap:10px;align-items:end}
+.mass-fields label{margin-top:0}
+.mass-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.mass-msg{font:700 13px var(--sans);color:#2f8f5b;min-height:18px}
+
+/* Каталог наград */
 .ah{display:flex;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--card)}
 .ah input{max-width:320px}
 .eb{overflow:auto;flex:1;padding:16px 22px 22px;overscroll-behavior:contain}
@@ -225,12 +337,14 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 .pv{display:grid;place-items:center}
 
 /* Адаптив */
-@media (max-width:800px){
-  #tp-people:not([hidden]){grid-template-columns:1fr;grid-template-rows:minmax(120px,32%) 1fr}
+@media (max-width:860px){
+  #tp-people:not([hidden]),#tp-decrees:not([hidden]){grid-template-columns:1fr;grid-template-rows:minmax(120px,30%) 1fr}
   .side{border-right:0;border-bottom:1px solid var(--line)}
   .pane{padding:16px}
   .stick{margin:18px -16px 8px;padding:6px 16px 10px}
-  .r1,.r2{grid-template-columns:1fr}
+  .r1,.r2,.mass-fields{grid-template-columns:1fr}
+  .mass-grid{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .mass-col:first-child{border-right:0;border-bottom:1px solid var(--line)}
   .eh{padding:12px 14px}
   .tabs{padding:0 8px}
   .er{grid-template-columns:72px 1fr;gap:12px}
@@ -239,6 +353,9 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
   .ph2 .pv .pg{width:84px}
 }
 @media (max-width:700px){
+  .hero{padding:44px 0 40px}
+  .hero p{font-size:16px}
+  .hero-btn{padding:11px 16px;font-size:14px}
   .grid{grid-template-columns:1fr}
   .lead{grid-template-columns:auto 1fr;padding:22px;gap:18px}
   .lead .pg{grid-column:1/-1;justify-self:start;width:190px}
@@ -265,6 +382,13 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
   .aw{gap:12px;align-items:flex-start}
   .aw .md{width:44px;height:68px}
   .aw .od{width:44px;height:60px}
+  .dm-h{padding:16px 52px 14px 16px}
+  .dm-bar,.dm-body{padding-left:14px;padding-right:14px}
+  .dec-doc{padding:18px 16px}
+  .dec-sig{grid-template-columns:1fr;text-align:left;gap:10px}
+  .dec-sig-c{justify-content:flex-start}
+  .dec-sig-r{text-align:left}
+  .ck-meta{padding-left:10px}
 }
 </style>
 </head>
@@ -288,7 +412,17 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 </defs></svg>
 
 <header class="hero"><div class="wrap">
-  <div><h1 id="ttl">Karacikov Team</h1><p id="sub">Руководящий состав команды: глава, старшие заместители и ответственные за основные направления.</p></div>
+  <div class="hero-t">
+    <h1 id="ttl">Karacikov Team</h1>
+    <p id="sub">Руководящий состав команды: глава, старшие заместители и ответственные за основные направления.</p>
+  </div>
+  <div class="hero-act">
+    <button class="hero-btn" id="decBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      <span>Приказы</span>
+      <span class="hero-cnt" id="decCnt">0</span>
+    </button>
+  </div>
 </div></header>
 
 <main class="wrap">
@@ -302,10 +436,33 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
   <button class="adm-link" id="admBtn" type="button">Админ-раздел</button>
 </footer>
 
+<!-- Модалка приказов (публичная) -->
+<div class="modal" id="dmodal" hidden>
+  <div class="sheet dm" role="dialog" aria-modal="true" aria-label="Приказы Karacikov Team">
+    <button class="x" id="dclose" type="button" aria-label="Закрыть">×</button>
+    <header class="dm-h">
+      <h2>Приказы по Karacikov Team</h2>
+      <p>Официальные приказы о назначениях и снятии с должностей, присвоении специальных званий и награждениях.</p>
+    </header>
+    <div class="dm-bar">
+      <input id="decSearch" type="search" placeholder="Поиск по номеру, тексту или фамилии" aria-label="Поиск по приказам">
+      <div class="pills" id="decPills" role="group" aria-label="Фильтр приказов">
+        <button type="button" class="pill" data-cat="all" aria-pressed="true">Все</button>
+        <button type="button" class="pill" data-cat="staff" aria-pressed="false">Назначения и снятия</button>
+        <button type="button" class="pill" data-cat="rank" aria-pressed="false">Спецзвания</button>
+        <button type="button" class="pill" data-cat="award" aria-pressed="false">Награждения</button>
+        <button type="button" class="pill" data-cat="custom" aria-pressed="false">Прочие</button>
+      </div>
+    </div>
+    <div class="dm-body" id="dbody"></div>
+  </div>
+</div>
+
+<!-- Модалка админ-раздела -->
 <div class="modal" id="modal" hidden><div class="sheet small" id="sheet" role="dialog" aria-modal="true" aria-label="Админ-раздел">
   <div id="gate" class="gate">
     <h2>Админ-раздел</h2>
-    <p class="hint">Введите код доступа, чтобы изменить состав, награды и оформление.</p>
+    <p class="hint">Введите код доступа, чтобы изменить состав, приказы, награды и оформление.</p>
     <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="Код" aria-label="Код доступа">
     <div class="err" id="err" role="alert"></div>
     <div class="row"><button class="btn pri" id="enter" type="button">Войти</button><button class="btn" data-close type="button">Отмена</button></div>
@@ -317,6 +474,8 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
     </header>
     <nav class="tabs" role="tablist">
       <button type="button" role="tab" data-tab="people" aria-selected="true">Люди <span class="n" id="eN"></span></button>
+      <button type="button" role="tab" data-tab="decrees" aria-selected="false">Приказы <span class="n" id="dN"></span></button>
+      <button type="button" role="tab" data-tab="mass" aria-selected="false">Массовая выдача</button>
       <button type="button" role="tab" data-tab="awards" aria-selected="false">Каталог наград <span class="n" id="aN"></span></button>
       <button type="button" role="tab" data-tab="site" aria-selected="false">Сайт</button>
     </nav>
@@ -326,6 +485,57 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
         <div class="plist" id="plist"></div>
       </aside>
       <section class="pane" id="pedit"></section>
+    </div>
+    <div class="tp" id="tp-decrees" hidden>
+      <aside class="side">
+        <div class="sh"><input id="dFilter" type="search" placeholder="Найти приказ" aria-label="Найти приказ"><button class="btn pri" id="addDec" type="button">+ Приказ</button></div>
+        <div class="plist" id="dlist"></div>
+      </aside>
+      <section class="pane" id="dedit"></section>
+    </div>
+    <div class="tp" id="tp-mass" hidden>
+      <div class="mass-grid">
+        <div class="mass-col">
+          <div class="mass-ch">
+            <div class="mass-ch-top">
+              <h3>1. Выберите награды <span class="n" id="mAwCnt">0</span></h3>
+              <button class="btn sm" id="mAwClear" type="button">Сбросить</button>
+            </div>
+            <input id="mAwFilter" type="search" placeholder="Найти орден или медаль" aria-label="Найти награду">
+          </div>
+          <div class="mass-list" id="mAwList"></div>
+        </div>
+        <div class="mass-col">
+          <div class="mass-ch">
+            <div class="mass-ch-top">
+              <h3>2. Выберите сотрудников <span class="n" id="mPeCnt">0</span></h3>
+              <div class="mass-qbtns">
+                <button class="btn sm" data-mq="all" type="button">Все</button>
+                <button class="btn sm" data-mq="sen" type="button">Старшие</button>
+                <button class="btn sm" data-mq="dep" type="button">Замы</button>
+                <button class="btn sm" data-mq="none" type="button">Снять</button>
+              </div>
+            </div>
+            <input id="mPeFilter" type="search" placeholder="Найти сотрудника" aria-label="Найти сотрудника">
+          </div>
+          <div class="mass-list" id="mPeList"></div>
+        </div>
+      </div>
+      <div class="mass-bar">
+        <div class="mass-fields">
+          <label>Приказ №<input id="mNo" placeholder="Напр. 12"></label>
+          <label>Дата приказа<input id="mDt" type="date"></label>
+          <label>Основание (для текста приказа)<input id="mReason" placeholder="За добросовестную службу и вклад в развитие команды"></label>
+        </div>
+        <div class="mass-acts">
+          <label class="only"><input id="mPub" type="checkbox" checked> Сразу опубликовать приказ о награждении</label>
+          <div class="row" style="margin-top:0">
+            <button class="btn" id="mRevoke" type="button">Снять у выбранных</button>
+            <button class="btn pri" id="mGrant" type="button">Выдать выбранным</button>
+          </div>
+        </div>
+        <div class="mass-msg" id="mMsg" role="status"></div>
+      </div>
     </div>
     <div class="tp" id="tp-awards" hidden>
       <div class="ah"><input id="awFilter" type="search" placeholder="Найти награду" aria-label="Найти награду"><button class="btn pri" id="addAw" type="button">+ Добавить награду</button></div>
@@ -338,11 +548,22 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
           <label>Заголовок<input id="eTitle"></label>
           <label>Описание<textarea id="eSub" rows="3"></textarea></label>
         </section>
+        <section class="box">
+          <h3>Подпись приказов по умолчанию</h3>
+          <p class="hint" style="margin:6px 0 12px">Эти данные автоматически подставляются в каждый новый приказ и при массовой выдаче наград.</p>
+          <div class="r2">
+            <label>Должность подписанта<input id="sRole" placeholder="Глава Karacikov Team"></label>
+            <label>Звание подписанта<input id="sRank" placeholder="Генерал-Полковник КК"></label>
+            <label>Подписант (И. Фамилия)<input id="sName" placeholder="Т. Карасиков"></label>
+          </div>
+          <label class="only" style="margin-top:12px!important"><input id="sStamp" type="checkbox" checked> Отображать печать Karacikov Team по умолчанию</label>
+        </section>
       </div>
     </div>
   </div>
 </div></div>
 
+<!-- Модалка профиля человека -->
 <div class="modal" id="pmodal" hidden>
   <div class="sheet pm" role="dialog" aria-modal="true" aria-label="Информация о человеке">
     <button class="x" id="pclose" type="button" aria-label="Закрыть">×</button>
@@ -357,7 +578,7 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 /* ==========================================================================
    1. КОНСТАНТЫ И УТИЛИТЫ
    ========================================================================== */
-const VER = 7;
+const VER = 8;
 const KEY = "kk-config";
 const SB_URL = "https://cpdkkzkizftmuceydyqp.supabase.co";
 const SB_KEY = "sb_publishable_De1nR8_tXRlkV-7BQB17IA_JZ30nQAt";
@@ -368,6 +589,39 @@ const uid = () => "x" + Math.random().toString(36).slice(2, 8);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const col = (x, d) => /^#[0-9a-f]{6}$/i.test(x || "") ? x : d;
 const pl = (n, f) => { const a = n % 100, b = n % 10; return a > 10 && a < 15 ? f[2] : b === 1 ? f[0] : b > 1 && b < 5 ? f[1] : f[2]; };
+const safePhoto = u => typeof u === "string" && /^(https?:\/\/|data:image\/(jpeg|jpg|png|webp|gif);base64,)/i.test(u.trim()) ? u.trim() : "";
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+function fmtDate(iso) {
+  if (!iso || typeof iso !== "string") return "";
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : iso;
+}
+const MONTHS_RU = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+function fmtDateLong(iso) {
+  if (!iso || typeof iso !== "string") return "";
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return iso;
+  const mon = MONTHS_RU[+m[2] - 1] || m[2];
+  return `${+m[3]} ${mon} ${m[1]} г.`;
+}
+function shortName(full) {
+  const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return parts[0][0].toUpperCase() + ". " + parts.slice(1).join(" ");
+  return full || "";
+}
+function nextDecreeNo(list) {
+  let max = 0;
+  (list || []).forEach(d => {
+    const m = String(d.no || "").match(/\d+/);
+    if (m) max = Math.max(max, parseInt(m[0], 10));
+  });
+  return String(max + 1);
+}
 
 const RANKS = [
   "Рядовой","Младший сержант","Сержант","Старший сержант","Старшина",
@@ -375,6 +629,14 @@ const RANKS = [
   "Капитан","Майор","Подполковник","Полковник",
   "Генерал-майор","Генерал-лейтенант","Генерал-полковник","Генерал"
 ].map(r => r + " КК");
+
+const DECREE_TYPES = {
+  appoint: { label: "Назначение на должность", short: "Назначение", cat: "staff", defTitle: "О назначении на должность" },
+  dismiss: { label: "Снятие с должности",      short: "Снятие",     cat: "staff", defTitle: "Об освобождении от занимаемой должности" },
+  rank:    { label: "Присвоение спецзвания",   short: "Спецзвание", cat: "rank",  defTitle: "О присвоении специального звания" },
+  award:   { label: "Награждение",             short: "Награждение",cat: "award", defTitle: "О награждении личного состава" },
+  custom:  { label: "Свободный приказ",        short: "Приказ",     cat: "custom",defTitle: "О внесении изменений" }
+};
 
 const RIBBON_STYLES = [
   ["c",   "Центральная полоса"],
@@ -617,14 +879,29 @@ const DEFAULT_AWARDS = [
 const DEFAULT_AWARD_MAP = new Map(DEFAULT_AWARDS.map(a => [a.id, a]));
 const DEFAULT_AWARD_RANK = new Map(DEFAULT_AWARDS.map((a, idx) => [a.id, idx]));
 
+function defaultSig(people) {
+  const L = (people || []).find(p => p.L) || (people || [])[0];
+  return {
+    role: "Глава Karacikov Team",
+    rank: L ? L.k : "Генерал-Полковник КК",
+    name: L ? shortName(L.n) : "Т. Карасиков",
+    stamp: true,
+    img: ""
+  };
+}
+
 /* ==========================================================================
-   3. SVG-ГРАФИКА: АВАТАРЫ, ПОГОНЫ, ПЛАНКИ, МЕДАЛИ И ОРДЕНА
+   3. SVG-ГРАФИКА: АВАТАРЫ (+ ФОТО), ПОГОНЫ, ПЛАНКИ, МЕДАЛИ, ОРДЕНА, ПЕЧАТЬ
    ========================================================================== */
 const AV = {
   m:'<svg viewBox="0 0 64 64"><path fill="#f3d98b" d="M9 64c1-15 10-23 23-23s22 8 23 23z"/><circle cx="32" cy="25" r="11" fill="#f3d98b"/><path fill="#c99a2e" d="M20.5 25c-1-11 5-17 12-17s13 6 11 17c-3-4-5-7-11-7s-8 3-12 7z"/></svg>',
   f:'<svg viewBox="0 0 64 64"><path fill="#c99a2e" d="M19 28c0-14 5-21 13-21s13 7 13 21v16H19z"/><path fill="#f3d98b" d="M9 64c1-15 10-23 23-23s22 8 23 23z"/><circle cx="32" cy="26" r="10.5" fill="#f3d98b"/><path fill="#c99a2e" d="M20 27c0-12 5-17 12-17s12 5 12 17c-4-5-7-9-12-9s-8 4-12 9z"/></svg>'
 };
-const ava = p => `<div class="ava" aria-hidden="true">${AV[p.g === "f" ? "f" : "m"]}</div>`;
+function ava(p) {
+  const ph = safePhoto(p && p.ph);
+  const img = ph ? `<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+  return `<div class="ava" aria-hidden="true">${img}${AV[p && p.g === "f" ? "f" : "m"]}</div>`;
+}
 
 function star(cx, cy, r, fill = "url(#silver)", stroke = "#6f7580", sw = ".7") {
   const pts = [];
@@ -697,7 +974,7 @@ function board(rank) {
   </svg>`;
 }
 
-/* Общий генератор полос ленты — используется и для планок, и для колодок медалей */
+/* Полосы ленты */
 function ribbonStripes(a, x0, w, h) {
   const c1 = col(a.c1, "#9e1128");
   const c2 = col(a.c2, "#f3d678");
@@ -735,7 +1012,7 @@ function ribbonStripes(a, x0, w, h) {
   return b;
 }
 
-/* Ордена (особые высшие награды) */
+/* Ордена */
 function order(a) {
   const v = a.v, G = "url(#gold)", K = "#6b4a08";
   const bk = x => `<g clip-path="url(#odblk)">${x}</g><path d="M6 .4H34V11L20 15.6 6 11Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".7"/>`;
@@ -761,13 +1038,13 @@ function order(a) {
   return `<svg class="od" viewBox="0 0 40 54" role="img" aria-label="${esc(a.n)}"><title>${esc(a.n)}</title>${blk}${med}</svg>`;
 }
 
-/* Компактная планка награды (для главной страницы и чекбоксов) */
+/* Планка */
 function ribbon(a) {
   if (a.v) return order(a);
   return `<svg class="rb" viewBox="0 0 30 11" preserveAspectRatio="none" role="img" aria-label="${esc(a.n)}"><title>${esc(a.n)}</title><g clip-path="url(#rbclip)">${ribbonStripes(a, 0, 30, 11)}<rect width="30" height="11" fill="url(#rbtex)"/><rect width="30" height="11" fill="url(#rbsheen)"/></g><rect x=".3" y=".3" width="29.4" height="10.4" rx="1.1" fill="none" stroke="#000" stroke-opacity=".55" stroke-width=".6"/><rect x="1" y="1" width="28" height="9" rx=".8" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".4"/></svg>`;
 }
 
-/* Геральдические эмблемы внутри медальона (центр 24, 51) */
+/* Эмблемы внутри медали */
 function medalEmblem(motif, fg, st, hi, lo) {
   switch (motif) {
     case "shield":
@@ -818,7 +1095,7 @@ function medalEmblem(motif, fg, st, hi, lo) {
   }
 }
 
-/* Полноценная медаль на пятиугольной колодке (для профиля и каталога) */
+/* Медаль на пятиугольной колодке */
 function medal(a) {
   if (a.v) return order(a);
   const m = a.m || "g";
@@ -862,6 +1139,29 @@ function medal(a) {
   return `<svg class="md" viewBox="0 0 48 74" role="img" aria-label="Медаль: ${esc(a.n)}"><title>${esc(a.n)}</title>${mount}${ring}${disc}</svg>`;
 }
 
+/* Официальная печать и авто-роспись для приказов */
+function sealSVG() {
+  const id = "sp" + uid();
+  return `<svg class="dec-seal" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><path id="${id}" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs>
+    <circle cx="60" cy="60" r="55" fill="none" stroke="#9e1128" stroke-width="2.4"/>
+    <circle cx="60" cy="60" r="50.5" fill="none" stroke="#9e1128" stroke-width="1" stroke-dasharray="2.5 2"/>
+    <circle cx="60" cy="60" r="32" fill="none" stroke="#9e1128" stroke-width="1.4"/>
+    <text fill="#9e1128" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="8.6" letter-spacing="1.6"><textPath href="#${id}" startOffset="3%">★ KARACIKOV TEAM • ШТАБ КОМАНДЫ •</textPath></text>
+    ${star(60, 56, 13, "none", "#9e1128", "1.6")}
+    <text x="60" y="79" text-anchor="middle" fill="#9e1128" font-family="PT Serif,Georgia,serif" font-weight="700" font-size="10.5">КТ</text>
+  </svg>`;
+}
+
+function autoSignSVG(name) {
+  const init = String(name || "КТ").replace(/[^А-ЯЁA-Z]/gi, "").slice(0, 2).toUpperCase() || "КТ";
+  return `<svg class="sig-auto" viewBox="0 0 160 60" aria-hidden="true">
+    <path d="M12 44 C26 14, 42 12, 34 38 C30 48, 52 16, 66 28 C76 36, 62 46, 82 34 C96 25, 110 22, 124 30 C134 36, 142 26, 150 22" fill="none" stroke="#1c3568" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M22 50 C58 43, 102 41, 144 44" fill="none" stroke="#1c3568" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    <text x="14" y="24" fill="#1c3568" font-family="PT Serif,Georgia,serif" font-style="italic" font-weight="700" font-size="13" opacity=".55">${esc(init)}</text>
+  </svg>`;
+}
+
 /* ==========================================================================
    4. СОСТОЯНИЕ И МИГРАЦИЯ КОНФИГУРАЦИИ
    ========================================================================== */
@@ -870,7 +1170,9 @@ let CFG = {
   title: $("ttl").textContent,
   sub: $("sub").textContent,
   people: clone(DEFAULT_PEOPLE),
-  awards: clone(DEFAULT_AWARDS)
+  awards: clone(DEFAULT_AWARDS),
+  decrees: [],
+  sigDef: defaultSig(DEFAULT_PEOPLE)
 };
 let P = CFG.people;
 
@@ -878,6 +1180,8 @@ function norm(c) {
   c.people.forEach(p => {
     p.id = p.id || uid();
     p.a = Array.isArray(p.a) ? p.a : [];
+    p.am = (p.am && typeof p.am === "object" && !Array.isArray(p.am)) ? p.am : {};
+    p.ph = typeof p.ph === "string" ? p.ph : "";
     if (p.z === undefined && Array.isArray(p.d)) p.z = p.d.length;
     delete p.d;
     p.w = p.w || "";
@@ -891,6 +1195,8 @@ function norm(c) {
       if (!a.i)  a.i  = (def && def.i)  || "star";
     }
   });
+  c.decrees = Array.isArray(c.decrees) ? c.decrees : [];
+  c.sigDef = (c.sigDef && typeof c.sigDef === "object") ? { ...defaultSig(c.people), ...c.sigDef } : defaultSig(c.people);
   return c;
 }
 
@@ -913,6 +1219,8 @@ function migrate(c) {
         : (a.v ? 500 : 10000);
       c.awards.sort((x, y) => rankOf(x) - rankOf(y));
     }
+    if (!Array.isArray(c.decrees)) c.decrees = [];
+    if (!c.sigDef) c.sigDef = defaultSig(c.people);
     c.ver = VER;
   }
   return c;
@@ -922,7 +1230,8 @@ const valid = c => !!(
   c && typeof c.title === "string" && typeof c.sub === "string" &&
   Array.isArray(c.people) &&
   c.people.every(p => p && typeof p.n === "string" && typeof p.r === "string" && typeof p.k === "string") &&
-  (c.awards === undefined || Array.isArray(c.awards))
+  (c.awards === undefined || Array.isArray(c.awards)) &&
+  (c.decrees === undefined || Array.isArray(c.decrees))
 );
 
 const awById = id => CFG.awards.find(a => a.id === id);
@@ -934,8 +1243,18 @@ function personAwards(p) {
     .sort((x, y) => (rank.get(x.id) ?? 9999) - (rank.get(y.id) ?? 9999));
 }
 
+function awardOrderLabel(meta) {
+  if (!meta) return "";
+  const no = String(meta.no || "").trim();
+  const dt = fmtDate(meta.dt);
+  if (no && dt) return `Приказ № ${no} от ${dt}`;
+  if (no) return `Приказ № ${no}`;
+  if (dt) return `Приказ от ${dt}`;
+  return "";
+}
+
 /* ==========================================================================
-   5. РЕНДЕР ГЛАВНОЙ СТРАНИЦЫ И ПРОФИЛЯ ЧЕЛОВЕКА
+   5. РЕНДЕР ГЛАВНОЙ СТРАНИЦЫ, ПРОФИЛЯ И ПУБЛИЧНЫХ ПРИКАЗОВ
    ========================================================================== */
 function ribs(p) {
   const list = personAwards(p);
@@ -963,6 +1282,7 @@ function render() {
   $("s1").style.display = L ? "" : "none";
   $("s2").style.display = S.length ? "" : "none";
   $("emp").style.display = P.length ? "none" : "block";
+  $("decCnt").textContent = (CFG.decrees || []).length;
 }
 
 function apply(c) {
@@ -973,6 +1293,58 @@ function apply(c) {
   render();
 }
 
+/* Бланк приказа (используется и в архиве, и в живом предпросмотре админки) */
+function decreeDocHTML(d, peopleSrc, awardsSrc, interactive = true) {
+  const tInfo = DECREE_TYPES[d.type] || DECREE_TYPES.custom;
+  const pMap = new Map((peopleSrc || []).map(p => [p.id, p]));
+  const aMap = new Map((awardsSrc || []).map(a => [a.id, a]));
+  const ppl = [...new Set(d.pids || [])].map(id => pMap.get(id)).filter(Boolean);
+  const aws = [...new Set(d.aids || [])].map(id => aMap.get(id)).filter(Boolean);
+  const sig = d.sig || {};
+  const sigImg = safePhoto(sig.img);
+  const sigGraphic = sigImg
+    ? `<img class="sig-img" src="${esc(sigImg)}" alt="Подпись">`
+    : autoSignSVG(sig.name);
+  const seal = sig.stamp !== false ? sealSVG() : "";
+
+  const pplHTML = ppl.length ? `<div class="dec-refs">${ppl.map(p =>
+    interactive
+      ? `<button type="button" class="pchip" data-open-p="${esc(p.id)}">${ava(p)}<span>${esc(p.n)}</span></button>`
+      : `<span class="pchip" style="cursor:default">${ava(p)}<span>${esc(p.n)}</span></span>`
+  ).join("")}</div>` : "";
+
+  const awsHTML = aws.length ? `<div class="dec-aw-row">${aws.map(a =>
+    `<span class="dec-aw-chip">${a.v ? order(a) : ribbon(a)}<span>${esc(a.n)}</span></span>`
+  ).join("")}</div>` : "";
+
+  return `
+    <article class="dec-doc" data-dec-id="${esc(d.id || "")}">
+      <div class="dec-top">
+        <div>
+          <div class="dec-org">Karacikov Team</div>
+          <div class="dec-no">ПРИКАЗ № ${esc(d.no || "—")}</div>
+        </div>
+        <div class="dec-meta">
+          <span class="dec-badge">${esc(tInfo.short)}</span>
+          <span class="dec-dt">${esc(fmtDateLong(d.dt) || "Дата не указана")}</span>
+        </div>
+      </div>
+      <div class="dec-ttl">${esc(d.title || tInfo.defTitle)}</div>
+      <p class="dec-txt">${esc(d.body || "")}</p>
+      ${awsHTML}
+      ${pplHTML}
+      <div class="dec-sig">
+        <div class="dec-sig-l">
+          <b>${esc(sig.role || "Глава Karacikov Team")}</b>
+          <span>${esc(sig.rank || "")}</span>
+        </div>
+        <div class="dec-sig-c">${seal}${sigGraphic}</div>
+        <div class="dec-sig-r">${esc(sig.name || "")}</div>
+      </div>
+    </article>`;
+}
+
+/* Профиль человека */
 const pm = $("pmodal");
 function openProfile(id) {
   const p = P.find(x => x.id === id);
@@ -980,8 +1352,19 @@ function openProfile(id) {
   const aw = personAwards(p);
   const ao = aw.filter(a => a.v);
   const am = aw.filter(a => !a.v);
-  const orderRow = a => `<div class="aw">${order(a)}<div class="aw-info"><b>${esc(a.n)}</b><p>${esc(a.d)}</p></div></div>`;
-  const medalRow = a => `<div class="aw">${medal(a)}<div class="aw-info"><div class="aw-head"><b>${esc(a.n)}</b>${ribbon(a)}</div><p>${esc(a.d)}</p></div></div>`;
+
+  const metaTag = a => {
+    const m = p.am && p.am[a.id];
+    const lbl = awardOrderLabel(m);
+    if (!lbl) return "";
+    const linked = m && m.oid && (CFG.decrees || []).some(d => d.id === m.oid);
+    return linked
+      ? `<button type="button" class="ord-tag" data-open-dec="${esc(m.oid)}">📜 ${esc(lbl)}</button>`
+      : `<span class="ord-tag">📜 ${esc(lbl)}</span>`;
+  };
+
+  const orderRow = a => `<div class="aw">${order(a)}<div class="aw-info"><b>${esc(a.n)}</b>${metaTag(a)}<p>${esc(a.d)}</p></div></div>`;
+  const medalRow = a => `<div class="aw">${medal(a)}<div class="aw-info"><div class="aw-head"><b>${esc(a.n)}</b>${ribbon(a)}</div>${metaTag(a)}<p>${esc(a.d)}</p></div></div>`;
 
   const zz = typeof p.z === "number" ? p.z : "—";
   const t = p.t === null || p.t === undefined || p.t === "" ? "—" : esc(p.t);
@@ -1011,8 +1394,74 @@ const closeProfile = () => { pm.hidden = true; };
     if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProfile(c.dataset.id); }
   });
 });
+$("pbody").addEventListener("click", e => {
+  const b = e.target.closest("[data-open-dec]");
+  if (b) { closeProfile(); openDecrees(b.dataset.openDec); }
+});
 $("pclose").onclick = closeProfile;
 pm.addEventListener("click", e => { if (e.target === pm) closeProfile(); });
+
+/* Публичное окно «Приказы» */
+const dm = $("dmodal");
+let decCat = "all";
+function sortedDecrees(list) {
+  return [...(list || [])].sort((a, b) => {
+    const dt = String(b.dt || "").localeCompare(String(a.dt || ""));
+    if (dt !== 0) return dt;
+    const na = parseInt(String(a.no || "").match(/\d+/)?.[0] || "0", 10);
+    const nb = parseInt(String(b.no || "").match(/\d+/)?.[0] || "0", 10);
+    if (nb !== na) return nb - na;
+    return (b.ts || 0) - (a.ts || 0);
+  });
+}
+function renderDecreesPublic(highlightId = "") {
+  const q = $("decSearch").value.trim().toLocaleLowerCase("ru");
+  const list = sortedDecrees(CFG.decrees).filter(d => {
+    const tInfo = DECREE_TYPES[d.type] || DECREE_TYPES.custom;
+    if (decCat !== "all" && tInfo.cat !== decCat) return false;
+    if (!q) return true;
+    const names = (d.pids || []).map(id => (P.find(x => x.id === id) || {}).n || "").join(" ");
+    const hay = `${d.no || ""} ${d.title || ""} ${d.body || ""} ${names} ${(d.sig && d.sig.name) || ""}`.toLocaleLowerCase("ru");
+    return hay.includes(q);
+  });
+  $("dbody").innerHTML = list.length
+    ? list.map(d => decreeDocHTML(d, P, CFG.awards, true)).join("")
+    : `<div class="empty" style="display:block">${(CFG.decrees || []).length ? "По вашему запросу приказы не найдены." : "Опубликованных приказов пока нет. Опубликовать приказ можно через админ-раздел."}</div>`;
+
+  if (highlightId) {
+    const el = $("dbody").querySelector(`[data-dec-id="${CSS.escape(highlightId)}"]`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("flash");
+      setTimeout(() => el.classList.remove("flash"), 2200);
+    }
+  }
+}
+function openDecrees(highlightId = "") {
+  decCat = "all";
+  $("decSearch").value = "";
+  $("decPills").querySelectorAll(".pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === "all"));
+  dm.hidden = false;
+  renderDecreesPublic(highlightId);
+  if (!highlightId) $("dbody").scrollTop = 0;
+  $("dclose").focus();
+}
+const closeDecrees = () => { dm.hidden = true; };
+$("decBtn").onclick = () => openDecrees();
+$("dclose").onclick = closeDecrees;
+dm.addEventListener("click", e => { if (e.target === dm) closeDecrees(); });
+$("decSearch").oninput = () => renderDecreesPublic();
+$("decPills").addEventListener("click", e => {
+  const b = e.target.closest(".pill");
+  if (!b) return;
+  decCat = b.dataset.cat;
+  $("decPills").querySelectorAll(".pill").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderDecreesPublic();
+});
+$("dbody").addEventListener("click", e => {
+  const b = e.target.closest("[data-open-p]");
+  if (b) { closeDecrees(); openProfile(b.dataset.openP); }
+});
 
 /* Подключение к Supabase и загрузка конфигурации */
 function sbHeaders(extra = {}) {
@@ -1020,7 +1469,6 @@ function sbHeaders(extra = {}) {
   if (SB_KEY.startsWith("eyJ")) h.Authorization = "Bearer " + SB_KEY;
   return h;
 }
-
 async function sbFetch(path, opts = {}) {
   const res = await fetch(SB_URL + "/rest/v1/" + path, {
     cache: "no-store",
@@ -1054,18 +1502,18 @@ async function loadRemote() {
   }
   return false;
 }
-
 loadRemote().catch(() => {});
 
 /* ==========================================================================
    6. АДМИН-РАЗДЕЛ
    ========================================================================== */
 let W = null, adminCode = "", dirty = false, closeAsked = false, entering = false;
-const ST = { sel: null, pt: "main" };
+const ST = { sel: null, pt: "main", decSel: null, mAws: new Set(), mPpl: new Set() };
 const modal = $("modal"), sheet = $("sheet"), gate = $("gate"), editor = $("editor"), status = $("status");
 
 const grp = p => p.L ? "L" : p.S ? "S" : "D";
 const cur = () => W.people.find(p => p.id === ST.sel);
+const curDec = () => W.decrees.find(d => d.id === ST.decSel);
 const isOrd = id => { const a = W.awards.find(x => x.id === id); return !!(a && a.v); };
 
 function setStatus(t, c) { status.textContent = t; status.className = "status " + (c || ""); }
@@ -1093,7 +1541,8 @@ modal.addEventListener("click", e => {
 $("closeEd").onclick = requestClose;
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (!pm.hidden) closeProfile();
+  if (!dm.hidden) closeDecrees();
+  else if (!pm.hidden) closeProfile();
   else if (!modal.hidden) requestClose();
 });
 
@@ -1101,7 +1550,9 @@ document.addEventListener("keydown", e => {
 const tabs = [...document.querySelectorAll(".tabs [data-tab]")];
 function showTab(t) {
   tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
-  ["people","awards","site"].forEach(k => $("tp-" + k).hidden = k !== t);
+  ["people","decrees","mass","awards","site"].forEach(k => $("tp-" + k).hidden = k !== t);
+  if (t === "mass") renderMass();
+  if (t === "decrees") { renderDecList(); renderDecEditor(); }
 }
 tabs.forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
@@ -1134,9 +1585,18 @@ async function tryEnter() {
     gate.hidden = true; editor.hidden = false; sheet.classList.remove("small");
     W = clone(CFG); dirty = false; closeAsked = false;
     ST.sel = W.people[0] && W.people[0].id; ST.pt = "main";
+    ST.decSel = W.decrees[0] && W.decrees[0].id;
+    ST.mAws = new Set(); ST.mPpl = new Set();
     $("eTitle").value = W.title; $("eSub").value = W.sub;
-    $("eFilter").value = ""; $("awFilter").value = "";
-    setStatus(""); showTab("people"); renderList(); renderPerson(); renderCat();
+    $("sRole").value = W.sigDef.role || "";
+    $("sRank").value = W.sigDef.rank || "";
+    $("sName").value = W.sigDef.name || "";
+    $("sStamp").checked = W.sigDef.stamp !== false;
+    $("eFilter").value = ""; $("dFilter").value = ""; $("awFilter").value = "";
+    $("mAwFilter").value = ""; $("mPeFilter").value = "";
+    $("mNo").value = nextDecreeNo(W.decrees); $("mDt").value = todayISO();
+    $("mReason").value = ""; $("mMsg").textContent = "";
+    setStatus(""); showTab("people"); renderList(); renderPerson(); renderCat(); renderDecList();
   } catch (e) {
     $("err").textContent = "Не удалось связаться с базой: " + ((e && e.message) || "проверьте интернет");
   } finally {
@@ -1148,8 +1608,38 @@ $("enter").onclick = tryEnter;
 $("code").addEventListener("keydown", e => { if (e.key === "Enter") tryEnter(); });
 $("eTitle").oninput = e => { W.title = e.target.value; mark(); };
 $("eSub").oninput = e => { W.sub = e.target.value; mark(); };
+$("sRole").oninput = e => { W.sigDef.role = e.target.value; mark(); };
+$("sRank").oninput = e => { W.sigDef.rank = e.target.value; mark(); };
+$("sName").oninput = e => { W.sigDef.name = e.target.value; mark(); };
+$("sStamp").onchange = e => { W.sigDef.stamp = e.target.checked; mark(); };
 
-/* Список людей */
+/* Сжатие загружаемого фото в аккуратный квадрат 240×240 JPEG */
+function compressPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Не удалось прочитать файл"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Неподдерживаемый формат изображения"));
+      img.onload = () => {
+        const size = 240;
+        const cv = document.createElement("canvas");
+        cv.width = size; cv.height = size;
+        const ctx = cv.getContext("2d");
+        const min = Math.min(img.width, img.height);
+        const sx = (img.width - min) / 2, sy = (img.height - min) / 2;
+        ctx.drawImage(img, sx, sy, min, min, 0, 0, size, size);
+        resolve(cv.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ==========================================================================
+   6A. ВКЛАДКА «ЛЮДИ» (с фото + № и датой приказа у наград)
+   ========================================================================== */
 function renderList() {
   const q = $("eFilter").value.trim().toLocaleLowerCase("ru");
   $("plist").innerHTML = W.people.map(p => {
@@ -1168,31 +1658,57 @@ $("plist").addEventListener("click", e => {
   renderList(); renderPerson(); $("pedit").scrollTop = 0;
 });
 
-/* Карточка редактирования человека */
 const seg = (name, label, items, val) =>
   `<div class="seg" data-seg="${name}" role="group" aria-label="${label}">${items.map(([v,t]) => `<button type="button" data-v="${v}" aria-pressed="${val === v}">${t}</button>`).join("")}</div>`;
 const num = (p, f, l) =>
   `<label>${l}<input type="number" min="0" data-f="${f}" value="${p[f] === null || p[f] === undefined ? "" : esc(p[f])}" placeholder="0"></label>`;
-function rankOpts(p) {
-  const curR = RANKS.find(r => r.toLowerCase() === p.k.toLowerCase());
-  const list = curR ? RANKS : [p.k, ...RANKS];
-  return list.map(r => `<option value="${esc(r)}"${(curR ? r === curR : r === p.k) ? " selected" : ""}>${esc(r)}</option>`).join("");
+function rankOpts(curRank) {
+  const curR = RANKS.find(r => r.toLowerCase() === String(curRank || "").toLowerCase());
+  const list = curR ? RANKS : (curRank ? [curRank, ...RANKS] : RANKS);
+  return list.map(r => `<option value="${esc(r)}"${(curR ? r === curR : r === curRank) ? " selected" : ""}>${esc(r)}</option>`).join("");
 }
+
 function mainHTML(p) {
+  const urlVal = p.ph && !p.ph.startsWith("data:") ? p.ph : "";
   return `
-    <div class="r1"><label>Имя и фамилия<input data-f="n" value="${esc(p.n)}"></label><label>Звание<select data-f="k">${rankOpts(p)}</select></label></div>
+    <div class="ph-box">
+      <div class="ph-prev">${ava(p)}</div>
+      <div class="ph-ctrls">
+        <div class="ph-btns">
+          <button class="btn sm pri" type="button" data-ph-up>Загрузить фото</button>
+          <input type="file" accept="image/*" data-ph-file hidden>
+          ${p.ph ? '<button class="btn sm" type="button" data-ph-del>Убрать фото</button>' : ""}
+          <span class="mut" style="font-size:12px">${p.ph && p.ph.startsWith("data:") ? "Фото загружено с устройства" : "или вставьте ссылку ниже"}</span>
+        </div>
+        <input type="url" data-f="ph" value="${esc(urlVal)}" placeholder="https://... (ссылка на фото, необязательно)" aria-label="Ссылка на фото">
+      </div>
+    </div>
+    <div class="r1"><label>Имя и фамилия<input data-f="n" value="${esc(p.n)}"></label><label>Звание<select data-f="k">${rankOpts(p.k)}</select></label></div>
     <label>Должность<input data-f="r" value="${esc(p.r)}"></label>
     <div class="r3">${seg("g","Раздел",[["L","Глава"],["S","Старший состав"],["D","Заместитель"]],grp(p))}${seg("s","Аватар",[["m","Мужчина"],["f","Женщина"]],p.g === "f" ? "f" : "m")}</div>
     <label>Чем занимается<textarea data-f="w" rows="4" placeholder="Обязанности и зона ответственности">${esc(p.w || "")}</textarea></label>
     <div class="r1">${num(p,"t","Личного состава в подчинении (человек)")}${num(p,"z","Заместителей в подчинении (человек)")}</div>`;
 }
+
 function counts(p) {
   const a = p.a || [], o = a.filter(isOrd).length;
   return { o, r: a.length - o };
 }
+
 function giveHTML(p) {
   const ids = new Set(p.a || []), c = counts(p);
-  const ck = a => `<label class="ck${ids.has(a.id) ? " on" : ""}" data-t="${esc(a.n.toLowerCase())}"><input type="checkbox" data-ck="${esc(a.id)}"${ids.has(a.id) ? " checked" : ""}>${ribbon(a)}<span>${esc(a.n)}</span></label>`;
+  const ck = a => {
+    const on = ids.has(a.id);
+    const m = (p.am && p.am[a.id]) || {};
+    return `<div class="cki${on ? " on" : ""}" data-t="${esc(a.n.toLowerCase())}">
+      <label class="ck"><input type="checkbox" data-ck="${esc(a.id)}"${on ? " checked" : ""}>${ribbon(a)}<span>${esc(a.n)}</span></label>
+      <div class="ck-meta"${on ? "" : " hidden"}>
+        <span>Приказ</span>
+        <input type="text" data-mno="${esc(a.id)}" value="${esc(m.no || "")}" placeholder="№" aria-label="Номер приказа">
+        <input type="date" data-mdt="${esc(a.id)}" value="${esc(m.dt || "")}" aria-label="Дата приказа">
+      </div>
+    </div>`;
+  };
   const ords = W.awards.filter(a => a.v), rb = W.awards.filter(a => !a.v);
   return `
     <div class="lbl">Ордена: выдано <b class="co">${c.o}</b> из ${ords.length}</div>
@@ -1203,12 +1719,13 @@ function giveHTML(p) {
     </div>
     <div class="awlist">${rb.map(ck).join("")}</div>`;
 }
+
 function renderPerson() {
   const p = cur(), el = $("pedit");
   if (!p) { el.innerHTML = '<p class="hint" style="padding:24px">Выберите человека слева или добавьте нового.</p>'; return; }
   const c = counts(p);
   el.innerHTML = `
-    <div class="ph2"><div class="pv">${board(p.k)}</div><div class="pt2"><h3>${esc(p.n)}</h3><div class="mut">${esc(p.k)} · ${esc(p.r)}</div></div>
+    <div class="ph2"><div class="pa">${ava(p)}</div><div class="pv">${board(p.k)}</div><div class="pt2"><h3>${esc(p.n)}</h3><div class="mut">${esc(p.k)} · ${esc(p.r)}</div></div>
       <div class="acts"><button class="ib" data-a="up" type="button" aria-label="Выше" title="Выше">↑</button><button class="ib" data-a="down" type="button" aria-label="Ниже" title="Ниже">↓</button><button class="ib del" data-a="del" type="button">Удалить</button></div>
     </div>
     <div class="subtabs" role="tablist">
@@ -1217,22 +1734,41 @@ function renderPerson() {
     </div>
     <div>${ST.pt === "main" ? mainHTML(p) : giveHTML(p)}</div>`;
 }
+
 function filterAw() {
   const pane = $("pedit");
   const q = (pane.querySelector("[data-awf]") || { value: "" }).value.trim().toLocaleLowerCase("ru");
   const only = (pane.querySelector("[data-only]") || {}).checked;
-  pane.querySelectorAll(".awlist .ck").forEach(l => {
-    const on = l.querySelector("input").checked;
+  pane.querySelectorAll(".awlist .cki").forEach(l => {
+    const on = l.querySelector('input[type="checkbox"]').checked;
     l.classList.toggle("hide", (!!q && !l.dataset.t.includes(q)) || (only && !on));
   });
 }
+
 $("pedit").addEventListener("input", e => {
   const t = e.target;
   if (t.hasAttribute("data-awf")) { filterAw(); return; }
-  const f = t.dataset.f, p = cur();
-  if (!f || !p) return;
+  const p = cur();
+  if (!p) return;
+  if (t.dataset.mno || t.dataset.mdt) {
+    const id = t.dataset.mno || t.dataset.mdt;
+    p.am = p.am || {};
+    p.am[id] = p.am[id] || {};
+    if (t.dataset.mno) p.am[id].no = t.value.trim();
+    if (t.dataset.mdt) p.am[id].dt = t.value;
+    if (!p.am[id].no && !p.am[id].dt && !p.am[id].oid) delete p.am[id];
+    mark();
+    return;
+  }
+  const f = t.dataset.f;
+  if (!f) return;
   if (f === "t" || f === "z") p[f] = t.value === "" ? null : Math.max(0, Math.floor(+t.value));
-  else p[f] = t.value;
+  else if (f === "ph") {
+    p.ph = t.value.trim();
+    const pv = $("pedit").querySelector(".ph-prev"); if (pv) pv.innerHTML = ava(p);
+    const pa = $("pedit").querySelector(".ph2 .pa"); if (pa) pa.innerHTML = ava(p);
+    renderList();
+  } else p[f] = t.value;
   if (f === "k") $("pedit").querySelector(".pv").innerHTML = board(p.k);
   if (f === "n" || f === "k" || f === "r") {
     $("pedit").querySelector(".pt2 h3").textContent = p.n;
@@ -1241,22 +1777,48 @@ $("pedit").addEventListener("input", e => {
   }
   mark();
 });
-$("pedit").addEventListener("change", e => {
+
+$("pedit").addEventListener("change", async e => {
   const t = e.target, p = cur();
   if (!p) return;
+  if (t.hasAttribute("data-ph-file")) {
+    const file = t.files && t.files[0];
+    if (!file) return;
+    try {
+      p.ph = await compressPhoto(file);
+      mark(); renderList(); renderPerson();
+    } catch (err) {
+      setStatus((err && err.message) || "Ошибка загрузки фото", "dirty");
+    }
+    return;
+  }
   if (t.hasAttribute("data-only")) { filterAw(); return; }
   const id = t.dataset.ck;
   if (!id) return;
   p.a = (p.a || []).filter(x => x !== id);
   if (t.checked) p.a.push(id);
-  t.closest(".ck").classList.toggle("on", t.checked);
+  const wrap = t.closest(".cki");
+  wrap.classList.toggle("on", t.checked);
+  const meta = wrap.querySelector(".ck-meta");
+  if (meta) meta.hidden = !t.checked;
   const c = counts(p), q = s => $("pedit").querySelector(s);
   q(".co").textContent = c.o; q(".cr").textContent = c.r; q(".cn").textContent = c.o + c.r;
   mark(); renderList(); filterAw();
 });
+
 $("pedit").addEventListener("click", e => {
   const p = cur();
   if (!p) return;
+  if (e.target.closest("[data-ph-up]")) {
+    const fi = $("pedit").querySelector("[data-ph-file]");
+    if (fi) fi.click();
+    return;
+  }
+  if (e.target.closest("[data-ph-del]")) {
+    p.ph = "";
+    mark(); renderList(); renderPerson();
+    return;
+  }
   const pt = e.target.closest("[data-pt]");
   if (pt) { ST.pt = pt.dataset.pt; renderPerson(); return; }
   const sb = e.target.closest(".seg button");
@@ -1265,6 +1827,8 @@ $("pedit").addEventListener("click", e => {
     if (t === "s") {
       p.g = v;
       sb.closest(".seg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === sb));
+      const pv = $("pedit").querySelector(".ph-prev"); if (pv) pv.innerHTML = ava(p);
+      const pa = $("pedit").querySelector(".ph2 .pa"); if (pa) pa.innerHTML = ava(p);
       renderList();
     } else {
       delete p.L; delete p.S;
@@ -1289,22 +1853,624 @@ $("pedit").addEventListener("click", e => {
   if (a === "down" && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
   mark(); renderList(); renderPerson();
 });
+
 $("add").onclick = () => {
-  const p = { id: uid(), r: "Должность", k: "Полковник КК", n: "Новый руководитель", g: "m", a: [], w: "", t: 0, z: 0 };
+  const p = { id: uid(), r: "Должность", k: "Полковник КК", n: "Новый руководитель", g: "m", ph: "", a: [], am: {}, w: "", t: 0, z: 0 };
   W.people.push(p); ST.sel = p.id; ST.pt = "main";
   $("eFilter").value = ""; showTab("people"); mark(); renderList(); renderPerson();
   $("plist").scrollTop = $("plist").scrollHeight;
-  const n = $("pedit").querySelector("input"); n.focus(); n.select();
+  const n = $("pedit").querySelector('input[data-f="n"]');
+  if (n) { n.focus(); n.select(); }
 };
 
-/* Каталог наград (медаль + планка в предпросмотре, 12 видов полос, 3 цвета, металл и эмблема) */
+/* ==========================================================================
+   6B. ВКЛАДКА «ПРИКАЗЫ» (ШАБЛОНЫ, ПОДПИСЬ НА CANVAS, АВТОПРИМЕНЕНИЕ)
+   ========================================================================== */
+function buildDecreeText(d) {
+  const tpl = d.tpl || {};
+  const pById = id => W.people.find(x => x.id === id);
+  const aById = id => W.awards.find(x => x.id === id);
+  const reason = String(tpl.reason || "").trim();
+
+  if (d.type === "appoint") {
+    const p = pById(tpl.pid || (d.pids && d.pids[0]));
+    const newRole = String(tpl.newRole || (p && p.r) || "Должность").trim();
+    const secMap = { L: "Глава команды", S: "Старший руководящий состав", D: "Заместители и направления" };
+    const secName = secMap[tpl.sec || "D"] || "";
+    d.title = `О назначении на должность`;
+    d.pids = p ? [p.id] : [];
+    const lines = [
+      reason || "В целях совершенствования работы и укрепления руководящего состава Karacikov Team",
+      "",
+      "ПРИКАЗЫВАЮ:",
+      `1. Назначить ${p ? `${p.k} ${p.n}` : "[ФИО сотрудника]"} на должность «${newRole}»${secName ? ` (${secName})` : ""}.`,
+      "2. Контроль за исполнением настоящего приказа оставляю за собой."
+    ];
+    d.body = lines.join("\n");
+  } else if (d.type === "dismiss") {
+    const p = pById(tpl.pid || (d.pids && d.pids[0]));
+    const role = String(tpl.oldRole || (p && p.r) || "занимаемой должности").trim();
+    d.title = `Об освобождении от занимаемой должности`;
+    d.pids = p ? [p.id] : [];
+    const lines = [
+      reason ? `В связи с ${reason}` : "В связи с организационно-штатными изменениями",
+      "",
+      "ПРИКАЗЫВАЮ:",
+      `1. Освободить ${p ? `${p.k} ${p.n}` : "[ФИО сотрудника]"} от занимаемой должности «${role}».`,
+      "2. Контроль за исполнением настоящего приказа оставляю за собой."
+    ];
+    d.body = lines.join("\n");
+  } else if (d.type === "rank") {
+    const p = pById(tpl.pid || (d.pids && d.pids[0]));
+    const newRank = String(tpl.newRank || (p && p.k) || "Полковник КК").trim();
+    const how = String(tpl.how || "в очередном порядке").trim();
+    d.title = `О присвоении специального звания`;
+    d.pids = p ? [p.id] : [];
+    const lines = [
+      reason || "За добросовестное исполнение служебных обязанностей и достигнутые результаты",
+      "",
+      "ПРИКАЗЫВАЮ:",
+      `1. Присвоить ${p ? `${p.k} ${p.n} (${p.r})` : "[ФИО сотрудника]"} специальное звание «${newRank}»${how ? ` ${how}` : ""}.`,
+      "2. Внести соответствующие изменения в учётные данные личного состава.",
+      "3. Контроль за исполнением настоящего приказа оставляю за собой."
+    ];
+    d.body = lines.join("\n");
+  } else if (d.type === "award") {
+    const ppl = (d.pids || []).map(pById).filter(Boolean);
+    const aws = (d.aids || []).map(aById).filter(Boolean);
+    d.title = ppl.length === 1 ? `О награждении ${ppl[0].n}` : "О награждении личного состава";
+    const awNames = aws.length ? aws.map(a => `«${a.n}»`).join(", ") : "[название награды]";
+    const recLines = ppl.length
+      ? ppl.map(p => `— ${p.k} ${p.n} (${p.r});`)
+      : ["— [список награждаемых];"];
+    const lines = [
+      reason || "За добросовестную службу, высокий профессионализм и вклад в развитие Karacikov Team",
+      "",
+      "ПРИКАЗЫВАЮ:",
+      `1. Наградить ${aws.length > 1 ? "наградами " : "наградой "}${awNames}:`,
+      ...recLines,
+      "2. Внести сведения о награждении в личные дела сотрудников.",
+      "3. Контроль за исполнением настоящего приказа оставляю за собой."
+    ];
+    d.body = lines.join("\n");
+  }
+}
+
+function applyDecreeToCards(d) {
+  const tpl = d.tpl || {};
+  const pById = id => W.people.find(x => x.id === id);
+  let msg = "";
+
+  if (d.type === "appoint") {
+    const p = pById(tpl.pid || (d.pids && d.pids[0]));
+    if (!p) return "Выберите сотрудника в шаблоне.";
+    if (tpl.newRole) p.r = tpl.newRole.trim();
+    const sec = tpl.sec || grp(p);
+    delete p.L; delete p.S;
+    if (sec === "L") { W.people.forEach(o => { if (o.L) { delete o.L; o.S = 1; } }); delete p.S; p.L = 1; }
+    else if (sec === "S") p.S = 1;
+    msg = `Обновлена должность у ${p.n}`;
+  } else if (d.type === "dismiss") {
+    const p = pById(tpl.pid || (d.pids && d.pids[0]));
+    if (!p) return "Выберите сотрудника в шаблоне.";
+    if (tpl.removePerson) {
+      const idx = W.people.indexOf(p);
+      if (idx >= 0) W.people.splice(idx, 1);
+      if (ST.sel === p.id) ST.sel = (W.people[0] && W.people[0].id) || null;
+      msg = `Карточка ${p.n} убрана из состава`;
+    } else {
+      p.r = "Освобождён(а) от должности";
+      msg = `Должность ${p.n} обновлена`;
+    }
+  } else if (d.type === "rank") {
+    const p = pById(tpl.pid || (d.pids && d.pids[0]));
+    if (!p) return "Выберите сотрудника в шаблоне.";
+    if (tpl.newRank) p.k = tpl.newRank;
+    msg = `Звание ${p.n} обновлено на «${p.k}»`;
+  } else if (d.type === "award") {
+    const ppl = (d.pids || []).map(pById).filter(Boolean);
+    const aids = (d.aids || []).filter(id => W.awards.some(a => a.id === id));
+    if (!ppl.length || !aids.length) return "Выберите хотя бы одного сотрудника и одну награду.";
+    let added = 0;
+    ppl.forEach(p => {
+      p.a = p.a || [];
+      p.am = p.am || {};
+      aids.forEach(aid => {
+        if (!p.a.includes(aid)) { p.a.push(aid); added++; }
+        p.am[aid] = { no: String(d.no || "").trim(), dt: d.dt || "", oid: d.id };
+      });
+    });
+    msg = `Выдано наград: ${added} (обновлено записей с № и датой для ${ppl.length} чел.)`;
+  } else {
+    return "Для свободного приказа автоматических изменений карточек нет.";
+  }
+  d.applied = true;
+  mark(); renderList(); renderPerson();
+  return msg;
+}
+
+function renderDecList() {
+  const q = $("dFilter").value.trim().toLocaleLowerCase("ru");
+  const sorted = sortedDecrees(W.decrees);
+  $("dlist").innerHTML = sorted.map(d => {
+    const tInfo = DECREE_TYPES[d.type] || DECREE_TYPES.custom;
+    if (q && !(String(d.no || "") + " " + (d.title || "") + " " + (d.body || "")).toLocaleLowerCase("ru").includes(q)) return "";
+    return `<button type="button" class="pi${d.id === ST.decSel ? " sel" : ""}" data-did="${esc(d.id)}">
+      <span class="pn"><b>№ ${esc(d.no || "—")} · ${esc(d.title || tInfo.defTitle)}</b><small>${esc(fmtDate(d.dt) || "Без даты")} · ${esc(tInfo.short)}${d.applied ? " · ✓ применён" : ""}</small></span>
+    </button>`;
+  }).join("") || '<p class="hint" style="padding:12px">Приказов пока нет. Нажмите «+ Приказ».</p>';
+  $("dN").textContent = W.decrees.length;
+}
+$("dFilter").oninput = renderDecList;
+$("dlist").addEventListener("click", e => {
+  const b = e.target.closest(".pi");
+  if (!b) return;
+  ST.decSel = b.dataset.did;
+  renderDecList(); renderDecEditor(); $("dedit").scrollTop = 0;
+});
+
+function peopleOpts(selId) {
+  return '<option value="">— Выберите сотрудника —</option>' +
+    W.people.map(p => `<option value="${esc(p.id)}"${p.id === selId ? " selected" : ""}>${esc(p.n)} (${esc(p.k)})</option>`).join("");
+}
+
+function decTemplateFieldsHTML(d) {
+  const tpl = d.tpl || {};
+  const pid = tpl.pid || (d.pids && d.pids[0]) || "";
+  if (d.type === "appoint") {
+    return `<div class="r1">
+      <label>Сотрудник<select data-dtpl="pid">${peopleOpts(pid)}</select></label>
+      <label>Раздел<select data-dtpl="sec">
+        <option value="L"${tpl.sec === "L" ? " selected" : ""}>Глава команды</option>
+        <option value="S"${tpl.sec === "S" ? " selected" : ""}>Старший состав</option>
+        <option value="D"${(!tpl.sec || tpl.sec === "D") ? " selected" : ""}>Заместители и направления</option>
+      </select></label>
+    </div>
+    <label>Новая должность<input data-dtpl="newRole" value="${esc(tpl.newRole || "")}" placeholder="Например: Заместитель по IT направлению"></label>
+    <label>Основание (необязательно)<input data-dtpl="reason" value="${esc(tpl.reason || "")}" placeholder="В целях совершенствования работы..."></label>`;
+  }
+  if (d.type === "dismiss") {
+    return `<div class="r1">
+      <label>Сотрудник<select data-dtpl="pid">${peopleOpts(pid)}</select></label>
+      <label>Снимаемая должность<input data-dtpl="oldRole" value="${esc(tpl.oldRole || "")}" placeholder="Подставляется автоматически"></label>
+    </div>
+    <label>Причина / основание<input data-dtpl="reason" value="${esc(tpl.reason || "")}" placeholder="собственным желанием / переводом на другую должность"></label>
+    <label class="only" style="margin-top:10px!important"><input type="checkbox" data-dtpl-ck="removePerson"${tpl.removePerson ? " checked" : ""}> При применении убрать карточку сотрудника из списка руководства</label>`;
+  }
+  if (d.type === "rank") {
+    return `<div class="r2">
+      <label>Сотрудник<select data-dtpl="pid">${peopleOpts(pid)}</select></label>
+      <label>Присваиваемое звание<select data-dtpl="newRank">${rankOpts(tpl.newRank || "Полковник КК")}</select></label>
+      <label>Порядок присвоения<select data-dtpl="how">
+        ${["в очередном порядке","досрочно","в порядке поощрения","за особые заслуги"].map(v => `<option value="${v}"${(tpl.how || "в очередном порядке") === v ? " selected" : ""}>${v}</option>`).join("")}
+      </select></label>
+    </div>
+    <label>Основание (необязательно)<input data-dtpl="reason" value="${esc(tpl.reason || "")}" placeholder="За добросовестное исполнение служебных обязанностей..."></label>`;
+  }
+  if (d.type === "award") {
+    const aSet = new Set(d.aids || []), pSet = new Set(d.pids || []);
+    return `
+      <label>Основание награждения<input data-dtpl="reason" value="${esc(tpl.reason || "")}" placeholder="За добросовестную службу и вклад в развитие Karacikov Team"></label>
+      <div class="r1" style="margin-top:10px">
+        <div>
+          <div class="lbl" style="margin-top:4px">Награды (<b class="d-ac">${aSet.size}</b>)</div>
+          <input type="search" data-df-aw placeholder="Поиск награды">
+          <div class="mini-list" data-dlist-aw>${W.awards.map(a =>
+            `<label class="ck" data-t="${esc(a.n.toLowerCase())}"><input type="checkbox" data-daid="${esc(a.id)}"${aSet.has(a.id) ? " checked" : ""}>${ribbon(a)}<span>${esc(a.n)}</span></label>`
+          ).join("")}</div>
+        </div>
+        <div>
+          <div class="lbl" style="margin-top:4px">Награждаемые (<b class="d-pc">${pSet.size}</b>)</div>
+          <input type="search" data-df-pe placeholder="Поиск сотрудника">
+          <div class="mini-list" data-dlist-pe>${W.people.map(p =>
+            `<label class="ck" data-t="${esc((p.n + " " + p.r).toLowerCase())}"><input type="checkbox" data-dpid="${esc(p.id)}"${pSet.has(p.id) ? " checked" : ""}>${ava(p)}<span>${esc(p.n)}</span></label>`
+          ).join("")}</div>
+        </div>
+      </div>`;
+  }
+  const pSet = new Set(d.pids || []);
+  return `<div class="lbl" style="margin-top:4px">Упомянутые сотрудники (необязательно, <b class="d-pc">${pSet.size}</b>)</div>
+    <div class="mini-list" data-dlist-pe>${W.people.map(p =>
+      `<label class="ck" data-t="${esc(p.n.toLowerCase())}"><input type="checkbox" data-dpid="${esc(p.id)}"${pSet.has(p.id) ? " checked" : ""}>${ava(p)}<span>${esc(p.n)}</span></label>`
+    ).join("")}</div>`;
+}
+
+function renderDecEditor() {
+  const d = curDec(), el = $("dedit");
+  if (!d) {
+    el.innerHTML = '<p class="hint" style="padding:24px">Выберите приказ слева или нажмите «+ Приказ», чтобы создать новый по шаблону.</p>';
+    return;
+  }
+  d.sig = d.sig || clone(W.sigDef);
+  const typeOpts = Object.entries(DECREE_TYPES).map(([k, v]) => `<option value="${k}"${d.type === k ? " selected" : ""}>${v.label}</option>`).join("");
+  el.innerHTML = `
+    <div class="ph2">
+      <div class="pt2"><h3>Приказ № ${esc(d.no || "—")}</h3><div class="mut">${esc(fmtDateLong(d.dt) || "Без даты")} · ${esc((DECREE_TYPES[d.type] || DECREE_TYPES.custom).label)}</div></div>
+      <div class="acts">
+        ${d.applied ? '<span class="ok-note">✓ Применён к карточкам</span>' : ""}
+        <button class="ib del" data-da="del" type="button">Удалить</button>
+      </div>
+    </div>
+
+    <div class="r2" style="margin-top:12px">
+      <label>Тип приказа (шаблон)<select data-df="type">${typeOpts}</select></label>
+      <label>Номер приказа<input data-df="no" value="${esc(d.no || "")}" placeholder="1"></label>
+      <label>Дата приказа<input data-df="dt" type="date" value="${esc(d.dt || "")}"></label>
+    </div>
+
+    <div class="tpl-box">
+      <h4>Поля шаблона</h4>
+      ${decTemplateFieldsHTML(d)}
+      <div class="row" style="margin-top:12px">
+        ${d.type !== "custom" ? '<button class="btn sm" type="button" data-da="gen">Сформировать текст по шаблону</button>' : ""}
+        ${d.type !== "custom" ? '<button class="btn sm pri" type="button" data-da="apply">Применить изменения к карточкам</button>' : ""}
+        <span class="mass-msg" id="decApplyMsg" style="font-size:12.5px"></span>
+      </div>
+    </div>
+
+    <label>Заголовок приказа<input data-df="title" value="${esc(d.title || "")}" placeholder="О назначении на должность"></label>
+    <label>Текст приказа<textarea data-df="body" rows="6" placeholder="ПРИКАЗЫВАЮ:...">${esc(d.body || "")}</textarea></label>
+
+    <div class="tpl-box">
+      <h4>Подпись и печать</h4>
+      <div class="r2">
+        <label>Должность<input data-dsig="role" value="${esc(d.sig.role || "")}" placeholder="Глава Karacikov Team"></label>
+        <label>Звание<input data-dsig="rank" value="${esc(d.sig.rank || "")}" placeholder="Генерал-Полковник КК"></label>
+        <label>Подписант<input data-dsig="name" value="${esc(d.sig.name || "")}" placeholder="Т. Карасиков"></label>
+      </div>
+      <label class="only" style="margin-top:10px!important"><input type="checkbox" data-dsig-ck="stamp"${d.sig.stamp !== false ? " checked" : ""}> Печать Karacikov Team на бланке</label>
+      <div class="lbl" style="margin-top:12px">Рукописная подпись (нарисуйте мышкой или пальцем — иначе подставится авто-роспись)</div>
+      <div class="sig-pad-wrap">
+        <canvas class="sig-canvas" id="sigCanvas" width="520" height="164"></canvas>
+        <div class="sig-pad-btns">
+          <button class="btn sm" type="button" data-da="sigClear">Очистить подпись</button>
+          <button class="btn sm" type="button" data-da="sigDef">Запомнить по умолчанию</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prev-wrap">
+      <div class="lbl">Предпросмотр бланка (так приказ увидят на сайте)</div>
+      <div id="decPrev">${decreeDocHTML(d, W.people, W.awards, false)}</div>
+    </div>`;
+
+  initSigPad(d);
+}
+
+function updateDecPreview() {
+  const d = curDec(), pv = $("decPrev");
+  if (d && pv) pv.innerHTML = decreeDocHTML(d, W.people, W.awards, false);
+}
+
+function initSigPad(d) {
+  const cv = $("sigCanvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  ctx.strokeStyle = "#162d5e";
+  ctx.lineWidth = 4.2;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  if (safePhoto(d.sig && d.sig.img)) {
+    const im = new Image();
+    im.onload = () => ctx.drawImage(im, 0, 0, cv.width, cv.height);
+    im.src = d.sig.img;
+  }
+
+  let drawing = false;
+  const pos = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+  };
+  cv.onpointerdown = e => {
+    e.preventDefault();
+    cv.setPointerCapture(e.pointerId);
+    drawing = true;
+    const pt = pos(e);
+    ctx.beginPath(); ctx.moveTo(pt.x, pt.y);
+  };
+  cv.onpointermove = e => {
+    if (!drawing) return;
+    const pt = pos(e);
+    ctx.lineTo(pt.x, pt.y); ctx.stroke();
+  };
+  const stop = () => {
+    if (!drawing) return;
+    drawing = false;
+    d.sig = d.sig || clone(W.sigDef);
+    d.sig.img = cv.toDataURL("image/png");
+    mark(); updateDecPreview();
+  };
+  cv.onpointerup = stop;
+  cv.onpointercancel = stop;
+}
+
+$("dedit").addEventListener("input", e => {
+  const t = e.target, d = curDec();
+  if (!d) return;
+  if (t.hasAttribute("data-df-aw")) {
+    const q = t.value.trim().toLocaleLowerCase("ru");
+    $("dedit").querySelectorAll("[data-dlist-aw] .ck").forEach(l => l.hidden = !!q && !l.dataset.t.includes(q));
+    return;
+  }
+  if (t.hasAttribute("data-df-pe")) {
+    const q = t.value.trim().toLocaleLowerCase("ru");
+    $("dedit").querySelectorAll("[data-dlist-pe] .ck").forEach(l => l.hidden = !!q && !l.dataset.t.includes(q));
+    return;
+  }
+  if (t.dataset.df) {
+    const f = t.dataset.df;
+    d[f] = t.value;
+    if (f === "type") {
+      d.tpl = d.tpl || {};
+      d.title = (DECREE_TYPES[d.type] || DECREE_TYPES.custom).defTitle;
+      mark(); renderDecList(); renderDecEditor();
+      return;
+    }
+    if (f === "no" || f === "dt" || f === "title") {
+      const h = $("dedit").querySelector(".pt2 h3"); if (h) h.textContent = "Приказ № " + (d.no || "—");
+      const m = $("dedit").querySelector(".pt2 .mut"); if (m) m.textContent = `${fmtDateLong(d.dt) || "Без даты"} · ${(DECREE_TYPES[d.type] || DECREE_TYPES.custom).label}`;
+      renderDecList();
+    }
+    mark(); updateDecPreview();
+    return;
+  }
+  if (t.dataset.dtpl) {
+    d.tpl = d.tpl || {};
+    const k = t.dataset.dtpl;
+    d.tpl[k] = t.value;
+    if (k === "pid") {
+      const p = W.people.find(x => x.id === t.value);
+      d.pids = p ? [p.id] : [];
+      if (p) {
+        if (d.type === "dismiss") {
+          d.tpl.oldRole = p.r;
+          const inp = $("dedit").querySelector('[data-dtpl="oldRole"]'); if (inp) inp.value = p.r;
+        }
+        if (d.type === "appoint" && !d.tpl.newRole) {
+          d.tpl.sec = grp(p);
+          const s = $("dedit").querySelector('[data-dtpl="sec"]'); if (s) s.value = d.tpl.sec;
+        }
+      }
+      updateDecPreview();
+    }
+    mark(); return;
+  }
+  if (t.dataset.dsig) {
+    d.sig = d.sig || clone(W.sigDef);
+    d.sig[t.dataset.dsig] = t.value;
+    mark(); updateDecPreview();
+  }
+});
+
+$("dedit").addEventListener("change", e => {
+  const t = e.target, d = curDec();
+  if (!d) return;
+  if (t.dataset.dtplCk) {
+    d.tpl = d.tpl || {};
+    d.tpl[t.dataset.dtplCk] = t.checked;
+    mark(); return;
+  }
+  if (t.dataset.dsigCk) {
+    d.sig = d.sig || clone(W.sigDef);
+    d.sig[t.dataset.dsigCk] = t.checked;
+    mark(); updateDecPreview(); return;
+  }
+  if (t.dataset.daid) {
+    const id = t.dataset.daid;
+    d.aids = (d.aids || []).filter(x => x !== id);
+    if (t.checked) d.aids.push(id);
+    const cnt = $("dedit").querySelector(".d-ac"); if (cnt) cnt.textContent = d.aids.length;
+    mark(); updateDecPreview(); return;
+  }
+  if (t.dataset.dpid) {
+    const id = t.dataset.dpid;
+    d.pids = (d.pids || []).filter(x => x !== id);
+    if (t.checked) d.pids.push(id);
+    const cnt = $("dedit").querySelector(".d-pc"); if (cnt) cnt.textContent = d.pids.length;
+    mark(); updateDecPreview(); return;
+  }
+});
+
+$("dedit").addEventListener("click", e => {
+  const b = e.target.closest("[data-da]"), d = curDec();
+  if (!b || !d) return;
+  const a = b.dataset.da;
+  if (a === "gen") {
+    buildDecreeText(d);
+    mark(); renderDecList(); renderDecEditor();
+    return;
+  }
+  if (a === "apply") {
+    const msg = applyDecreeToCards(d);
+    renderDecList(); renderDecEditor();
+    const el = $("decApplyMsg"); if (el) el.textContent = msg;
+    return;
+  }
+  if (a === "sigClear") {
+    d.sig = d.sig || clone(W.sigDef);
+    d.sig.img = "";
+    const cv = $("sigCanvas"); if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
+    mark(); updateDecPreview(); return;
+  }
+  if (a === "sigDef") {
+    W.sigDef = clone(d.sig || defaultSig(W.people));
+    $("sRole").value = W.sigDef.role || "";
+    $("sRank").value = W.sigDef.rank || "";
+    $("sName").value = W.sigDef.name || "";
+    $("sStamp").checked = W.sigDef.stamp !== false;
+    mark();
+    setStatus("Подпись сохранена как основная для новых приказов", "ok");
+    return;
+  }
+  if (a === "del") {
+    if (!b.classList.contains("sure")) {
+      b.classList.add("sure"); b.textContent = "Точно удалить?";
+      setTimeout(() => { b.classList.remove("sure"); b.textContent = "Удалить"; }, 3000);
+      return;
+    }
+    const i = W.decrees.indexOf(d);
+    if (i >= 0) W.decrees.splice(i, 1);
+    ST.decSel = (W.decrees[0] && W.decrees[0].id) || null;
+    mark(); renderDecList(); renderDecEditor();
+  }
+});
+
+$("addDec").onclick = () => {
+  const d = {
+    id: "dec_" + uid(),
+    no: nextDecreeNo(W.decrees),
+    dt: todayISO(),
+    type: "appoint",
+    title: DECREE_TYPES.appoint.defTitle,
+    body: "",
+    pids: [],
+    aids: [],
+    tpl: { sec: "D", how: "в очередном порядке" },
+    sig: clone(W.sigDef || defaultSig(W.people)),
+    ts: Date.now()
+  };
+  W.decrees.unshift(d);
+  ST.decSel = d.id;
+  $("dFilter").value = "";
+  showTab("decrees");
+  mark(); renderDecList(); renderDecEditor();
+};
+
+/* ==========================================================================
+   6C. ВКЛАДКА «МАССОВАЯ ВЫДАЧА НАГРАД»
+   ========================================================================== */
+function renderMass() {
+  const aq = $("mAwFilter").value.trim().toLocaleLowerCase("ru");
+  const pq = $("mPeFilter").value.trim().toLocaleLowerCase("ru");
+
+  $("mAwList").innerHTML = W.awards.map(a => {
+    if (aq && !a.n.toLocaleLowerCase("ru").includes(aq)) return "";
+    const on = ST.mAws.has(a.id);
+    return `<label class="ck${on ? " on" : ""}"><input type="checkbox" data-maw="${esc(a.id)}"${on ? " checked" : ""}>${ribbon(a)}<span>${esc(a.n)}</span></label>`;
+  }).join("") || '<p class="hint" style="padding:10px">Ничего не найдено.</p>';
+
+  const selAwIds = [...ST.mAws];
+  $("mPeList").innerHTML = W.people.map(p => {
+    if (pq && !(p.n + " " + p.r + " " + p.k).toLocaleLowerCase("ru").includes(pq)) return "";
+    const on = ST.mPpl.has(p.id);
+    const haveCnt = selAwIds.filter(id => (p.a || []).includes(id)).length;
+    const tag = selAwIds.length
+      ? (haveCnt === selAwIds.length ? '<span class="mass-tag has">уже есть</span>' : (haveCnt ? `<span class="mass-tag">${haveCnt}/${selAwIds.length}</span>` : ""))
+      : "";
+    return `<label class="ck${on ? " on" : ""}"><input type="checkbox" data-mpe="${esc(p.id)}"${on ? " checked" : ""}>${ava(p)}<span>${esc(p.n)}</span>${tag}</label>`;
+  }).join("") || '<p class="hint" style="padding:10px">Никого не найдено.</p>';
+
+  $("mAwCnt").textContent = ST.mAws.size;
+  $("mPeCnt").textContent = ST.mPpl.size;
+}
+$("mAwFilter").oninput = renderMass;
+$("mPeFilter").oninput = renderMass;
+$("mAwList").addEventListener("change", e => {
+  const id = e.target.dataset.maw; if (!id) return;
+  if (e.target.checked) ST.mAws.add(id); else ST.mAws.delete(id);
+  renderMass();
+});
+$("mPeList").addEventListener("change", e => {
+  const id = e.target.dataset.mpe; if (!id) return;
+  if (e.target.checked) ST.mPpl.add(id); else ST.mPpl.delete(id);
+  renderMass();
+});
+$("mAwClear").onclick = () => { ST.mAws.clear(); renderMass(); };
+document.querySelectorAll("[data-mq]").forEach(b => b.onclick = () => {
+  const mode = b.dataset.mq;
+  ST.mPpl.clear();
+  if (mode === "all") W.people.forEach(p => ST.mPpl.add(p.id));
+  else if (mode === "sen") W.people.filter(p => p.L || p.S).forEach(p => ST.mPpl.add(p.id));
+  else if (mode === "dep") W.people.filter(p => !p.L && !p.S).forEach(p => ST.mPpl.add(p.id));
+  renderMass();
+});
+
+$("mGrant").onclick = () => {
+  const aids = [...ST.mAws], pids = [...ST.mPpl];
+  if (!aids.length || !pids.length) {
+    $("mMsg").textContent = "Выберите хотя бы одну награду и одного сотрудника.";
+    return;
+  }
+  const no = $("mNo").value.trim();
+  const dt = $("mDt").value;
+  const pub = $("mPub").checked;
+  let oid = "";
+
+  if (pub) {
+    const dec = {
+      id: "dec_" + uid(),
+      no: no || nextDecreeNo(W.decrees),
+      dt: dt || todayISO(),
+      type: "award",
+      title: "",
+      body: "",
+      pids: [...pids],
+      aids: [...aids],
+      tpl: { reason: $("mReason").value.trim() },
+      sig: clone(W.sigDef || defaultSig(W.people)),
+      applied: true,
+      ts: Date.now()
+    };
+    buildDecreeText(dec);
+    W.decrees.unshift(dec);
+    oid = dec.id;
+    $("mNo").value = nextDecreeNo(W.decrees);
+  }
+
+  let added = 0;
+  pids.forEach(pid => {
+    const p = W.people.find(x => x.id === pid);
+    if (!p) return;
+    p.a = p.a || []; p.am = p.am || {};
+    aids.forEach(aid => {
+      if (!p.a.includes(aid)) { p.a.push(aid); added++; }
+      if (no || dt || oid) p.am[aid] = { no: no || (pub ? W.decrees[0].no : ""), dt: dt || (pub ? W.decrees[0].dt : ""), oid };
+    });
+  });
+
+  mark(); renderList(); renderPerson(); renderDecList(); renderMass();
+  $("mMsg").textContent = `Выдано наград: ${added} (сотрудников: ${pids.length})${pub ? " + опубликован приказ № " + W.decrees[0].no : ""}. Нажмите «Сохранить».`;
+};
+
+$("mRevoke").onclick = () => {
+  const aids = [...ST.mAws], pids = [...ST.mPpl];
+  if (!aids.length || !pids.length) {
+    $("mMsg").textContent = "Выберите награды и сотрудников для снятия.";
+    return;
+  }
+  let removed = 0;
+  pids.forEach(pid => {
+    const p = W.people.find(x => x.id === pid);
+    if (!p || !Array.isArray(p.a)) return;
+    aids.forEach(aid => {
+      if (p.a.includes(aid)) { p.a = p.a.filter(x => x !== aid); removed++; }
+      if (p.am && p.am[aid]) delete p.am[aid];
+    });
+  });
+  mark(); renderList(); renderPerson(); renderMass();
+  $("mMsg").textContent = `Снято наград: ${removed}. Нажмите «Сохранить».`;
+};
+
+/* ==========================================================================
+   6D. ВКЛАДКА «КАТАЛОГ НАГРАД» (со стрелками ↑/↓)
+   ========================================================================== */
 const opts = (list, val) => list.map(([v,t]) => `<option value="${v}"${val === v ? " selected" : ""}>${t}</option>`).join("");
 function catPreview(a) {
   return a.v ? order(a) : `${medal(a)}${ribbon(a)}`;
 }
+function findPeerIndex(idx, dir) {
+  const isO = !!W.awards[idx].v;
+  for (let j = idx + dir; j >= 0 && j < W.awards.length; j += dir) {
+    if (!!W.awards[j].v === isO) return j;
+  }
+  return -1;
+}
 function catRow(a, i) {
+  const canUp = findPeerIndex(i, -1) >= 0;
+  const canDn = findPeerIndex(i, 1) >= 0;
   const designRow = a.v
-    ? '<div class="mut" style="font-size:13px">Орден: меняются название и описание</div>'
+    ? '<div class="mut" style="font-size:13px">Орден: меняются название, описание и порядок</div>'
     : `<div class="r2">
         <select data-f="s" aria-label="Вид полос планки">${opts(RIBBON_STYLES, a.s || "c")}</select>
         <select data-f="m" aria-label="Металл медали">${opts(MEDAL_METALS, a.m || "g")}</select>
@@ -1321,7 +2487,14 @@ function catRow(a, i) {
         <input data-f="n" value="${esc(a.n)}" placeholder="Название" aria-label="Название награды">
         <input data-f="d" value="${esc(a.d)}" placeholder="За что вручается" aria-label="Описание награды">
         ${designRow}
-        <div class="r3" style="margin-top:2px">${colors}<div class="acts"><button class="ib del" data-a="adel" type="button">Удалить</button></div></div>
+        <div class="r3" style="margin-top:2px">
+          ${colors}
+          <div class="acts">
+            <button class="ib" data-a="aup" type="button" aria-label="Выше" title="Выше"${canUp ? "" : " disabled"}>↑</button>
+            <button class="ib" data-a="adown" type="button" aria-label="Ниже" title="Ниже"${canDn ? "" : " disabled"}>↓</button>
+            <button class="ib del" data-a="adel" type="button">Удалить</button>
+          </div>
+        </div>
       </div>
     </div>`;
 }
@@ -1349,17 +2522,30 @@ $("awards").addEventListener("change", e => {
   if (e.target.dataset.f === "n" && ST.pt === "aw") renderPerson();
 });
 $("awards").addEventListener("click", e => {
-  const b = e.target.closest('[data-a="adel"]');
+  const b = e.target.closest("[data-a]");
   if (!b) return;
-  if (!b.classList.contains("sure")) {
-    b.classList.add("sure"); b.textContent = "Точно удалить?";
-    setTimeout(() => { b.classList.remove("sure"); b.textContent = "Удалить"; }, 3000);
+  const i = +b.closest(".er").dataset.i, act = b.dataset.a;
+  if (act === "aup" || act === "adown") {
+    const j = findPeerIndex(i, act === "aup" ? -1 : 1);
+    if (j < 0) return;
+    [W.awards[i], W.awards[j]] = [W.awards[j], W.awards[i]];
+    mark(); renderCat(); if (ST.pt === "aw") renderPerson();
     return;
   }
-  const i = +b.closest(".er").dataset.i, id = W.awards[i].id;
-  W.awards.splice(i, 1);
-  W.people.forEach(p => p.a = (p.a || []).filter(x => x !== id));
-  mark(); renderCat(); renderList(); renderPerson();
+  if (act === "adel") {
+    if (!b.classList.contains("sure")) {
+      b.classList.add("sure"); b.textContent = "Точно удалить?";
+      setTimeout(() => { b.classList.remove("sure"); b.textContent = "Удалить"; }, 3000);
+      return;
+    }
+    const id = W.awards[i].id;
+    W.awards.splice(i, 1);
+    W.people.forEach(p => {
+      p.a = (p.a || []).filter(x => x !== id);
+      if (p.am && p.am[id]) delete p.am[id];
+    });
+    mark(); renderCat(); renderList(); renderPerson();
+  }
 });
 $("addAw").onclick = () => {
   W.awards.push({ id: uid(), n: "Новая награда", d: "", c1: "#9e1128", c2: "#f3d678", c3: "#ffffff", s: "cb", m: "g", i: "star" });
@@ -1369,7 +2555,9 @@ $("addAw").onclick = () => {
   const n = l.querySelector("input"); n.focus(); n.select();
 };
 
-/* Сохранение в Supabase */
+/* ==========================================================================
+   6E. СОХРАНЕНИЕ В SUPABASE
+   ========================================================================== */
 async function persist(c) {
   let err = "";
   try {
