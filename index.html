@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#5e0a18">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#140f10" media="(prefers-color-scheme: dark)">
 <title>Karacikov Team — Руководство</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=PT+Serif:wght@400;700&display=swap">
 <style>
-:root{--bg:#f6f1ee;--card:#fff;--ink:#241a1c;--muted:#7a6c70;--line:#eadcd9;--red:#a50f28;--gold:#b8892b;--shadow:0 12px 30px rgba(60,10,20,.09);
---serif:"PT Serif",Georgia,serif;--sans:"Manrope",system-ui,Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--shadow:0 12px 30px rgba(0,0,0,.4);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--shadow:0 12px 30px rgba(0,0,0,.4);color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+:root{--top:#ffffff;--bg:#f6f1ee;--card:#fff;--ink:#241a1c;--muted:#7a6c70;--line:#eadcd9;--red:#a50f28;--gold:#b8892b;--shadow:0 12px 30px rgba(60,10,20,.09);
+--serif:"PT Serif",Georgia,serif;--sans:"Manrope",system-ui,Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--top:#140f10;--bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--shadow:0 12px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--top:#140f10;--bg:#140f10;--card:#1f1819;--ink:#f4ebea;--muted:#ab9b9f;--line:#33262a;--shadow:0 12px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--top);scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font-family:var(--sans)}
 .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
 .hero{background:radial-gradient(120% 140% at 85% 0,#8d1228 0,#5e0a18 55%,#3a0610 100%);color:#fff;padding:56px 0 52px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,transparent,#e3c46d 20%,#b8892b 50%,#e3c46d 80%,transparent)}
@@ -40,6 +41,7 @@ h2{font:700 26px var(--serif);margin:0}
 .empty{display:none;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
 footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 @media (max-width:700px){.grid{grid-template-columns:1fr}.lead{grid-template-columns:auto 1fr}.lead .pg{grid-column:1/-1;justify-self:start;width:170px}.sec-h span{display:none}.pg{width:92px}}
+@media (max-width:700px),(hover:none) and (pointer:coarse){:root{padding-top:calc(env(safe-area-inset-top,0px) + 36px)}.hero{padding-top:42px}}
 
 
 /* крупнее + карточка человека + награды */
