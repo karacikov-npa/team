@@ -1088,7 +1088,7 @@ function fmtDateLong(iso) {
 
 function totalActiveStaff(people) {
   return (people || [])
-    .filter(p => !p.arch)
+    .filter(p => !p.arch && !p.L && !p.S)
     .reduce((acc, p) => acc + (Number(p.t) || 0), 0);
 }
 function effectiveStaffCount(p, people) {
@@ -1995,7 +1995,7 @@ function openStats() {
   const active = P.filter(p => !p.arch);
   const totalStaff = totalActiveStaff(P);
   const dirs = active.filter(p => !p.L && !p.S);
-  const avg = dirs.length ? Math.round(dirs.reduce((acc, p) => acc + (Number(p.t) || 0), 0) / dirs.length) : 0;
+  const avg = dirs.length ? Math.round(totalStaff / dirs.length) : 0;
   const ranked = [...active].sort((a, b) => (Number(b.t) || 0) - (Number(a.t) || 0));
   const maxT = Math.max(1, ...ranked.map(p => effectiveStaffCount(p, P)));
 
