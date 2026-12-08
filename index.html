@@ -739,7 +739,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   <div class="arch-bar" id="archBar">
     <button type="button" class="arch-open-btn" id="archBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
-      <span>Архив бывших руководителей</span>
+      <span>Архив старших заместителей</span>
       <span class="arch-cnt" id="archCnt">0</span>
     </button>
   </div>
@@ -860,7 +860,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h13"/><path d="M3 12h9"/><path d="M3 18h5"/><path d="M18 6v12"/><path d="m15 15 3 3 3-3"/></svg>
             <span>Замы: по давности на должности</span>
           </button>
-          <button class="btn sm" id="addArch" type="button" title="Добавить в архив бывшего руководителя, уволившегося ранее">
+          <button class="btn sm" id="addArch" type="button" title="Добавить в архив старшего заместителя, уволившегося ранее">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
             <span>+ Добавить в архив</span>
           </button>
@@ -1016,8 +1016,8 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   <div class="sheet sm-modal" role="dialog" aria-modal="true" aria-label="Архив бывших руководителей">
     <button class="x" id="aclose" type="button" aria-label="Закрыть">×</button>
     <header class="dm-h">
-      <h2>Архив бывших руководителей</h2>
-      <p>Сотрудники, завершившие работу на руководящих должностях: звания, награды и причины ухода.</p>
+      <h2>Архив старших заместителей</h2>
+      <p>Старшие заместители, завершившие работу на должности: звания, награды и причины увольнения.</p>
     </header>
     <div class="dm-body" id="abody"></div>
   </div>
@@ -1084,6 +1084,17 @@ function fmtDateLong(iso) {
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return iso;
   return `${+m[3]} ${MONTHS_RU[+m[2] - 1] || m[2]} ${m[1]} г.`;
+}
+
+function totalActiveStaff(people) {
+  return (people || [])
+    .filter(p => !p.arch)
+    .reduce((acc, p) => acc + (Number(p.t) || 0), 0);
+}
+function effectiveStaffCount(p, people) {
+  if (!p) return 0;
+  if (p.L && !p.arch) return totalActiveStaff(people);
+  return Number(p.t) || 0;
 }
 
 function parseISO(iso) {
@@ -1816,7 +1827,7 @@ function render() {
   $("decCntLbl").textContent = pl(decN, ["приказ", "приказа", "приказов"]);
 
   // Сводка по численности в шапке (по действующему составу, награды — по всем)
-  const totalStaff = active.reduce((acc, p) => acc + (Number(p.t) || 0), 0);
+  const totalStaff = totalActiveStaff(P);
   const totalAwards = P.reduce((acc, p) => acc + (Array.isArray(p.a) ? p.a.length : 0), 0);
   $("hsTotal").textContent = fmtNum(totalStaff);
   $("hsLeaders").textContent = fmtNum(active.length);
@@ -1922,7 +1933,8 @@ function openProfile(id) {
   const medalRow = a => `<div class="aw">${medal(a)}<div class="aw-info"><div class="aw-head"><b>${esc(a.n)}</b>${ribbon(a)}</div>${metaTag(a)}<p>${esc(a.d)}</p></div></div>`;
 
   const zz = typeof p.z === "number" ? p.z : "—";
-  const t = p.t === null || p.t === undefined || p.t === "" ? "—" : esc(p.t);
+  const rawT = effectiveStaffCount(p, P);
+  const t = (p.L && !p.arch) ? fmtNum(rawT) : (p.t === null || p.t === undefined || p.t === "" ? "—" : esc(p.t));
   $("pbody").innerHTML = `
     <div class="ph">${safePhoto(p.ph) ? `<button type="button" class="ph-zoom" data-zoom-p="${esc(p.id)}" aria-label="Открыть фото крупнее">${ava(p)}<span class="ph-zoom-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></button>` : ava(p)}<div class="pt"><h2>${esc(p.n)}</h2><div class="rank">${esc(p.k)}</div><div class="role">${esc(p.r)}</div></div>${board(p.k)}</div>
     ${p.arch ? "" : `<div class="stats">
@@ -1981,11 +1993,11 @@ let smAwTab = "orders";
 
 function openStats() {
   const active = P.filter(p => !p.arch);
-  const totalStaff = active.reduce((acc, p) => acc + (Number(p.t) || 0), 0);
+  const totalStaff = totalActiveStaff(P);
   const dirs = active.filter(p => !p.L && !p.S);
   const avg = dirs.length ? Math.round(dirs.reduce((acc, p) => acc + (Number(p.t) || 0), 0) / dirs.length) : 0;
   const ranked = [...active].sort((a, b) => (Number(b.t) || 0) - (Number(a.t) || 0));
-  const maxT = Math.max(1, ...ranked.map(p => Number(p.t) || 0));
+  const maxT = Math.max(1, ...ranked.map(p => effectiveStaffCount(p, P)));
 
   $("smTabs").hidden = true;
   $("smTitle").textContent = "Сводка по численности";
@@ -1997,7 +2009,7 @@ function openStats() {
       <div class="st-card"><b>${fmtNum(avg)}</b><span>в среднем на направление</span></div>
     </div>
     <div class="st-list">${ranked.map(p => {
-      const val = Number(p.t) || 0;
+      const val = effectiveStaffCount(p, P);
       const pct = totalStaff ? ((val / totalStaff) * 100).toFixed(1) : "0.0";
       const barW = Math.max(2, Math.round((val / maxT) * 100));
       return `<button type="button" class="st-row" data-st-pid="${esc(p.id)}">
@@ -2124,7 +2136,7 @@ function openArchive() {
         <div class="arch-reason"><span>Причина увольнения: </span>${p.ar ? esc(p.ar) : "Не указана"}</div>
       </div>
     </button>`;
-  }).join("") : '<div class="empty" style="display:block">В архиве пока нет сотрудников. Перенести руководителя в архив можно через админ-раздел (кнопка внизу карточки сотрудника).</div>';
+  }).join("") : '<div class="empty" style="display:block">В архиве пока нет старших заместителей. Перенести старшего заместителя в архив можно через админ-раздел (кнопка внизу карточки).</div>';
   am.hidden = false; syncLock();
   $("abody").scrollTop = 0; $("aclose").focus();
 }
@@ -2472,8 +2484,13 @@ $("plist").addEventListener("click", e => {
 
 const seg = (name, label, items, val) =>
   `<div class="seg" data-seg="${name}" role="group" aria-label="${label}">${items.map(([v,t]) => `<button type="button" data-v="${v}" aria-pressed="${val === v}">${t}</button>`).join("")}</div>`;
-const num = (p, f, l) =>
-  `<label>${l}<input type="number" min="0" data-f="${f}" value="${p[f] === null || p[f] === undefined ? "" : esc(p[f])}" placeholder="0"></label>`;
+function num(p, f, l) {
+  if (f === "t" && p.L && !p.arch) {
+    const tot = totalActiveStaff(W.people);
+    return `<label>${l} (всего в шапке)<input type="number" value="${tot}" readonly disabled title="У главы автоматически равно всему личному составу в шапке"></label>`;
+  }
+  return `<label>${l}<input type="number" min="0" data-f="${f}" value="${p[f] === null || p[f] === undefined ? "" : esc(p[f])}" placeholder="0"></label>`;
+}
 function rankOpts(curRank) {
   const curR = RANKS.find(r => r.toLowerCase() === String(curRank || "").toLowerCase());
   const list = curR ? RANKS : (curRank ? [curRank, ...RANKS] : RANKS);
@@ -2624,7 +2641,16 @@ $("pedit").addEventListener("input", e => {
     mark(); return;
   }
   const f = t.dataset.f; if (!f) return;
-  if (f === "t" || f === "z") p[f] = t.value === "" ? null : Math.max(0, Math.floor(+t.value));
+  if (f === "t" || f === "z") {
+    p[f] = t.value === "" ? null : Math.max(0, Math.floor(+t.value));
+    if (f === "t") {
+      const leadP = W.people.find(x => x.L && !x.arch);
+      if (leadP && leadP.id !== p.id) {
+        const lInp = $("pedit").querySelector('input[disabled]');
+        if (lInp) lInp.value = totalActiveStaff(W.people);
+      }
+    }
+  }
   else if (f === "ph") {
     p.ph = t.value.trim();
     const pv = $("pedit").querySelector(".ph-prev"); if (pv) pv.innerHTML = ava(p);
@@ -2753,9 +2779,9 @@ $("sortDepTenure").onclick = () => {
 function createPerson(toArch) {
   const p = {
     id: uid(),
-    r: toArch ? "Бывшая должность" : "Должность",
+    r: toArch ? "Старший заместитель (бывш.)" : "Должность",
     k: "Полковник КК",
-    n: toArch ? "Бывший руководитель" : "Новый руководитель",
+    n: toArch ? "Бывший старший заместитель" : "Новый руководитель",
     g: "m", ph: "",
     jt: toArch ? "" : todayISO(),
     jr: toArch ? "" : todayISO(),
