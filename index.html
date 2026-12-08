@@ -615,30 +615,6 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 }
 
 .side-tools{flex-direction:column}
-.bp-sheet{width:min(760px,100%);height:auto;max-height:92dvh}
-.bp-body{overflow:auto;padding:20px 22px 24px;display:grid;gap:16px;overscroll-behavior:contain}
-.bp-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.bp-box h3{margin:0 0 6px;font:700 17px var(--serif)}
-.bp-sub{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.45}
-.bp-grids{display:grid;gap:10px}
-.bp-slot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
-.bp-slot.done{border-color:#2f8f5b;background:rgba(47,143,91,.06)}
-.bp-info{flex:1;min-width:200px}
-.bp-info b{display:block;font-size:14px;margin-bottom:2px}
-.bp-info small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
-.bp-st{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
-.bp-slot.done .bp-st{color:#2f8f5b}
-.bp-prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:12px}
-.bp-it{text-align:center;font-size:11px;color:var(--muted)}
-.bp-it img{width:64px;height:64px;border-radius:12px;object-fit:cover;display:block;margin:0 auto 4px;border:1px solid var(--line)}
-.bp-it span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bp-opt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin:0 0 12px;cursor:pointer;color:var(--ink)}
-.bp-opt input{width:17px;height:17px;margin:0;accent-color:var(--red)}
-.bp-log{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.45}
-.bp-log b{color:var(--ink)}
-@media (max-width:700px){.bp-body{padding:14px 14px 20px}.bp-slot{padding:10px 12px}}
-
-
 /* Авторасчёт выслуги и юбилеи */
 .dcard small{font:600 12px var(--sans);color:var(--accent);margin-top:2px}
 .anniv-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(184,137,43,.16);border:1px solid rgba(184,137,43,.45);color:var(--gold);font:700 11px var(--sans);margin-top:4px;width:fit-content}
@@ -690,6 +666,19 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .fcard.arch-zone{border-color:rgba(184,137,43,.45);background:rgba(184,137,43,.05)}
 .fcard.arch-zone h4{color:var(--accent)}
 @media (max-width:700px){.sm-tabs{padding:10px 14px}.arch-card{padding:13px}}
+
+
+/* Кавалеры орденов (уволенные) в каталоге наград */
+.ext-cav-box{margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ext-cav-box h5{margin:0 0 6px;font:700 13px var(--sans);color:var(--ink)}
+.ext-cav-box p{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.4}
+.ext-cav-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ext-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 12px var(--sans);color:var(--ink)}
+.ext-pill small{color:var(--muted);font-weight:600}
+.ext-pill button{border:0;background:none;color:var(--muted);cursor:pointer;font:700 15px/1 var(--sans);padding:0 3px;border-radius:50%}
+.ext-pill button:hover{color:#b3142b}
+.ext-add-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+@media (max-width:700px){.ext-add-row{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -871,9 +860,9 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h13"/><path d="M3 12h9"/><path d="M3 18h5"/><path d="M18 6v12"/><path d="m15 15 3 3 3-3"/></svg>
             <span>Замы: по давности на должности</span>
           </button>
-          <button class="btn sm" id="openBulkPhoto" type="button" title="Загрузить фотографии сразу многим сотрудникам из 3 сеток или пачкой файлов">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-            <span>Загрузить фото пачкой</span>
+          <button class="btn sm" id="addArch" type="button" title="Добавить в архив бывшего руководителя, уволившегося ранее">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            <span>+ Добавить в архив</span>
           </button>
         </div>
         <div class="plist-tabs" id="pScopeTabs" role="tablist">
@@ -1046,56 +1035,6 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-<div class="modal" id="bpmodal" hidden style="z-index:65">
-  <div class="sheet bp-sheet" role="dialog" aria-modal="true" aria-label="Массовая загрузка фото">
-    <div class="dm-h">
-      <div><h2>Загрузить фото пачкой</h2><p>Автонарезка из 3 сеток 3×3 или загрузка отдельных файлов по фамилиям</p></div>
-      <button class="x" id="bpclose" type="button" aria-label="Закрыть">×</button>
-    </div>
-    <div class="bp-body">
-      <div class="bp-box">
-        <h3>1. Из 3 готовых сеток 3×3 (все 27 руководителей)</h3>
-        <p class="bp-sub">Выберите 3 скачанные картинки-сетки — сайт сам нарежет каждую на 9 ровных квадратов и распределит по карточкам с учётом пола и звания. Фото главы не затрагивается.</p>
-        <label class="bp-opt"><input type="checkbox" id="bpOverwrite" checked> Перезаписывать уже загруженные фото у этих сотрудников</label>
-        <div class="bp-grids">
-          <div class="bp-slot" id="bpSlot-g1">
-            <div class="bp-info">
-              <b>Сетка 1 — Женщины (9 чел.)</b>
-              <small>Кузнецова, Хорошева, Элизарова, Бакина, Ткачева, Лустина, Юсупова, Долгова, Панина</small>
-              <div class="bp-st" id="bpSt-g1">Не выбрано</div>
-            </div>
-            <label class="btn pri sm" style="cursor:pointer;margin:0">Выбрать сетку 1<input type="file" accept="image/*" data-bpgrid="g1" hidden></label>
-          </div>
-          <div class="bp-slot" id="bpSlot-g2">
-            <div class="bp-info">
-              <b>Сетка 2 — Женщины (9 чел.)</b>
-              <small>Холбоева, Курякина, Краснова, Ольхова, Брускова, Кондрашова, Туманова, Ливанова, Лукьянова</small>
-              <div class="bp-st" id="bpSt-g2">Не выбрано</div>
-            </div>
-            <label class="btn pri sm" style="cursor:pointer;margin:0">Выбрать сетку 2<input type="file" accept="image/*" data-bpgrid="g2" hidden></label>
-          </div>
-          <div class="bp-slot" id="bpSlot-g3">
-            <div class="bp-info">
-              <b>Сетка 3 — Мужчины (9 чел.)</b>
-              <small>Сальников, Боров, Федотов, Вермеенко, Французов, Рысев, Федоренко, Даванков, Мишустаков</small>
-              <div class="bp-st" id="bpSt-g3">Не выбрано</div>
-            </div>
-            <label class="btn pri sm" style="cursor:pointer;margin:0">Выбрать сетку 3<input type="file" accept="image/*" data-bpgrid="g3" hidden></label>
-          </div>
-        </div>
-        <div class="bp-prev" id="bpPrev"></div>
-      </div>
-
-      <div class="bp-box">
-        <h3>2. Пачкой отдельных файлов</h3>
-        <p class="bp-sub">Выберите сразу несколько фото — файлы сопоставляются с карточками по фамилии, имени или ID (например: <code>Кузнецова.jpg</code>, <code>Боров.png</code>, <code>p5.jpg</code>).</p>
-        <label class="btn sm" style="cursor:pointer;margin:0;display:inline-flex">Выбрать файлы пачкой<input type="file" accept="image/*" multiple id="bpFiles" hidden></label>
-        <div class="bp-log" id="bpLog"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
 (() => {
 "use strict";
@@ -1126,7 +1065,7 @@ function showToast(msg, type = "") {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 function syncLock() {
-  const open = !$("modal").hidden || !$("pmodal").hidden || !$("dmodal").hidden || !$("lbox").hidden || !$("smodal").hidden || !$("amodal").hidden || !$("bpmodal").hidden;
+  const open = !$("modal").hidden || !$("pmodal").hidden || !$("dmodal").hidden || !$("lbox").hidden || !$("smodal").hidden || !$("amodal").hidden;
   document.body.classList.toggle("lock", open);
 }
 
@@ -1774,6 +1713,7 @@ function norm(c) {
   });
   c.awards = Array.isArray(c.awards) ? c.awards : clone(DEFAULT_AWARDS);
   c.awards.forEach(a => {
+    if (a.v) a.ext = Array.isArray(a.ext) ? a.ext : [];
     if (!a.v) {
       const def = DEFAULT_AWARD_MAP.get(a.id);
       if (!a.c3) a.c3 = (def && def.c3) || "#ffffff";
@@ -2081,14 +2021,16 @@ function renderAwardsTabBody() {
     $("smSub").textContent = "Руководители Karacikov Team, удостоенные высших командных и государственных орденов.";
     $("sbody").innerHTML = ords.length ? ords.map(ord => {
       const holders = P.filter(p => Array.isArray(p.a) && p.a.includes(ord.id));
-      const chips = holders.length
-        ? holders.map(p => `<button type="button" class="cav-chip" data-st-pid="${esc(p.id)}">${ava(p)}<span><b>${esc(p.n)}</b><small>${esc(p.k)}${p.arch ? " · Архив" : ""}</small></span></button>`).join("")
-        : '<span class="mut" style="font-size:13px">Пока никому не вручён.</span>';
+      const ext = Array.isArray(ord.ext) ? ord.ext : [];
+      const totalCnt = holders.length + ext.length;
+      const pChips = holders.map(p => `<button type="button" class="cav-chip" data-st-pid="${esc(p.id)}">${ava(p)}<span><b>${esc(p.n)}</b><small>${esc(p.k)}${p.arch ? " · Архив" : ""}</small></span></button>`).join("");
+      const eChips = ext.map(x => `<span class="cav-chip" style="cursor:default">${ava({ g: x.g || "m" })}<span><b>${esc(x.n)}</b><small>${esc(x.k || "Уволен(а)")}${x.k ? " · Уволен(а)" : ""}</small></span></span>`).join("");
+      const chips = totalCnt ? (pChips + eChips) : '<span class="mut" style="font-size:13px">Пока никому не вручён.</span>';
       return `<section class="ord-cav-box">
         <div class="ord-cav-h">
           ${order(ord)}
           <div class="ord-cav-t"><h3>${esc(ord.n)}</h3><p>${esc(ord.d || "")}</p></div>
-          <span class="ord-cav-cnt">${holders.length} ${pl(holders.length, ["кавалер", "кавалера", "кавалеров"])}</span>
+          <span class="ord-cav-cnt">${totalCnt} ${pl(totalCnt, ["кавалер", "кавалера", "кавалеров"])}</span>
         </div>
         <div class="ord-cav-list">${chips}</div>
       </section>`;
@@ -2377,8 +2319,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.key !== "Escape") return;
-  if (!bpModal.hidden) closeBulkPhoto();
-  else if (!lbox.hidden) closeLightbox();
+  if (!lbox.hidden) closeLightbox();
   else if (!am.hidden) closeArchive();
   else if (!sm.hidden) closeStats();
   else if (!dm.hidden) closeDecrees();
@@ -2808,10 +2749,22 @@ $("sortDepTenure").onclick = () => {
   showToast("Заместители отсортированы по давности на должности", "ok");
 };
 
-$("add").onclick = () => {
-  const p = { id: uid(), r: "Должность", k: "Полковник КК", n: "Новый руководитель", g: "m", ph: "", jt: todayISO(), jr: todayISO(), arch: false, ar: "", ad: "", a: [], am: {}, w: "", t: 0, z: 0 };
-  ST.pScope = "act";
-  $("pScopeTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x.dataset.pscope === "act"));
+function createPerson(toArch) {
+  const p = {
+    id: uid(),
+    r: toArch ? "Бывшая должность" : "Должность",
+    k: "Полковник КК",
+    n: toArch ? "Бывший руководитель" : "Новый руководитель",
+    g: "m", ph: "",
+    jt: toArch ? "" : todayISO(),
+    jr: toArch ? "" : todayISO(),
+    arch: !!toArch,
+    ar: "",
+    ad: toArch ? todayISO() : "",
+    a: [], am: {}, w: "", t: 0, z: 0
+  };
+  ST.pScope = toArch ? "arch" : "act";
+  $("pScopeTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x.dataset.pscope === ST.pScope));
   W.people.push(p); ST.sel = p.id; ST.pt = "main";
   $("eFilter").value = ""; showTab("people");
   $("tp-people").classList.add("m-open");
@@ -2820,7 +2773,9 @@ $("add").onclick = () => {
   $("pedit").scrollTop = 0;
   const n = $("pedit").querySelector('input[data-f="n"]');
   if (n && window.innerWidth > 860) { n.focus(); n.select(); }
-};
+}
+$("add").onclick = () => createPerson(ST.pScope === "arch");
+$("addArch").onclick = () => createPerson(true);
 
 /* ==========================================================================
    6B. ВКЛАДКА «ПРИКАЗЫ»
@@ -3374,8 +3329,22 @@ function catRow(a, i) {
   const isOpen = ST.awOpen === a.id;
   const canUp = findPeerIndex(i, -1) >= 0;
   const canDn = findPeerIndex(i, 1) >= 0;
+  const extList = a.v && Array.isArray(a.ext) ? a.ext : [];
+  const extBox = a.v ? `
+    <div class="ext-cav-box">
+      <h5>Уволенные кавалеры ордена (${extList.length})</h5>
+      <p>Добавьте сюда тех, кто был награждён этим орденом и уже уволился (даже если их нет в общем списке или архиве).</p>
+      <div class="ext-cav-list">${extList.length ? extList.map((x, xi) =>
+        `<span class="ext-pill"><b>${esc(x.n)}</b>${x.k ? ` <small>· ${esc(x.k)}</small>` : ""}<button type="button" data-a="extdel" data-xi="${xi}" aria-label="Убрать" title="Убрать">×</button></span>`
+      ).join("") : '<span class="mut" style="font-size:12px">Дополнительных уволенных кавалеров нет</span>'}</div>
+      <div class="ext-add-row">
+        <input type="text" data-ext-n placeholder="Имя и фамилия" aria-label="Имя и фамилия кавалера">
+        <select data-ext-k aria-label="Звание кавалера">${rankOpts("Полковник КК")}</select>
+        <button class="btn pri sm" type="button" data-a="extadd">+ Добавить</button>
+      </div>
+    </div>` : "";
   const designRow = a.v
-    ? '<div class="mut" style="font-size:13px">Орден: редактируются название, описание и порядок</div>'
+    ? extBox
     : `<div class="r2">
         <select data-f="s" aria-label="Вид полос планки">${opts(RIBBON_STYLES, a.s || "c")}</select>
         <select data-f="m" aria-label="Металл медали">${opts(MEDAL_METALS, a.m || "g")}</select>
@@ -3460,6 +3429,27 @@ $("awards").addEventListener("click", e => {
     renderCat();
     return;
   }
+  if (act === "extadd") {
+    e.stopPropagation();
+    const nInp = card.querySelector("[data-ext-n]");
+    const kInp = card.querySelector("[data-ext-k]");
+    const name = nInp ? nInp.value.trim() : "";
+    if (!name) { showToast("Введите имя и фамилию кавалера", "warn"); if (nInp) nInp.focus(); return; }
+    const a = W.awards[i];
+    a.ext = Array.isArray(a.ext) ? a.ext : [];
+    a.ext.push({ id: uid(), n: name, k: kInp ? kInp.value : "" });
+    mark(); renderCat();
+    showToast(`${name} добавлен(а) в кавалеры ордена`, "ok");
+    return;
+  }
+  if (act === "extdel") {
+    e.stopPropagation();
+    const xi = +b.dataset.xi;
+    const a = W.awards[i];
+    if (Array.isArray(a.ext) && xi >= 0) a.ext.splice(xi, 1);
+    mark(); renderCat();
+    return;
+  }
   if (act === "aup" || act === "adown") {
     e.stopPropagation();
     const j = findPeerIndex(i, act === "aup" ? -1 : 1);
@@ -3539,198 +3529,6 @@ async function saveAll() {
   showToast("Сохранено в базу для всех посетителей", "ok");
   return true;
 }
-
-/* ==========================================================================
-   6F. МАССОВАЯ ЗАГРУЗКА ФОТО (СЕТКИ 3x3 И ПАЧКА ФАЙЛОВ)
-   ========================================================================== */
-const BP_GRIDS = {
-  g1: [
-    { id: "p2",  k: "кузнецова" },
-    { id: "p3",  k: "хорошева" },
-    { id: "p4",  k: "элизарова" },
-    { id: "p6",  k: "бакина" },
-    { id: "p7",  k: "ткачева" },
-    { id: "p8",  k: "лустина" },
-    { id: "p9",  k: "юсупова" },
-    { id: "p10", k: "долгова" },
-    { id: "p12", k: "панина" }
-  ],
-  g2: [
-    { id: "p16", k: "холбоева" },
-    { id: "p18", k: "курякина" },
-    { id: "p19", k: "краснова" },
-    { id: "p20", k: "ольхова" },
-    { id: "p21", k: "брускова" },
-    { id: "p23", k: "кондрашова" },
-    { id: "p24", k: "туманова" },
-    { id: "p25", k: "ливанова" },
-    { id: "p27", k: "лукьянова" }
-  ],
-  g3: [
-    { id: "p5",  k: "сальников" },
-    { id: "p11", k: "боров" },
-    { id: "p13", k: "федотов" },
-    { id: "p14", k: "вермеенко" },
-    { id: "p15", k: "французов" },
-    { id: "p17", k: "рысев" },
-    { id: "p22", k: "федоренко" },
-    { id: "p26", k: "даванков" },
-    { id: "p28", k: "мишустаков" }
-  ]
-};
-
-const bpModal = $("bpmodal");
-let bpLoadedPreview = [];
-
-function renderBpPrev() {
-  $("bpPrev").innerHTML = bpLoadedPreview.map(it =>
-    `<div class="bp-it"><img src="${it.ph}" alt="${esc(it.n)}"><span title="${esc(it.n)}">${esc(it.n.split(" ").pop())}</span></div>`
-  ).join("");
-}
-
-function openBulkPhoto() {
-  if (!W) return;
-  bpLoadedPreview = [];
-  renderBpPrev();
-  $("bpLog").innerHTML = "";
-  ["g1", "g2", "g3"].forEach(g => {
-    $("bpSlot-" + g).classList.remove("done");
-    $("bpSt-" + g).textContent = "Не выбрано";
-  });
-  bpModal.hidden = false;
-  syncLock();
-}
-
-function closeBulkPhoto() {
-  bpModal.hidden = true;
-  syncLock();
-}
-
-$("openBulkPhoto").onclick = openBulkPhoto;
-$("bpclose").onclick = closeBulkPhoto;
-bpModal.addEventListener("click", e => { if (e.target === bpModal) closeBulkPhoto(); });
-
-function sliceGrid3x3(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("Не удалось прочитать файл"));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("Неподдерживаемый формат изображения"));
-      img.onload = () => {
-        const cw = img.width / 3, ch = img.height / 3;
-        const size = 420;
-        const out = [];
-        for (let r = 0; r < 3; r++) {
-          for (let c = 0; c < 3; c++) {
-            const padX = cw * 0.012, padY = ch * 0.012;
-            const sx = c * cw + padX, sy = r * ch + padY;
-            const sw = cw - padX * 2, sh = ch - padY * 2;
-            const side = Math.min(sw, sh);
-            const cv = document.createElement("canvas");
-            cv.width = size; cv.height = size;
-            const ctx = cv.getContext("2d");
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = "high";
-            ctx.drawImage(img, sx + (sw - side) / 2, sy + (sh - side) / 2, side, side, 0, 0, size, size);
-            out.push(cv.toDataURL("image/jpeg", 0.8));
-          }
-        }
-        resolve(out);
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-function findPersonBySlot(slot) {
-  let p = W.people.find(x => x.id === slot.id);
-  if (p) return p;
-  const k = slot.k.toLowerCase();
-  return W.people.find(x => (x.n || "").toLowerCase().replace(/ё/g, "е").includes(k.replace(/ё/g, "е")));
-}
-
-bpModal.addEventListener("change", async e => {
-  const inp = e.target;
-  const gKey = inp.dataset.bpgrid;
-  if (gKey && inp.files && inp.files[0]) {
-    const file = inp.files[0];
-    inp.value = "";
-    const stEl = $("bpSt-" + gKey);
-    stEl.textContent = "Нарезаю портреты…";
-    try {
-      const tiles = await sliceGrid3x3(file);
-      const overwrite = $("bpOverwrite").checked;
-      const slots = BP_GRIDS[gKey];
-      let applied = 0, skipped = 0;
-      slots.forEach((slot, idx) => {
-        const p = findPersonBySlot(slot);
-        if (!p || p.L) { skipped++; return; }
-        if (!overwrite && p.ph) { skipped++; return; }
-        p.ph = tiles[idx];
-        applied++;
-        bpLoadedPreview = bpLoadedPreview.filter(x => x.id !== p.id);
-        bpLoadedPreview.push({ id: p.id, n: p.n, ph: tiles[idx] });
-      });
-      $("bpSlot-" + gKey).classList.add("done");
-      stEl.textContent = `✓ Готово: обновлено ${applied} из 9` + (skipped ? ` (пропущено: ${skipped})` : "");
-      renderBpPrev();
-      if (applied > 0) {
-        mark();
-        renderList();
-        renderPerson();
-        showToast(`Загружено ${applied} фото — нажмите «Сохранить»`, "ok");
-      }
-    } catch (err) {
-      stEl.textContent = "Ошибка: " + (err.message || "не удалось обработать");
-      showToast("Ошибка нарезки: " + (err.message || ""), "warn");
-    }
-    return;
-  }
-
-  if (inp.id === "bpFiles" && inp.files && inp.files.length) {
-    const files = [...inp.files];
-    inp.value = "";
-    const overwrite = $("bpOverwrite").checked;
-    const normStr = s => String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim();
-    let ok = 0, miss = [], skip = 0;
-    $("bpLog").textContent = "Обработка файлов…";
-    for (const f of files) {
-      const base = f.name.replace(/\.[^.]+$/, "");
-      const nb = normStr(base);
-      const p = W.people.find(x => {
-        if (x.id.toLowerCase() === base.toLowerCase().trim()) return true;
-        const nn = normStr(x.n);
-        if (!nn) return false;
-        if (nb === nn || nb.includes(nn) || nn.includes(nb)) return true;
-        const parts = nn.split(" ").filter(w => w.length >= 3);
-        return parts.some(w => nb.includes(w));
-      });
-      if (!p) { miss.push(f.name); continue; }
-      if (!overwrite && p.ph) { skip++; continue; }
-      try {
-        p.ph = await compressPhoto(f);
-        ok++;
-        bpLoadedPreview = bpLoadedPreview.filter(x => x.id !== p.id);
-        bpLoadedPreview.push({ id: p.id, n: p.n, ph: p.ph });
-      } catch (err) {
-        miss.push(f.name);
-      }
-    }
-    renderBpPrev();
-    let msg = `<b>Привязано: ${ok}</b>`;
-    if (skip) msg += ` · Пропущено (уже есть фото): ${skip}`;
-    if (miss.length) msg += `<br>Не распознаны: ${esc(miss.join(", "))}`;
-    $("bpLog").innerHTML = msg;
-    if (ok > 0) {
-      mark();
-      renderList();
-      renderPerson();
-      showToast(`Загружено ${ok} фото — нажмите «Сохранить»`, "ok");
-    }
-  }
-});
 
 $("save").onclick = saveAll;
 
