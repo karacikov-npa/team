@@ -638,6 +638,59 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .bp-log b{color:var(--ink)}
 @media (max-width:700px){.bp-body{padding:14px 14px 20px}.bp-slot{padding:10px 12px}}
 
+
+/* Авторасчёт выслуги и юбилеи */
+.dcard small{font:600 12px var(--sans);color:var(--accent);margin-top:2px}
+.anniv-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(184,137,43,.16);border:1px solid rgba(184,137,43,.45);color:var(--gold);font:700 11px var(--sans);margin-top:4px;width:fit-content}
+.pi-anniv{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:rgba(184,137,43,.18);color:var(--gold);font:800 10px var(--sans);margin-left:4px;vertical-align:middle}
+.pi-arch{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--muted);font:700 10px var(--sans);margin-left:4px;vertical-align:middle}
+
+/* Кнопка архива на главной + модалка архива */
+.arch-bar{margin-top:34px;display:flex;justify-content:center}
+.arch-open-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans);cursor:pointer;box-shadow:var(--shadow);transition:border-color .16s,transform .14s}
+.arch-open-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.arch-open-btn svg{width:18px;height:18px;color:var(--gold);flex:0 0 auto}
+.arch-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--soft);color:var(--muted);font:800 12px var(--sans)}
+.arch-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;text-align:left;width:100%;font-family:var(--sans);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.arch-card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.arch-card .ava{width:54px;height:54px;flex-basis:54px;filter:grayscale(.22)}
+.arch-info{flex:1;min-width:0}
+.arch-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.arch-info h3{margin:0;font:700 18px var(--serif)}
+.arch-dt{font:600 12px var(--sans);color:var(--muted)}
+.arch-meta{font:700 13px var(--sans);color:var(--accent);margin-top:2px}
+.arch-role{font:600 13px var(--sans);color:var(--muted);margin-top:2px}
+.arch-reason{margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--bg);border-left:3px solid var(--gold);font:600 13px/1.45 var(--sans);color:var(--ink)}
+.arch-reason span{color:var(--muted);font-weight:700}
+.arch-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(122,108,112,.14);border:1px solid var(--line);color:var(--muted);font:700 12px var(--sans);margin-top:8px}
+.arch-prof-box{margin-top:12px;padding:12px 15px;border-radius:13px;background:rgba(184,137,43,.09);border:1px solid rgba(184,137,43,.34);font:600 13.5px/1.5 var(--sans)}
+.arch-prof-box b{color:var(--accent)}
+
+/* Переключатель в окне наград (Кавалеры орденов / Рейтинг) */
+.sm-tabs{display:flex;gap:6px;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.sm-tabs button{border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:8px 14px;border-radius:10px;font:700 13px var(--sans);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.sm-tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.ord-cav-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.ord-cav-h{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ord-cav-h .od{width:42px;height:56px;flex:0 0 auto}
+.ord-cav-t{flex:1;min-width:0}
+.ord-cav-t h3{margin:0;font:700 17px var(--serif)}
+.ord-cav-t p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.ord-cav-cnt{font:800 12px var(--sans);color:var(--gold);background:rgba(184,137,43,.14);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ord-cav-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cav-chip{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:600 13px var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
+.cav-chip:hover{border-color:var(--gold);background:var(--card)}
+.cav-chip .ava{width:30px;height:30px;flex-basis:30px}
+.cav-chip small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+
+/* Фильтр Активные/Архив в админке + блок переноса внизу карточки */
+.plist-tabs{display:flex;gap:4px;padding:8px 12px 0;background:var(--card)}
+.plist-tabs button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:7px 8px;border-radius:9px;font:700 12px var(--sans);cursor:pointer}
+.plist-tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.fcard.arch-zone{border-color:rgba(184,137,43,.45);background:rgba(184,137,43,.05)}
+.fcard.arch-zone h4{color:var(--accent)}
+@media (max-width:700px){.sm-tabs{padding:10px 14px}.arch-card{padding:13px}}
+
 </style>
 </head>
 <body>
@@ -681,7 +734,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
     <button type="button" class="hstat is-btn" data-open-awards-stats>
       <b id="hsAwards">0</b>
       <span id="hsAwardsLbl">наград вручено</span>
-      <small>Рейтинг наград →</small>
+      <small>Ордена и рейтинг →</small>
     </button>
     <button type="button" class="hstat is-btn is-dec" id="decBtn">
       <span class="hdec-l"><b id="decCnt">0</b> <span id="decCntLbl">приказов</span></span>
@@ -694,6 +747,13 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   <section class="sec" id="s1"><div class="sec-h"><h2>Глава команды</h2></div><div id="lead"></div></section>
   <section class="sec" id="s2"><div class="sec-h"><h2>Старший руководящий состав</h2><span>Старшие заместители и ключевые помощники</span></div><div class="grid" id="sen"></div></section>
   <section class="sec"><div class="sec-h"><h2>Заместители и направления</h2><span>Ответственные за ключевые подразделения</span></div><div class="grid" id="dep"></div><div class="empty" id="emp">Состав пока пуст.</div></section>
+  <div class="arch-bar" id="archBar">
+    <button type="button" class="arch-open-btn" id="archBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      <span>Архив бывших руководителей</span>
+      <span class="arch-cnt" id="archCnt">0</span>
+    </button>
+  </div>
 </main>
 
 <footer class="wrap">
@@ -815,6 +875,10 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
             <span>Загрузить фото пачкой</span>
           </button>
+        </div>
+        <div class="plist-tabs" id="pScopeTabs" role="tablist">
+          <button type="button" role="tab" data-pscope="act" aria-selected="true">Действующие (<span id="pActN">0</span>)</button>
+          <button type="button" role="tab" data-pscope="arch" aria-selected="false">Архив (<span id="pArchN">0</span>)</button>
         </div>
         <div class="plist" id="plist"></div>
       </aside>
@@ -942,7 +1006,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   </div>
 </div>
 
-<!-- Модалка сводки и рейтинга -->
+<!-- Модалка сводки, кавалеров орденов и рейтинга -->
 <div class="modal" id="smodal" hidden>
   <div class="sheet sm-modal" role="dialog" aria-modal="true" aria-label="Сводка">
     <button class="x" id="sclose" type="button" aria-label="Закрыть">×</button>
@@ -950,7 +1014,23 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
       <h2 id="smTitle">Сводка по численности</h2>
       <p id="smSub">Распределение личного состава Karacikov Team по руководящим направлениям.</p>
     </header>
+    <div class="sm-tabs" id="smTabs" role="tablist" hidden>
+      <button type="button" role="tab" data-smtab="orders" aria-selected="true">Кавалеры орденов</button>
+      <button type="button" role="tab" data-smtab="rating" aria-selected="false">Рейтинг по наградам</button>
+    </div>
     <div class="dm-body" id="sbody"></div>
+  </div>
+</div>
+
+<!-- Модалка архива бывших руководителей -->
+<div class="modal" id="amodal" hidden>
+  <div class="sheet sm-modal" role="dialog" aria-modal="true" aria-label="Архив бывших руководителей">
+    <button class="x" id="aclose" type="button" aria-label="Закрыть">×</button>
+    <header class="dm-h">
+      <h2>Архив бывших руководителей</h2>
+      <p>Сотрудники, завершившие работу на руководящих должностях: звания, награды и причины ухода.</p>
+    </header>
+    <div class="dm-body" id="abody"></div>
   </div>
 </div>
 
@@ -1046,7 +1126,7 @@ function showToast(msg, type = "") {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 function syncLock() {
-  const open = !$("modal").hidden || !$("pmodal").hidden || !$("dmodal").hidden || !$("lbox").hidden || !$("smodal").hidden;
+  const open = !$("modal").hidden || !$("pmodal").hidden || !$("dmodal").hidden || !$("lbox").hidden || !$("smodal").hidden || !$("amodal").hidden || !$("bpmodal").hidden;
   document.body.classList.toggle("lock", open);
 }
 
@@ -1065,6 +1145,60 @@ function fmtDateLong(iso) {
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return iso;
   return `${+m[3]} ${MONTHS_RU[+m[2] - 1] || m[2]} ${m[1]} г.`;
+}
+
+function parseISO(iso) {
+  if (!iso || typeof iso !== "string") return null;
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3]);
+}
+function calcTenure(startIso, endIso) {
+  const s = parseISO(startIso);
+  if (!s) return "";
+  const e = parseISO(endIso) || new Date();
+  const end = new Date(e.getFullYear(), e.getMonth(), e.getDate());
+  if (end < s) return "";
+  let y = end.getFullYear() - s.getFullYear();
+  let m = end.getMonth() - s.getMonth();
+  let d = end.getDate() - s.getDate();
+  if (d < 0) {
+    m--;
+    const prevMonthDays = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+    d += prevMonthDays;
+  }
+  if (m < 0) { y--; m += 12; }
+  const parts = [];
+  if (y > 0) parts.push(`${y} ${pl(y, ["год", "года", "лет"])}`);
+  if (m > 0) parts.push(`${m} ${pl(m, ["месяц", "месяца", "месяцев"])}`);
+  if (!parts.length) {
+    if (d === 0) return "с сегодняшнего дня";
+    return `${d} ${pl(d, ["день", "дня", "дней"])}`;
+  }
+  return parts.join(" ");
+}
+function nextAnniversaryInfo(startIso) {
+  const s = parseISO(startIso);
+  if (!s) return null;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (today < s) return null;
+  let nextY = today.getFullYear();
+  let cand = new Date(nextY, s.getMonth(), s.getDate());
+  if (cand < today) { nextY++; cand = new Date(nextY, s.getMonth(), s.getDate()); }
+  const years = nextY - s.getFullYear();
+  if (years < 1) return null;
+  const days = Math.round((cand - today) / 86400000);
+  if (days <= 30) {
+    return {
+      years,
+      days,
+      label: days === 0
+        ? `Сегодня ${years} ${pl(years, ["год", "года", "лет"])}!`
+        : `Через ${days} ${pl(days, ["день", "дня", "дней"])} — ${years} ${pl(years, ["год", "года", "лет"])}`
+    };
+  }
+  return null;
 }
 function shortName(full) {
   const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
@@ -1631,6 +1765,9 @@ function norm(c) {
     p.ph = typeof p.ph === "string" ? p.ph : "";
     p.jt = typeof p.jt === "string" ? p.jt : "";
     p.jr = typeof p.jr === "string" ? p.jr : "";
+    p.arch = !!p.arch;
+    p.ar = typeof p.ar === "string" ? p.ar : "";
+    p.ad = typeof p.ad === "string" ? p.ad : "";
     if (p.z === undefined && Array.isArray(p.d)) p.z = p.d.length;
     delete p.d;
     p.w = p.w || "";
@@ -1723,23 +1860,27 @@ function cardHTML(p, isLead) {
 }
 
 function render() {
-  const L = P.find(p => p.L), S = P.filter(p => p.S && !p.L), D = P.filter(p => !p.L && !p.S);
+  const active = P.filter(p => !p.arch);
+  const archived = P.filter(p => p.arch);
+  const L = active.find(p => p.L), S = active.filter(p => p.S && !p.L), D = active.filter(p => !p.L && !p.S);
   $("lead").innerHTML = L ? cardHTML(L, true) : "";
   $("sen").innerHTML = S.map(p => cardHTML(p, false)).join("");
   $("dep").innerHTML = D.map(p => cardHTML(p, false)).join("");
   $("s1").style.display = L ? "" : "none";
   $("s2").style.display = S.length ? "" : "none";
-  $("emp").style.display = P.length ? "none" : "block";
+  $("emp").style.display = active.length ? "none" : "block";
+  $("archCnt").textContent = fmtNum(archived.length);
+
   const decN = (CFG.decrees || []).length;
   $("decCnt").textContent = fmtNum(decN);
   $("decCntLbl").textContent = pl(decN, ["приказ", "приказа", "приказов"]);
 
-  // Сводка по численности в шапке
-  const totalStaff = P.reduce((acc, p) => acc + (Number(p.t) || 0), 0);
+  // Сводка по численности в шапке (по действующему составу, награды — по всем)
+  const totalStaff = active.reduce((acc, p) => acc + (Number(p.t) || 0), 0);
   const totalAwards = P.reduce((acc, p) => acc + (Array.isArray(p.a) ? p.a.length : 0), 0);
   $("hsTotal").textContent = fmtNum(totalStaff);
-  $("hsLeaders").textContent = fmtNum(P.length);
-  $("hsLeadersLbl").textContent = pl(P.length, ["руководитель", "руководителя", "руководителей"]);
+  $("hsLeaders").textContent = fmtNum(active.length);
+  $("hsLeadersLbl").textContent = pl(active.length, ["руководитель", "руководителя", "руководителей"]);
   $("hsDirs").textContent = fmtNum(D.length);
   $("hsDirsLbl").textContent = pl(D.length, ["направление", "направления", "направлений"]);
   $("hsAwards").textContent = fmtNum(totalAwards);
@@ -1849,9 +1990,18 @@ function openProfile(id) {
       <div class="stat"><b>${zz}</b><span>${typeof p.z === "number" ? pl(p.z, ["заместитель","заместителя","заместителей"]) : "заместителей"} в подчинении</span></div>
       <div class="stat"><b>${aw.length}</b><span>${pl(aw.length, ["награда или орден","награды или ордена","наград и орденов"])}</span></div>
     </div>
+    ${p.arch ? `<div class="arch-prof-box"><b>В архиве${p.ad ? " с " + esc(fmtDateLong(p.ad)) : ""}</b>${p.ar ? "<br>Причина увольнения: " + esc(p.ar) : ""}</div>` : ""}
     <div class="dates-row">
-      <div class="dcard"><span>В команде с</span><b>${p.jt ? esc(fmtDateLong(p.jt)) : '<span class="mut">Не указано</span>'}</b></div>
-      <div class="dcard"><span>На должности с</span><b>${p.jr ? esc(fmtDateLong(p.jr)) : '<span class="mut">Не указано</span>'}</b></div>
+      <div class="dcard">
+        <span>В команде с</span>
+        <b>${p.jt ? esc(fmtDateLong(p.jt)) : '<span class="mut">Не указано</span>'}</b>
+        ${p.jt ? (() => { const tx = calcTenure(p.jt, p.arch ? p.ad : ""); const an = !p.arch && nextAnniversaryInfo(p.jt); return (tx ? `<small>Выслуга: ${esc(tx)}</small>` : "") + (an ? `<span class="anniv-pill">★ ${esc(an.label)}</span>` : ""); })() : ""}
+      </div>
+      <div class="dcard">
+        <span>На должности с</span>
+        <b>${p.jr ? esc(fmtDateLong(p.jr)) : '<span class="mut">Не указано</span>'}</b>
+        ${p.jr ? (() => { const tx = calcTenure(p.jr, p.arch ? p.ad : ""); return tx ? `<small>На посту: ${esc(tx)}</small>` : ""; })() : ""}
+      </div>
     </div>
     <h3>Чем занимается</h3>
     <p class="duty">${p.w ? esc(p.w) : '<span class="mut">Описание пока не добавлено.</span>'}</p>
@@ -1885,21 +2035,25 @@ function closeLightbox() { lbox.hidden = true; syncLock(); }
 $("lbclose").onclick = closeLightbox;
 lbox.addEventListener("click", e => { if (e.target === lbox || e.target.id === "lbimg") closeLightbox(); });
 
-/* Модалка сводки по численности и рейтинга наград */
+/* Модалка сводки по численности, кавалеров орденов и рейтинга наград */
 const sm = $("smodal");
+let smAwTab = "orders";
+
 function openStats() {
-  const totalStaff = P.reduce((acc, p) => acc + (Number(p.t) || 0), 0);
-  const dirs = P.filter(p => !p.L && !p.S);
+  const active = P.filter(p => !p.arch);
+  const totalStaff = active.reduce((acc, p) => acc + (Number(p.t) || 0), 0);
+  const dirs = active.filter(p => !p.L && !p.S);
   const avg = dirs.length ? Math.round(dirs.reduce((acc, p) => acc + (Number(p.t) || 0), 0) / dirs.length) : 0;
-  const ranked = [...P].sort((a, b) => (Number(b.t) || 0) - (Number(a.t) || 0));
+  const ranked = [...active].sort((a, b) => (Number(b.t) || 0) - (Number(a.t) || 0));
   const maxT = Math.max(1, ...ranked.map(p => Number(p.t) || 0));
 
+  $("smTabs").hidden = true;
   $("smTitle").textContent = "Сводка по численности";
   $("smSub").textContent = "Распределение личного состава Karacikov Team по руководящим направлениям.";
   $("sbody").innerHTML = `
     <div class="st-top">
       <div class="st-card"><b>${fmtNum(totalStaff)}</b><span>всего личного состава</span></div>
-      <div class="st-card"><b>${fmtNum(P.length)}</b><span>${pl(P.length, ["руководитель", "руководителя", "руководителей"])}</span></div>
+      <div class="st-card"><b>${fmtNum(active.length)}</b><span>${pl(active.length, ["руководитель", "руководителя", "руководителей"])}</span></div>
       <div class="st-card"><b>${fmtNum(avg)}</b><span>в среднем на направление</span></div>
     </div>
     <div class="st-list">${ranked.map(p => {
@@ -1920,7 +2074,28 @@ function openStats() {
   $("sbody").scrollTop = 0; $("sclose").focus();
 }
 
-function openAwardsStats() {
+function renderAwardsTabBody() {
+  if (smAwTab === "orders") {
+    const ords = CFG.awards.filter(a => a.v);
+    $("smTitle").textContent = "Кавалеры орденов";
+    $("smSub").textContent = "Руководители Karacikov Team, удостоенные высших командных и государственных орденов.";
+    $("sbody").innerHTML = ords.length ? ords.map(ord => {
+      const holders = P.filter(p => Array.isArray(p.a) && p.a.includes(ord.id));
+      const chips = holders.length
+        ? holders.map(p => `<button type="button" class="cav-chip" data-st-pid="${esc(p.id)}">${ava(p)}<span><b>${esc(p.n)}</b><small>${esc(p.k)}${p.arch ? " · Архив" : ""}</small></span></button>`).join("")
+        : '<span class="mut" style="font-size:13px">Пока никому не вручён.</span>';
+      return `<section class="ord-cav-box">
+        <div class="ord-cav-h">
+          ${order(ord)}
+          <div class="ord-cav-t"><h3>${esc(ord.n)}</h3><p>${esc(ord.d || "")}</p></div>
+          <span class="ord-cav-cnt">${holders.length} ${pl(holders.length, ["кавалер", "кавалера", "кавалеров"])}</span>
+        </div>
+        <div class="ord-cav-list">${chips}</div>
+      </section>`;
+    }).join("") : '<div class="empty" style="display:block">Орденов в каталоге нет.</div>';
+    return;
+  }
+
   const items = P.map(p => {
     const aw = personAwards(p);
     const ords = aw.filter(a => a.v).length;
@@ -1950,27 +2125,74 @@ function openAwardsStats() {
       return `<button type="button" class="st-row" data-st-pid="${esc(p.id)}">
         ${ava(p)}
         <div class="st-mid">
-          <b>${idx + 1}. ${esc(p.n)}</b>
+          <b>${idx + 1}. ${esc(p.n)}${p.arch ? " (Архив)" : ""}</b>
           <small>${esc(p.k)} · ${esc(p.r)}</small>
           <div class="st-track"><div class="st-fill" style="width:${barW}%"></div></div>
         </div>
         <div class="st-val"><b>${fmtNum(x.total)}</b><span>${esc(subAw)}</span></div>
       </button>`;
     }).join("")}</div>`;
+}
+
+function openAwardsStats(tab = "orders") {
+  smAwTab = tab;
+  $("smTabs").hidden = false;
+  $("smTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.smtab === smAwTab));
+  renderAwardsTabBody();
   sm.hidden = false; syncLock();
   $("sbody").scrollTop = 0; $("sclose").focus();
 }
 
+$("smTabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-smtab]"); if (!b) return;
+  smAwTab = b.dataset.smtab;
+  $("smTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+  renderAwardsTabBody();
+  $("sbody").scrollTop = 0;
+});
+
 function closeStats() { sm.hidden = true; syncLock(); }
 $("heroStats").addEventListener("click", e => {
   if (e.target.closest("[data-open-stats]")) openStats();
-  else if (e.target.closest("[data-open-awards-stats]")) openAwardsStats();
+  else if (e.target.closest("[data-open-awards-stats]")) openAwardsStats("orders");
 });
 $("sclose").onclick = closeStats;
 sm.addEventListener("click", e => { if (e.target === sm) closeStats(); });
 $("sbody").addEventListener("click", e => {
   const r = e.target.closest("[data-st-pid]");
   if (r) { closeStats(); openProfile(r.dataset.stPid); }
+});
+
+/* Модалка архива бывших руководителей */
+const am = $("amodal");
+function openArchive() {
+  const list = P.filter(p => p.arch).sort((a, b) => String(b.ad || "").localeCompare(String(a.ad || "")));
+  $("abody").innerHTML = list.length ? list.map(p => {
+    const tx = p.jt ? calcTenure(p.jt, p.ad) : "";
+    return `<button type="button" class="arch-card" data-arch-pid="${esc(p.id)}">
+      ${ava(p)}
+      <div class="arch-info">
+        <div class="arch-top">
+          <h3>${esc(p.n)}</h3>
+          <span class="arch-dt">${p.ad ? "Ушёл(а) " + esc(fmtDateLong(p.ad)) : "В архиве"}${tx ? " · стаж " + esc(tx) : ""}</span>
+        </div>
+        <div class="arch-meta">${esc(p.k)}</div>
+        <div class="arch-role">${esc(p.r)}</div>
+        ${ribs(p)}
+        <div class="arch-reason"><span>Причина увольнения: </span>${p.ar ? esc(p.ar) : "Не указана"}</div>
+      </div>
+    </button>`;
+  }).join("") : '<div class="empty" style="display:block">В архиве пока нет сотрудников. Перенести руководителя в архив можно через админ-раздел (кнопка внизу карточки сотрудника).</div>';
+  am.hidden = false; syncLock();
+  $("abody").scrollTop = 0; $("aclose").focus();
+}
+function closeArchive() { am.hidden = true; syncLock(); }
+$("archBtn").onclick = openArchive;
+$("aclose").onclick = closeArchive;
+am.addEventListener("click", e => { if (e.target === am) closeArchive(); });
+$("abody").addEventListener("click", e => {
+  const c = e.target.closest("[data-arch-pid]");
+  if (c) { closeArchive(); openProfile(c.dataset.archPid); }
 });
 
 /* Обработчики внутри профиля (лайтбокс фото, переход к приказу) */
@@ -2090,7 +2312,7 @@ loadRemote().then(() => { if (pm.hidden) openFromHash(); }).catch(() => {});
    6. АДМИН-РАЗДЕЛ (УДОБНЫЙ НА ТЕЛЕФОНЕ И ПК)
    ========================================================================== */
 let W = null, adminCode = "", dirty = false, entering = false;
-const ST = { sel: null, pt: "main", decSel: null, awOpen: null, awCat: "all", mAws: new Set(), mPpl: new Set(), mStep: "1" };
+const ST = { sel: null, pt: "main", pScope: "act", decSel: null, awOpen: null, awCat: "all", mAws: new Set(), mPpl: new Set(), mStep: "1" };
 const modal = $("modal"), sheet = $("sheet"), gate = $("gate"), editor = $("editor"), status = $("status");
 
 const grp = p => p.L ? "L" : p.S ? "S" : "D";
@@ -2155,7 +2377,9 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.key !== "Escape") return;
-  if (!lbox.hidden) closeLightbox();
+  if (!bpModal.hidden) closeBulkPhoto();
+  else if (!lbox.hidden) closeLightbox();
+  else if (!am.hidden) closeArchive();
   else if (!sm.hidden) closeStats();
   else if (!dm.hidden) closeDecrees();
   else if (!pm.hidden) closeProfile();
@@ -2208,7 +2432,9 @@ async function tryEnter() {
     await loadRemote().catch(() => {});
     gate.hidden = true; editor.hidden = false; sheet.classList.remove("small");
     W = clone(CFG); dirty = false;
-    ST.sel = W.people[0] && W.people[0].id; ST.pt = "main";
+    ST.pScope = "act";
+    ST.sel = (W.people.find(p => !p.arch) || W.people[0] || {}).id; ST.pt = "main";
+    $("pScopeTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.pscope === "act"));
     ST.decSel = W.decrees[0] && W.decrees[0].id;
     ST.awOpen = null; ST.awCat = "all";
     ST.mAws = new Set(); ST.mPpl = new Set(); ST.mStep = "1";
@@ -2269,14 +2495,32 @@ function compressPhoto(file) {
    ========================================================================== */
 function renderList() {
   const q = $("eFilter").value.trim().toLocaleLowerCase("ru");
-  $("plist").innerHTML = W.people.map(p => {
-    if (q && !(p.n + " " + p.r + " " + p.k).toLocaleLowerCase("ru").includes(q)) return "";
-    const tag = p.L ? " · Глава" : p.S ? " · Старший" : (p.jr ? " · с " + fmtDate(p.jr) : "");
+  const actList = W.people.filter(p => !p.arch);
+  const archList = W.people.filter(p => p.arch);
+  $("pActN").textContent = actList.length;
+  $("pArchN").textContent = archList.length;
+  $("eN").textContent = actList.length;
+  const srcList = ST.pScope === "arch" ? archList : actList;
+
+  $("plist").innerHTML = srcList.map(p => {
+    if (q && !(p.n + " " + p.r + " " + p.k + " " + (p.ar || "")).toLocaleLowerCase("ru").includes(q)) return "";
+    const tag = p.arch
+      ? (p.ad ? " · ушёл " + fmtDate(p.ad) : " · Архив")
+      : (p.L ? " · Глава" : p.S ? " · Старший" : (p.jr ? " · с " + fmtDate(p.jr) : ""));
+    const an = !p.arch && p.jt ? nextAnniversaryInfo(p.jt) : null;
+    const badge = an ? `<span class="pi-anniv" title="${esc(an.label)}">🎉 ${an.years}г</span>` : "";
     const c = (p.a || []).length;
-    return `<button type="button" class="pi${p.id === ST.sel ? " sel" : ""}" data-id="${esc(p.id)}">${ava(p)}<span class="pn"><b>${esc(p.n)}</b><small>${esc(p.k)}${tag}</small></span><span class="pc" title="Наград и орденов">${c ? "★ " + c : ""}</span>${CHEV_SVG}</button>`;
-  }).join("") || '<p class="hint" style="padding:14px;text-align:center">Никого не найдено.</p>';
-  $("eN").textContent = W.people.length;
+    return `<button type="button" class="pi${p.id === ST.sel ? " sel" : ""}" data-id="${esc(p.id)}">${ava(p)}<span class="pn"><b>${esc(p.n)}${badge}</b><small>${esc(p.k)}${tag}</small></span><span class="pc" title="Наград и орденов">${c ? "★ " + c : ""}</span>${CHEV_SVG}</button>`;
+  }).join("") || `<p class="hint" style="padding:14px;text-align:center">${ST.pScope === "arch" ? "Архив пуст." : "Никого не найдено."}</p>`;
 }
+$("pScopeTabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-pscope]"); if (!b) return;
+  ST.pScope = b.dataset.pscope;
+  $("pScopeTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+  const list = W.people.filter(p => ST.pScope === "arch" ? p.arch : !p.arch);
+  ST.sel = (list[0] && list[0].id) || null;
+  renderList(); renderPerson();
+});
 $("eFilter").oninput = renderList;
 $("plist").addEventListener("click", e => {
   const b = e.target.closest(".pi"); if (!b) return;
@@ -2336,6 +2580,19 @@ function mainHTML(p) {
       <div class="r1" style="margin-top:12px">
         ${num(p,"t","Личного состава в подчинении")}
         ${num(p,"z","Заместителей в подчинении")}
+      </div>
+    </div>
+
+    <div class="fcard arch-zone">
+      <div class="fcard-h"><h4>${p.arch ? "Сотрудник в архиве" : "Перенос в архив"}</h4></div>
+      <div class="r1">
+        <label>Дата увольнения / ухода<input type="date" data-f="ad" value="${esc(p.ad || "")}"></label>
+        <label>Причина увольнения<input data-f="ar" value="${esc(p.ar || "")}" placeholder="По собственному желанию / перевод / снятие"></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        ${p.arch
+          ? '<button class="btn pri sm" type="button" data-a="unarch">Вернуть в действующий состав</button>'
+          : '<button class="btn sm" type="button" data-a="arch">Перенести в архив</button>'}
       </div>
     </div>`;
 }
@@ -2506,14 +2763,33 @@ $("pedit").addEventListener("click", e => {
     L.splice(i, 1); ST.sel = (L[i] || L[i - 1] || {}).id;
     $("tp-people").classList.remove("m-open");
   }
+  if (a === "arch") {
+    p.arch = true;
+    delete p.L; delete p.S;
+    if (!p.ad) p.ad = todayISO();
+    ST.pScope = "arch";
+    $("pScopeTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x.dataset.pscope === "arch"));
+    mark(); renderList(); renderPerson();
+    showToast(`${p.n} перенесён(а) в архив — нажмите «Сохранить»`, "ok");
+    return;
+  }
+  if (a === "unarch") {
+    p.arch = false;
+    ST.pScope = "act";
+    $("pScopeTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x.dataset.pscope === "act"));
+    mark(); renderList(); renderPerson();
+    showToast(`${p.n} возвращён(а) в действующий состав`, "ok");
+    return;
+  }
   if (a === "up" && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
   if (a === "down" && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
   mark(); renderList(); renderPerson();
 });
 
 $("sortDepTenure").onclick = () => {
-  const top = W.people.filter(p => p.L || p.S);
-  const deps = W.people.filter(p => !p.L && !p.S);
+  const top = W.people.filter(p => !p.arch && (p.L || p.S));
+  const deps = W.people.filter(p => !p.arch && !p.L && !p.S);
+  const arch = W.people.filter(p => p.arch);
   const hasAny = deps.some(p => p.jr);
   if (!hasAny) {
     showToast("Сначала укажите дату «На должности с» в карточках замов", "warn");
@@ -2527,13 +2803,15 @@ $("sortDepTenure").onclick = () => {
     if (db) return 1;
     return a.idx - b.idx;
   });
-  W.people = top.concat(keyed.map(x => x.p));
+  W.people = top.concat(keyed.map(x => x.p), arch);
   mark(); renderList(); renderPerson();
   showToast("Заместители отсортированы по давности на должности", "ok");
 };
 
 $("add").onclick = () => {
-  const p = { id: uid(), r: "Должность", k: "Полковник КК", n: "Новый руководитель", g: "m", ph: "", jt: "", jr: "", a: [], am: {}, w: "", t: 0, z: 0 };
+  const p = { id: uid(), r: "Должность", k: "Полковник КК", n: "Новый руководитель", g: "m", ph: "", jt: todayISO(), jr: todayISO(), arch: false, ar: "", ad: "", a: [], am: {}, w: "", t: 0, z: 0 };
+  ST.pScope = "act";
+  $("pScopeTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x.dataset.pscope === "act"));
   W.people.push(p); ST.sel = p.id; ST.pt = "main";
   $("eFilter").value = ""; showTab("people");
   $("tp-people").classList.add("m-open");
@@ -3021,9 +3299,10 @@ $("mPeList").addEventListener("change", e => {
 $("mAwClear").onclick = () => { ST.mAws.clear(); renderMass(); };
 document.querySelectorAll("[data-mq]").forEach(b => b.onclick = () => {
   const mode = b.dataset.mq; ST.mPpl.clear();
-  if (mode === "all") W.people.forEach(p => ST.mPpl.add(p.id));
-  else if (mode === "sen") W.people.filter(p => p.L || p.S).forEach(p => ST.mPpl.add(p.id));
-  else if (mode === "dep") W.people.filter(p => !p.L && !p.S).forEach(p => ST.mPpl.add(p.id));
+  const actP = W.people.filter(p => !p.arch);
+  if (mode === "all") actP.forEach(p => ST.mPpl.add(p.id));
+  else if (mode === "sen") actP.filter(p => p.L || p.S).forEach(p => ST.mPpl.add(p.id));
+  else if (mode === "dep") actP.filter(p => !p.L && !p.S).forEach(p => ST.mPpl.add(p.id));
   renderMass();
 });
 
@@ -3319,12 +3598,12 @@ function openBulkPhoto() {
     $("bpSt-" + g).textContent = "Не выбрано";
   });
   bpModal.hidden = false;
-  syncScrollLock();
+  syncLock();
 }
 
 function closeBulkPhoto() {
   bpModal.hidden = true;
-  syncScrollLock();
+  syncLock();
 }
 
 $("openBulkPhoto").onclick = openBulkPhoto;
