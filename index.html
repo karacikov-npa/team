@@ -1935,7 +1935,7 @@ function openProfile(id) {
       <div class="dcard">
         <span>В команде с</span>
         <b>${p.jt ? esc(fmtDateLong(p.jt)) : '<span class="mut">Не указано</span>'}</b>
-        ${p.jt ? (() => { const tx = calcTenure(p.jt, p.arch ? p.ad : ""); const an = !p.arch && nextAnniversaryInfo(p.jt); return (tx ? `<small>Выслуга: ${esc(tx)}</small>` : "") + (an ? `<span class="anniv-pill">★ ${esc(an.label)}</span>` : ""); })() : ""}
+        ${p.jt ? (() => { const tx = calcTenure(p.jt, p.arch ? p.ad : ""); return tx ? `<small>Выслуга: ${esc(tx)}</small>` : ""; })() : ""}
       </div>
       <div class="dcard">
         <span>На должности с</span>
@@ -2518,6 +2518,7 @@ function mainHTML(p) {
         <label>В команде с<input type="date" data-f="jt" value="${esc(p.jt || "")}"></label>
         <label>На должности с<input type="date" data-f="jr" value="${esc(p.jr || "")}"></label>
       </div>
+      ${p.jt ? (() => { const tx = calcTenure(p.jt, p.arch ? p.ad : ""); const an = !p.arch && nextAnniversaryInfo(p.jt); return (tx || an) ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${tx ? `<span class="mut" style="font-size:12.5px;font-weight:600">Выслуга: ${esc(tx)}</span>` : ""}${an ? `<span class="anniv-pill" style="margin-top:0">🎉 ${esc(an.label)}</span>` : ""}</div>` : ""; })() : ""}
       ${p.arch ? "" : `<div class="r1" style="margin-top:12px">
         ${num(p,"t","Личного состава в подчинении")}
         ${num(p,"z","Заместителей в подчинении")}
@@ -2790,7 +2791,7 @@ function buildDecreeText(d) {
     const p = pById(tpl.pid || (d.pids && d.pids[0]));
     const newRole = String(tpl.newRole || (p && p.r) || "Должность").trim();
     const secName = { L: "Глава команды", S: "Старший руководящий состав", D: "Заместители и направления" }[tpl.sec || "D"] || "";
-    d.title = "О назначении на должность";
+    d.title = p ? `О назначении ${p.n} на должность` : "О назначении на должность";
     d.pids = p ? [p.id] : [];
     d.body = [
       reason || "В целях совершенствования работы и укрепления руководящего состава Karacikov Team",
@@ -2801,7 +2802,7 @@ function buildDecreeText(d) {
   } else if (d.type === "dismiss") {
     const p = pById(tpl.pid || (d.pids && d.pids[0]));
     const role = String(tpl.oldRole || (p && p.r) || "занимаемой должности").trim();
-    d.title = "Об освобождении от занимаемой должности";
+    d.title = p ? `Об освобождении ${p.n} от должности` : "Об освобождении от занимаемой должности";
     d.pids = p ? [p.id] : [];
     d.body = [
       reason ? `В связи с ${reason}` : "В связи с организационно-штатными изменениями",
@@ -2813,7 +2814,7 @@ function buildDecreeText(d) {
     const p = pById(tpl.pid || (d.pids && d.pids[0]));
     const newRank = String(tpl.newRank || (p && p.k) || "Полковник КК").trim();
     const how = String(tpl.how || "в очередном порядке").trim();
-    d.title = "О присвоении специального звания";
+    d.title = p ? `О присвоении специального звания ${p.n}` : "О присвоении специального звания";
     d.pids = p ? [p.id] : [];
     d.body = [
       reason || "За добросовестное исполнение служебных обязанностей и достигнутые результаты",
@@ -2827,9 +2828,12 @@ function buildDecreeText(d) {
     const aws = (d.aids || []).map(aById).filter(Boolean);
     d.title = ppl.length === 1 ? `О награждении ${ppl[0].n}` : "О награждении личного состава";
     const awNames = aws.length ? aws.map(a => `«${a.n}»`).join(", ") : "[название награды]";
+    const autoAwardReason = aws.length === 1 && aws[0].d
+      ? aws[0].d.replace(/\.$/, "")
+      : "За добросовестную службу, высокий профессионализм и вклад в развитие Karacikov Team";
     const recLines = ppl.length ? ppl.map(p => `— ${p.k} ${p.n} (${p.r});`) : ["— [список награждаемых];"];
     d.body = [
-      reason || "За добросовестную службу, высокий профессионализм и вклад в развитие Karacikov Team",
+      reason || autoAwardReason,
       "", "ПРИКАЗЫВАЮ:",
       `1. Наградить ${aws.length > 1 ? "наградами " : "наградой "}${awNames}:`,
       ...recLines,
@@ -2837,6 +2841,17 @@ function buildDecreeText(d) {
       "3. Контроль за исполнением настоящего приказа оставляю за собой."
     ].join("\n");
   }
+  d.manual = false;
+}
+
+function autoSyncDecree(d) {
+  if (!d || d.type === "custom" || d.manual) return;
+  buildDecreeText(d);
+  const tInp = $("dedit").querySelector('[data-df="title"]');
+  const bInp = $("dedit").querySelector('[data-df="body"]');
+  if (tInp) tInp.value = d.title || "";
+  if (bInp) bInp.value = d.body || "";
+  renderDecList();
 }
 
 function applyDecreeToCards(d) {
@@ -2962,9 +2977,15 @@ function decTemplateFieldsHTML(d) {
           ).join("")}</div>
         </div>
         <div>
-          <div class="lbl" style="margin-top:0">Награждаемые (<b class="d-pc">${pSet.size}</b>)</div>
+          <div class="lbl" style="margin-top:0;display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <span>Награждаемые (<b class="d-pc">${pSet.size}</b>)</span>
+            <span style="display:inline-flex;gap:4px">
+              <button type="button" class="btn sm" style="padding:2px 8px;font-size:11px" data-da="peAll">Все</button>
+              <button type="button" class="btn sm" style="padding:2px 8px;font-size:11px" data-da="peNone">Снять</button>
+            </span>
+          </div>
           <input type="search" data-df-pe placeholder="Поиск сотрудника">
-          <div class="mini-list" data-dlist-pe>${W.people.map(p =>
+          <div class="mini-list" data-dlist-pe>${W.people.filter(p => !p.arch).map(p =>
             `<label class="ck" data-t="${esc((p.n + " " + p.r).toLowerCase())}"><input type="checkbox" data-dpid="${esc(p.id)}"${pSet.has(p.id) ? " checked" : ""}>${ava(p)}<span>${esc(p.n)}</span></label>`
           ).join("")}</div>
         </div>
@@ -3008,8 +3029,8 @@ function renderDecEditor() {
       </div>
       <div style="margin-top:12px">${decTemplateFieldsHTML(d)}</div>
       ${d.type !== "custom" ? `<div class="row" style="margin-top:14px">
-        <button class="btn sm" type="button" data-da="gen">Сформировать текст</button>
         <button class="btn sm pri" type="button" data-da="apply">Применить к карточкам</button>
+        <button class="btn sm" type="button" data-da="gen">Обновить текст по шаблону</button>
       </div>` : ""}
     </div>
 
@@ -3091,9 +3112,12 @@ $("dedit").addEventListener("input", e => {
   }
   if (t.dataset.df) {
     const f = t.dataset.df; d[f] = t.value;
+    if (f === "title" || f === "body") d.manual = true;
     if (f === "type") {
       d.tpl = d.tpl || {};
-      d.title = (DECREE_TYPES[d.type] || DECREE_TYPES.custom).defTitle;
+      d.manual = false;
+      if (d.type === "custom") d.title = DECREE_TYPES.custom.defTitle;
+      else buildDecreeText(d);
       mark(); renderDecList(); renderDecEditor(); return;
     }
     if (f === "no" || f === "dt" || f === "title") {
@@ -3119,9 +3143,9 @@ $("dedit").addEventListener("input", e => {
           const s = $("dedit").querySelector('[data-dtpl="sec"]'); if (s) s.value = d.tpl.sec;
         }
       }
-      updateDecPreview();
     }
-    mark(); return;
+    autoSyncDecree(d);
+    mark(); updateDecPreview(); return;
   }
   if (t.dataset.dsig) {
     d.sig = d.sig || clone(W.sigDef); d.sig[t.dataset.dsig] = t.value;
@@ -3138,6 +3162,7 @@ $("dedit").addEventListener("change", e => {
     d.aids = (d.aids || []).filter(x => x !== id);
     if (t.checked) d.aids.push(id);
     const cnt = $("dedit").querySelector(".d-ac"); if (cnt) cnt.textContent = d.aids.length;
+    autoSyncDecree(d);
     mark(); updateDecPreview(); return;
   }
   if (t.dataset.dpid) {
@@ -3145,6 +3170,7 @@ $("dedit").addEventListener("change", e => {
     d.pids = (d.pids || []).filter(x => x !== id);
     if (t.checked) d.pids.push(id);
     const cnt = $("dedit").querySelector(".d-pc"); if (cnt) cnt.textContent = d.pids.length;
+    autoSyncDecree(d);
     mark(); updateDecPreview();
   }
 });
@@ -3157,9 +3183,16 @@ $("dedit").addEventListener("click", e => {
   const b = e.target.closest("[data-da]"), d = curDec();
   if (!b || !d) return;
   const a = b.dataset.da;
+  if (a === "peAll" || a === "peNone") {
+    d.pids = a === "peAll" ? W.people.filter(p => !p.arch).map(p => p.id) : [];
+    autoSyncDecree(d);
+    mark(); renderDecEditor();
+    return;
+  }
   if (a === "gen") {
+    d.manual = false;
     buildDecreeText(d); mark(); renderDecList(); renderDecEditor();
-    showToast("Текст приказа сформирован по шаблону", "ok");
+    showToast("Текст приказа обновлён по шаблону", "ok");
     return;
   }
   if (a === "apply") {
@@ -3195,10 +3228,11 @@ $("dedit").addEventListener("click", e => {
 
 $("addDec").onclick = () => {
   const d = {
-    id: "dec_" + uid(), no: nextDecreeNo(W.decrees), dt: todayISO(), type: "appoint",
-    title: DECREE_TYPES.appoint.defTitle, body: "", pids: [], aids: [],
+    id: "dec_" + uid(), no: nextDecreeNo(W.decrees), dt: todayISO(), type: "award",
+    title: "", body: "", pids: [], aids: [], manual: false,
     tpl: { sec: "D", how: "в очередном порядке" }, sig: clone(W.sigDef || defaultSig(W.people)), ts: Date.now()
   };
+  buildDecreeText(d);
   W.decrees.unshift(d); ST.decSel = d.id; $("dFilter").value = "";
   showTab("decrees"); $("tp-decrees").classList.add("m-open");
   mark(); renderDecList(); renderDecEditor(); $("dedit").scrollTop = 0;
