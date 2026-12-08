@@ -137,6 +137,7 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
 .btn:focus-visible,.ib:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.pi:focus-visible,.subtabs button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .btn.pri:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.6;cursor:wait}
 .gate{padding:28px}
 .hint{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 16px}
 .row{display:flex;gap:10px;margin-top:16px}
@@ -348,8 +349,9 @@ footer{padding:44px 0 32px;text-align:center;color:var(--muted);font-size:12px}
    1. КОНСТАНТЫ И УТИЛИТЫ
    ========================================================================== */
 const VER = 6;
-const CODE = "808";
 const KEY = "kk-config";
+const SB_URL = "https://cpdkkzkizftmuceydyqp.supabase.co";
+const SB_KEY = "sb_publishable_De1nR8_tXRlkV-7BQB17IA_JZ30nQAt";
 
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -989,33 +991,53 @@ const closeProfile = () => { pm.hidden = true; };
 $("pclose").onclick = closeProfile;
 pm.addEventListener("click", e => { if (e.target === pm) closeProfile(); });
 
-/* Загрузка сохранённой конфигурации */
+/* Подключение к Supabase и загрузка конфигурации */
+function sbHeaders(extra = {}) {
+  const h = { apikey: SB_KEY, Accept: "application/json", ...extra };
+  if (SB_KEY.startsWith("eyJ")) h.Authorization = "Bearer " + SB_KEY;
+  return h;
+}
+
+async function sbFetch(path, opts = {}) {
+  const res = await fetch(SB_URL + "/rest/v1/" + path, {
+    cache: "no-store",
+    ...opts,
+    headers: sbHeaders(opts.headers || {})
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) {}
+  if (!res.ok) {
+    const msg = (data && (data.message || data.error || data.hint)) || ("HTTP " + res.status);
+    throw new Error(msg);
+  }
+  return data;
+}
+
 apply(CFG);
 try {
   const local = JSON.parse(localStorage.getItem(KEY) || "null");
   if (valid(local)) apply(local);
 } catch (e) {}
 
-let dbRef = null, dbErr = "";
-const dbReady = (async () => {
-  try {
-    const db = await claude.use("db");
-    if (!db) { dbErr = "общее хранилище недоступно"; return; }
-    dbRef = db.doc("site/config");
-    const s = await dbRef.get();
-    if (s.exists) {
-      const d = s.data();
-      if (valid(d) && (d.ts || 0) >= (CFG.ts || 0)) apply(d);
+async function loadRemote() {
+  const rows = await sbFetch("site_config?id=eq.main&select=data,updated_at");
+  if (Array.isArray(rows) && rows.length && valid(rows[0].data)) {
+    if (!W) {
+      apply(rows[0].data);
+      try { localStorage.setItem(KEY, JSON.stringify(CFG)); } catch (e) {}
     }
-  } catch (e) {
-    dbErr = (e && e.message) || "общее хранилище недоступно";
+    return true;
   }
-})();
+  return false;
+}
+
+loadRemote().catch(() => {});
 
 /* ==========================================================================
    6. АДМИН-РАЗДЕЛ
    ========================================================================== */
-let W = null, dirty = false, closeAsked = false;
+let W = null, adminCode = "", dirty = false, closeAsked = false, entering = false;
 const ST = { sel: null, pt: "main" };
 const modal = $("modal"), sheet = $("sheet"), gate = $("gate"), editor = $("editor"), status = $("status");
 
@@ -1030,7 +1052,7 @@ function openModal() {
   sheet.classList.add("small"); $("code").value = ""; $("err").textContent = "";
   setTimeout(() => $("code").focus(), 0);
 }
-function closeModal() { modal.hidden = true; W = null; dirty = false; closeAsked = false; }
+function closeModal() { modal.hidden = true; W = null; adminCode = ""; dirty = false; closeAsked = false; }
 function requestClose() {
   if (!editor.hidden && dirty && !closeAsked) {
     closeAsked = true;
@@ -1060,18 +1082,44 @@ function showTab(t) {
 }
 tabs.forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
-function tryEnter() {
-  if ($("code").value !== CODE) {
-    $("err").textContent = "Неверный код. Попробуйте ещё раз.";
-    $("code").select();
+async function tryEnter() {
+  if (entering) return;
+  const code = $("code").value.trim();
+  if (!code) {
+    $("err").textContent = "Введите код доступа.";
+    $("code").focus();
     return;
   }
-  gate.hidden = true; editor.hidden = false; sheet.classList.remove("small");
-  W = clone(CFG); dirty = false; closeAsked = false;
-  ST.sel = W.people[0] && W.people[0].id; ST.pt = "main";
-  $("eTitle").value = W.title; $("eSub").value = W.sub;
-  $("eFilter").value = ""; $("awFilter").value = "";
-  setStatus(""); showTab("people"); renderList(); renderPerson(); renderCat();
+  entering = true;
+  const btn = $("enter");
+  const prev = btn.textContent;
+  btn.disabled = true; btn.textContent = "Проверка…";
+  $("err").textContent = "";
+  try {
+    const ok = await sbFetch("rpc/verify_admin_code", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ p_code: code })
+    });
+    if (ok !== true) {
+      $("err").textContent = "Неверный код. Попробуйте ещё раз.";
+      $("code").select();
+      return;
+    }
+    adminCode = code;
+    await loadRemote().catch(() => {});
+    gate.hidden = true; editor.hidden = false; sheet.classList.remove("small");
+    W = clone(CFG); dirty = false; closeAsked = false;
+    ST.sel = W.people[0] && W.people[0].id; ST.pt = "main";
+    $("eTitle").value = W.title; $("eSub").value = W.sub;
+    $("eFilter").value = ""; $("awFilter").value = "";
+    setStatus(""); showTab("people"); renderList(); renderPerson(); renderCat();
+  } catch (e) {
+    $("err").textContent = "Не удалось связаться с базой: " + ((e && e.message) || "проверьте интернет");
+  } finally {
+    entering = false;
+    btn.disabled = false; btn.textContent = prev;
+  }
 }
 $("enter").onclick = tryEnter;
 $("code").addEventListener("keydown", e => { if (e.key === "Enter") tryEnter(); });
@@ -1298,24 +1346,38 @@ $("addAw").onclick = () => {
   const n = l.querySelector("input"); n.focus(); n.select();
 };
 
-/* Сохранение */
+/* Сохранение в Supabase */
 async function persist(c) {
   let err = "";
-  await dbReady;
-  if (dbRef) {
-    try { await dbRef.set(clone(c)); } catch (e) { err = (e && e.message) || "ошибка записи"; }
-  } else err = dbErr || "общее хранилище недоступно";
+  try {
+    await sbFetch("rpc/save_site_config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ p_code: adminCode, p_data: c })
+    });
+  } catch (e) {
+    err = (e && e.message) || "ошибка записи в базу";
+  }
   try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
   return err;
 }
 $("save").onclick = async () => {
+  const btn = $("save");
+  if (btn.disabled) return;
   const c = clone(W);
   c.ver = VER; c.ts = Date.now();
   apply(c);
-  setStatus("Сохранение…");
+  btn.disabled = true;
+  setStatus("Сохранение в базу…");
   const err = await persist(CFG);
-  dirty = false;
-  setStatus(err ? "Сохранено только на этом устройстве: " + err : "Сохранено для всех посетителей", err ? "" : "ok");
+  btn.disabled = false;
+  if (err) {
+    dirty = true;
+    setStatus("Ошибка базы (" + err + ") — сохранено только локально", "dirty");
+  } else {
+    dirty = false;
+    setStatus("Сохранено в базу для всех посетителей", "ok");
+  }
 };
 
 })();
