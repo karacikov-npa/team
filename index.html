@@ -114,11 +114,15 @@ h2{font:700 30px var(--serif);margin:0}
 .lead .pg{width:240px}
 
 /* Награды */
-.ords{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:flex-end}
-.ords+.ribs{margin-top:8px}
-.ribs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:12px}
+.ords{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:flex-end}
+.ords+.card-rack{margin-top:7px}
+.card-rack{display:inline-flex;flex-direction:column;align-items:center;margin-top:10px;padding:2px;border-radius:3px;background:linear-gradient(180deg,#3d3020,#1c1614);box-shadow:0 3px 9px rgba(20,8,10,.26),0 0 0 1px rgba(217,172,69,.5);max-width:100%}
+.lead .card-rack{box-shadow:0 4px 12px rgba(0,0,0,.38),0 0 0 1px rgba(243,217,139,.65)}
+.card-rack .rack-row{display:flex;justify-content:center;gap:0;line-height:0}
+.card-rack .rack-row+.rack-row{margin-top:1px}
 .rb{width:34px;height:12px;display:block;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.35),0 0 0 .5px rgba(0,0,0,.25)}
-.lead .rb{width:40px;height:14px}
+.card-rack .rb{width:34px;height:12px;border-radius:0;box-shadow:none}
+.lead .card-rack .rb{width:40px;height:14px}
 .od{width:30px;height:41px;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
 .lead .od{width:36px;height:49px}
 .md{width:48px;height:74px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.32))}
@@ -640,11 +644,12 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   .ava{flex-basis:50px;width:50px;height:50px}
   .info h3{font-size:18px}
   .pg{width:106px}
-  .ords{gap:6px;margin-top:10px}
-  .ords+.ribs{margin-top:6px}
-  .ribs{gap:3px;margin-top:10px}
+  .ords{gap:6px;margin-top:8px}
+  .ords+.card-rack{margin-top:5px}
+  .card-rack{margin-top:8px;padding:1.5px;border-radius:2.5px}
   .rb{width:25px;height:9px;border-radius:1.5px}
-  .lead .rb{width:29px;height:10.5px}
+  .card-rack .rb{width:25px;height:9px;border-radius:0;box-shadow:none}
+  .lead .card-rack .rb{width:30px;height:10.5px}
   .od{width:24px;height:33px}
   .lead .od{width:28px;height:38px}
   .aw-head .rb{width:24px;height:8.5px}
@@ -1794,8 +1799,10 @@ function awardOrderLabel(meta) {
 function ribs(p) {
   const list = personAwards(p);
   const ords = list.filter(a => a.v), bars = list.filter(a => !a.v);
-  return (ords.length ? `<div class="ords">${ords.map(order).join("")}</div>` : "")
-       + (bars.length ? `<div class="ribs">${bars.map(ribbon).join("")}</div>` : "");
+  const rackHTML = bars.length
+    ? `<div class="card-rack" aria-label="Орденская колодка">${chunkRackRows(bars, 4).map(row => `<div class="rack-row">${row.map(ribbonFlat).join("")}</div>`).join("")}</div>`
+    : "";
+  return (ords.length ? `<div class="ords">${ords.map(order).join("")}</div>` : "") + rackHTML;
 }
 
 function cardHTML(p, isLead) {
