@@ -1925,11 +1925,11 @@ function openProfile(id) {
   const t = p.t === null || p.t === undefined || p.t === "" ? "—" : esc(p.t);
   $("pbody").innerHTML = `
     <div class="ph">${safePhoto(p.ph) ? `<button type="button" class="ph-zoom" data-zoom-p="${esc(p.id)}" aria-label="Открыть фото крупнее">${ava(p)}<span class="ph-zoom-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></button>` : ava(p)}<div class="pt"><h2>${esc(p.n)}</h2><div class="rank">${esc(p.k)}</div><div class="role">${esc(p.r)}</div></div>${board(p.k)}</div>
-    <div class="stats">
+    ${p.arch ? "" : `<div class="stats">
       <div class="stat"><b>${t}</b><span>личного состава в подчинении</span></div>
       <div class="stat"><b>${zz}</b><span>${typeof p.z === "number" ? pl(p.z, ["заместитель","заместителя","заместителей"]) : "заместителей"} в подчинении</span></div>
       <div class="stat"><b>${aw.length}</b><span>${pl(aw.length, ["награда или орден","награды или ордена","наград и орденов"])}</span></div>
-    </div>
+    </div>`}
     ${p.arch ? `<div class="arch-prof-box"><b>В архиве${p.ad ? " с " + esc(fmtDateLong(p.ad)) : ""}</b>${p.ar ? "<br>Причина увольнения: " + esc(p.ar) : ""}</div>` : ""}
     <div class="dates-row">
       <div class="dcard">
@@ -2518,10 +2518,10 @@ function mainHTML(p) {
         <label>В команде с<input type="date" data-f="jt" value="${esc(p.jt || "")}"></label>
         <label>На должности с<input type="date" data-f="jr" value="${esc(p.jr || "")}"></label>
       </div>
-      <div class="r1" style="margin-top:12px">
+      ${p.arch ? "" : `<div class="r1" style="margin-top:12px">
         ${num(p,"t","Личного состава в подчинении")}
         ${num(p,"z","Заместителей в подчинении")}
-      </div>
+      </div>`}
     </div>
 
     <div class="fcard arch-zone">
