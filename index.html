@@ -773,6 +773,62 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   .card-awards .ords+.card-rack{margin-top:5px}
 }
 
+
+/* ==========================================================================
+   ДОСКА ПОЧЁТА (ЛУЧШИЕ ПО ИТОГАМ МЕСЯЦА И ГОДА)
+   ========================================================================== */
+.honor-sec{margin-top:46px}
+.honor-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.honor-head h2{display:inline-flex;align-items:center;gap:10px;margin:0}
+.honor-head h2::before{content:"";width:10px;height:10px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,#f6df96,#b8892b);box-shadow:0 0 0 2px rgba(184,137,43,.22);flex:0 0 auto}
+.honor-pills{display:flex;gap:6px;flex-wrap:wrap}
+.honor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.hcard{
+  position:relative;overflow:hidden;text-align:left;width:100%;font-family:var(--sans);color:var(--ink);
+  display:flex;flex-direction:column;gap:12px;padding:20px 20px 18px;border-radius:18px;
+  background:linear-gradient(180deg,var(--card) 0%,rgba(201,162,74,.06) 100%);
+  border:1.5px solid rgba(201,162,74,.65);
+  box-shadow:0 10px 26px rgba(60,10,20,.08);
+  cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s;
+}
+.hcard.is-year{
+  background:radial-gradient(95% 120% at 92% 0,rgba(243,217,139,.18),transparent 58%),linear-gradient(135deg,#4f0714 0%,#7b0e22 60%,#91142a 100%);
+  border:1.5px solid #d4aa48;color:#fff;box-shadow:0 14px 34px rgba(60,10,20,.22);
+}
+@media (hover:hover){
+  .hcard:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 16px 34px rgba(184,137,43,.2)}
+  .hcard.is-year:hover{box-shadow:0 18px 40px rgba(60,10,20,.3),0 0 0 1px rgba(243,217,139,.5)}
+}
+.hcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hcard-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  font:800 11px var(--sans);letter-spacing:.03em;text-transform:uppercase;
+  background:rgba(184,137,43,.16);color:#966810;border:1px solid rgba(184,137,43,.4);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .hcard:not(.is-year) .hcard-badge{color:#f3d98b;background:rgba(243,217,139,.14)}
+}
+:root[data-theme="dark"] .hcard:not(.is-year) .hcard-badge{color:#f3d98b;background:rgba(243,217,139,.14)}
+.hcard.is-year .hcard-badge{background:rgba(243,217,139,.18);color:#f9e6a6;border-color:rgba(243,217,139,.48)}
+.hcard-nom{font:700 14px var(--serif);color:var(--accent)}
+.hcard.is-year .hcard-nom{color:#f6df96}
+.hcard-body{display:flex;align-items:center;gap:14px;min-width:0}
+.hcard-body .ava{width:62px;height:62px;flex-basis:62px;border-radius:16px}
+.hcard-body .ava::after{border-radius:16px}
+.hcard-info{flex:1;min-width:0}
+.hcard-info h3{margin:0;font:700 19px/1.18 var(--serif)}
+.hcard-info .hcard-rank{margin-top:3px;font:800 12.5px var(--sans);color:var(--accent)}
+.hcard.is-year .hcard-info .hcard-rank{color:#f6df96}
+.hcard-info .hcard-role{margin-top:2px;font:600 12.5px/1.35 var(--sans);color:var(--muted)}
+.hcard.is-year .hcard-info .hcard-role{color:rgba(255,255,255,.8)}
+.hcard-note{margin:0;padding-top:10px;border-top:1px dashed var(--line);font:600 13px/1.45 var(--sans);color:var(--ink)}
+.hcard.is-year .hcard-note{border-top-color:rgba(243,217,139,.28);color:rgba(255,255,255,.9)}
+
+/* Редактор Доски почёта в админке */
+.hon-item{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:10px;display:grid;gap:10px}
+.hon-item-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hon-item-h b{font:700 13px var(--sans);color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -842,6 +898,17 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 
 <main class="wrap">
   <section class="sec" id="s1"><div class="sec-h"><h2>Глава команды</h2></div><div id="lead"></div></section>
+  <section class="sec honor-sec" id="sHonor" hidden>
+    <div class="honor-head">
+      <h2>Доска почёта</h2>
+      <div class="honor-pills" id="honorPills" role="group" aria-label="Фильтр доски почёта">
+        <button type="button" class="pill" data-hcat="all" aria-pressed="true">Все</button>
+        <button type="button" class="pill" data-hcat="month" aria-pressed="false">Итоги месяца</button>
+        <button type="button" class="pill" data-hcat="year" aria-pressed="false">Итоги года</button>
+      </div>
+    </div>
+    <div class="honor-grid" id="honorGrid"></div>
+  </section>
   <section class="sec" id="s2"><div class="sec-h"><h2>Старший руководящий состав</h2><span>Старшие заместители и ключевые помощники</span></div><div class="grid" id="sen"></div></section>
   <section class="sec"><div class="sec-h"><h2>Заместители и направления</h2><span>Ответственные за ключевые подразделения</span></div><div class="grid" id="dep"></div><div class="empty" id="emp">Состав пока пуст.</div></section>
   <div class="arch-bar" id="archBar">
@@ -1089,6 +1156,20 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
             <label>Подписант (И. Фамилия)<input id="sName" placeholder="Т. Карасиков"></label>
           </div>
           <label class="only" style="margin-top:14px!important"><input id="sStamp" type="checkbox" checked> Отображать печать Karacikov Team по умолчанию</label>
+        </section>
+        <section class="box">
+          <h3>Доска почёта (Лучшие по итогам месяца и года)</h3>
+          <p class="hint" style="margin:0 0 12px">Отметьте лучших руководителей и направления по итогам месяца или года — блок появится на главной странице сразу под карточкой главы.</p>
+          <label class="only" style="margin-bottom:12px!important"><input id="hEnabled" type="checkbox" checked> Показывать «Доску почёта» на главной странице</label>
+          <div class="r1">
+            <label>Подпись для итогов месяца<input id="hMonthLbl" placeholder="Например: Декабрь 2026"></label>
+            <label>Подпись для итогов года<input id="hYearLbl" placeholder="Например: 2026 год"></label>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn pri sm" id="addHonMonth" type="button">+ Лучший месяца</button>
+            <button class="btn sm" id="addHonYear" type="button">+ Лучший года</button>
+          </div>
+          <div id="honorList"></div>
         </section>
       </div>
     </div>
@@ -1811,7 +1892,8 @@ let CFG = {
   people: clone(DEFAULT_PEOPLE),
   awards: clone(DEFAULT_AWARDS),
   decrees: [],
-  sigDef: defaultSig(DEFAULT_PEOPLE)
+  sigDef: defaultSig(DEFAULT_PEOPLE),
+  honor: { enabled: true, monthLabel: "Декабрь 2026", yearLabel: "2026 год", items: [] }
 };
 let P = CFG.people;
 
@@ -1842,6 +1924,19 @@ function norm(c) {
   });
   c.decrees = Array.isArray(c.decrees) ? c.decrees : [];
   c.sigDef = (c.sigDef && typeof c.sigDef === "object") ? { ...defaultSig(c.people), ...c.sigDef } : defaultSig(c.people);
+  const h = (c.honor && typeof c.honor === "object") ? c.honor : {};
+  c.honor = {
+    enabled: h.enabled !== false,
+    monthLabel: typeof h.monthLabel === "string" ? h.monthLabel : "Декабрь 2026",
+    yearLabel: typeof h.yearLabel === "string" ? h.yearLabel : "2026 год",
+    items: Array.isArray(h.items) ? h.items.filter(x => x && typeof x === "object").map(x => ({
+      id: x.id || uid(),
+      period: x.period === "year" ? "year" : "month",
+      title: typeof x.title === "string" ? x.title : "",
+      pid: typeof x.pid === "string" ? x.pid : "",
+      note: typeof x.note === "string" ? x.note : ""
+    })) : []
+  };
   return c;
 }
 
@@ -1951,7 +2046,60 @@ function render() {
   $("hsDirsLbl").textContent = pl(D.length, ["направление", "направления", "направлений"]);
   $("hsAwards").textContent = fmtNum(totalAwards);
   $("hsAwardsLbl").textContent = pl(totalAwards, ["награда вручена", "награды вручены", "наград вручено"]);
+  renderHonorPublic();
 }
+
+let honorCat = "all";
+function renderHonorPublic() {
+  const h = CFG.honor || { enabled: false, items: [] };
+  const sec = $("sHonor");
+  const validItems = (h.items || []).filter(it => it.pid && P.some(p => p.id === it.pid));
+  if (!h.enabled || !validItems.length) {
+    sec.hidden = true;
+    return;
+  }
+  sec.hidden = false;
+  const hasMonth = validItems.some(it => it.period !== "year");
+  const hasYear = validItems.some(it => it.period === "year");
+  $("honorPills").hidden = !(hasMonth && hasYear);
+  if (honorCat === "month" && !hasMonth) honorCat = "all";
+  if (honorCat === "year" && !hasYear) honorCat = "all";
+  $("honorPills").querySelectorAll(".pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.hcat === honorCat));
+
+  const list = validItems.filter(it => honorCat === "all" || it.period === honorCat);
+  $("honorGrid").innerHTML = list.map(it => {
+    const p = P.find(x => x.id === it.pid);
+    if (!p) return "";
+    const isYear = it.period === "year";
+    const pLbl = isYear ? (h.yearLabel || "Итоги года") : (h.monthLabel || "Итоги месяца");
+    const badge = isYear ? `♛ Итоги года${pLbl ? " · " + pLbl : ""}` : `★ Итоги месяца${pLbl ? " · " + pLbl : ""}`;
+    const nom = it.title || (isYear ? "Лучший руководитель года" : "Лучший руководитель месяца");
+    return `<button type="button" class="hcard${isYear ? " is-year" : ""}" data-hon-pid="${esc(p.id)}">
+      <div class="hcard-top">
+        <span class="hcard-badge">${esc(badge)}</span>
+      </div>
+      <div class="hcard-nom">${esc(nom)}</div>
+      <div class="hcard-body">
+        ${ava(p)}
+        <div class="hcard-info">
+          <h3>${esc(p.n)}</h3>
+          <div class="hcard-rank">${esc(p.k)}</div>
+          <div class="hcard-role">${esc(p.r)}</div>
+        </div>
+      </div>
+      ${it.note ? `<p class="hcard-note">${esc(it.note)}</p>` : ""}
+    </button>`;
+  }).join("");
+}
+$("honorPills").addEventListener("click", e => {
+  const b = e.target.closest(".pill"); if (!b) return;
+  honorCat = b.dataset.hcat;
+  renderHonorPublic();
+});
+$("honorGrid").addEventListener("click", e => {
+  const c = e.target.closest("[data-hon-pid]");
+  if (c) openProfile(c.dataset.honPid);
+});
 
 /* Преобразование любой награды (включая орден) в планку для единой колодки */
 function ribbonSpec(a) {
@@ -2462,6 +2610,7 @@ function showTab(t) {
   if (t === "mass") renderMass();
   if (t === "decrees") { renderDecList(); renderDecEditor(); }
   if (t === "awards") renderCat();
+  if (t === "site") renderHonorAdmin();
 }
 tabs.forEach(b => b.onclick = () => {
   // На телефоне повторное нажатие на вкладку возвращает к списку
@@ -2516,6 +2665,9 @@ async function tryEnter() {
     $("sRank").value = W.sigDef.rank || "";
     $("sName").value = W.sigDef.name || "";
     $("sStamp").checked = W.sigDef.stamp !== false;
+    $("hEnabled").checked = W.honor.enabled !== false;
+    $("hMonthLbl").value = W.honor.monthLabel || "";
+    $("hYearLbl").value = W.honor.yearLabel || "";
     $("eFilter").value = ""; $("dFilter").value = ""; $("awFilter").value = "";
     $("mAwFilter").value = ""; $("mPeFilter").value = "";
     $("mNo").value = nextDecreeNo(W.decrees); $("mDt").value = todayISO();
@@ -2537,6 +2689,66 @@ $("sRole").oninput = e => { W.sigDef.role = e.target.value; mark(); };
 $("sRank").oninput = e => { W.sigDef.rank = e.target.value; mark(); };
 $("sName").oninput = e => { W.sigDef.name = e.target.value; mark(); };
 $("sStamp").onchange = e => { W.sigDef.stamp = e.target.checked; mark(); };
+$("hEnabled").onchange = e => { W.honor.enabled = e.target.checked; mark(); };
+$("hMonthLbl").oninput = e => { W.honor.monthLabel = e.target.value; mark(); };
+$("hYearLbl").oninput = e => { W.honor.yearLabel = e.target.value; mark(); };
+
+function renderHonorAdmin() {
+  if (!W || !W.honor) return;
+  const list = W.honor.items || [];
+  $("honorList").innerHTML = list.length ? list.map((it, idx) => `
+    <div class="hon-item" data-hi="${idx}">
+      <div class="hon-item-h">
+        <b>${it.period === "year" ? "♛ Итоги года" : "★ Итоги месяца"} #${idx + 1}</b>
+        <div class="acts">
+          <button class="ib" type="button" data-ha="up" aria-label="Выше"${idx === 0 ? " disabled" : ""}>↑</button>
+          <button class="ib" type="button" data-ha="down" aria-label="Ниже"${idx === list.length - 1 ? " disabled" : ""}>↓</button>
+          <button class="ib del" type="button" data-ha="del">Удалить</button>
+        </div>
+      </div>
+      <div class="r2">
+        <label>Период
+          <select data-hf="period">
+            <option value="month"${it.period !== "year" ? " selected" : ""}>Итоги месяца</option>
+            <option value="year"${it.period === "year" ? " selected" : ""}>Итоги года</option>
+          </select>
+        </label>
+        <label>Номинация<input data-hf="title" value="${esc(it.title || "")}" placeholder="Лучший руководитель месяца"></label>
+        <label>Сотрудник<select data-hf="pid">${peopleOpts(it.pid || "")}</select></label>
+      </div>
+      <label>За что отмечен (кратко)<input data-hf="note" value="${esc(it.note || "")}" placeholder="За высокие показатели и образцовую организацию работы"></label>
+    </div>`).join("") : '<p class="hint" style="margin:12px 0 0">Пока никого не добавлено. Нажмите «+ Лучший месяца» или «+ Лучший года».</p>';
+}
+function addHonorItem(period) {
+  W.honor.items = W.honor.items || [];
+  W.honor.items.push({
+    id: uid(),
+    period,
+    title: period === "year" ? "Лучший руководитель года" : "Лучший руководитель месяца",
+    pid: "",
+    note: ""
+  });
+  mark(); renderHonorAdmin();
+}
+$("addHonMonth").onclick = () => addHonorItem("month");
+$("addHonYear").onclick = () => addHonorItem("year");
+$("honorList").addEventListener("input", e => {
+  const row = e.target.closest(".hon-item"), f = e.target.dataset.hf;
+  if (!row || !f) return;
+  const it = W.honor.items[+row.dataset.hi]; if (!it) return;
+  it[f] = e.target.value;
+  if (f === "period") renderHonorAdmin();
+  mark();
+});
+$("honorList").addEventListener("click", e => {
+  const b = e.target.closest("[data-ha]"); if (!b) return;
+  const row = b.closest(".hon-item"); if (!row) return;
+  const i = +row.dataset.hi, a = b.dataset.ha, L = W.honor.items;
+  if (a === "up" && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
+  if (a === "down" && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
+  if (a === "del") L.splice(i, 1);
+  mark(); renderHonorAdmin();
+});
 
 function compressPhoto(file) {
   return new Promise((resolve, reject) => {
