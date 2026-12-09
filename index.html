@@ -619,7 +619,6 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .dcard small{font:600 12px var(--sans);color:var(--accent);margin-top:2px}
 .anniv-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(184,137,43,.16);border:1px solid rgba(184,137,43,.45);color:var(--gold);font:700 11px var(--sans);margin-top:4px;width:fit-content}
 .pi-anniv{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:rgba(184,137,43,.18);color:var(--gold);font:800 10px var(--sans);margin-left:4px;vertical-align:middle}
-.pi-arch{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--muted);font:700 10px var(--sans);margin-left:4px;vertical-align:middle}
 
 /* Кнопка архива на главной + модалка архива */
 .arch-bar{margin-top:34px;display:flex;justify-content:center}
@@ -638,7 +637,6 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .arch-role{font:600 13px var(--sans);color:var(--muted);margin-top:2px}
 .arch-reason{margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--bg);border-left:3px solid var(--gold);font:600 13px/1.45 var(--sans);color:var(--ink)}
 .arch-reason span{color:var(--muted);font-weight:700}
-.arch-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(122,108,112,.14);border:1px solid var(--line);color:var(--muted);font:700 12px var(--sans);margin-top:8px}
 .arch-prof-box{margin-top:12px;padding:12px 15px;border-radius:13px;background:rgba(184,137,43,.09);border:1px solid rgba(184,137,43,.34);font:600 13.5px/1.5 var(--sans)}
 .arch-prof-box b{color:var(--accent)}
 
@@ -1121,9 +1119,9 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   </div>
 </div>
 
-<!-- Модалка архива бывших руководителей -->
+<!-- Модалка архива старших заместителей -->
 <div class="modal" id="amodal" hidden>
-  <div class="sheet sm-modal" role="dialog" aria-modal="true" aria-label="Архив бывших руководителей">
+  <div class="sheet sm-modal" role="dialog" aria-modal="true" aria-label="Архив старших заместителей">
     <button class="x" id="aclose" type="button" aria-label="Закрыть">×</button>
     <header class="dm-h">
       <h2>Архив старших заместителей</h2>
@@ -2113,8 +2111,8 @@ function openStats() {
   const totalStaff = totalActiveStaff(P);
   const dirs = active.filter(p => !p.L && !p.S);
   const avg = dirs.length ? Math.round(totalStaff / dirs.length) : 0;
-  const ranked = [...active].sort((a, b) => (Number(b.t) || 0) - (Number(a.t) || 0));
-  const maxT = Math.max(1, ...ranked.map(p => effectiveStaffCount(p, P)));
+  const ranked = [...dirs].sort((a, b) => (Number(b.t) || 0) - (Number(a.t) || 0));
+  const maxT = Math.max(1, ...ranked.map(p => Number(p.t) || 0));
 
   $("smTabs").hidden = true;
   $("smTitle").textContent = "Сводка по численности";
@@ -2122,7 +2120,7 @@ function openStats() {
   $("sbody").innerHTML = `
     <div class="st-top">
       <div class="st-card"><b>${fmtNum(totalStaff)}</b><span>всего личного состава</span></div>
-      <div class="st-card"><b>${fmtNum(active.length)}</b><span>${pl(active.length, ["руководитель", "руководителя", "руководителей"])}</span></div>
+      <div class="st-card"><b>${fmtNum(dirs.length)}</b><span>${pl(dirs.length, ["направление", "направления", "направлений"])}</span></div>
       <div class="st-card"><b>${fmtNum(avg)}</b><span>в среднем на направление</span></div>
     </div>
     <div class="st-list">${ranked.map(p => {
@@ -3014,11 +3012,18 @@ function applyDecreeToCards(d) {
   } else if (d.type === "dismiss") {
     const p = pById(tpl.pid || (d.pids && d.pids[0]));
     if (!p) return "Выберите сотрудника в шаблоне.";
-    if (tpl.removePerson) {
+    const actMode = tpl.dismissAction || (tpl.removePerson ? "remove" : "archive");
+    if (actMode === "remove") {
       const idx = W.people.indexOf(p);
       if (idx >= 0) W.people.splice(idx, 1);
       if (ST.sel === p.id) ST.sel = (W.people[0] && W.people[0].id) || null;
       msg = `Карточка ${p.n} убрана из состава`;
+    } else if (actMode === "archive") {
+      p.arch = true;
+      delete p.L; delete p.S;
+      p.ad = d.dt || todayISO();
+      if (tpl.reason && String(tpl.reason).trim()) p.ar = String(tpl.reason).trim();
+      msg = `${p.n} перенесён(а) в архив`;
     } else {
       p.r = "Освобождён(а) от должности";
       msg = `Должность ${p.n} обновлена`;
@@ -3090,12 +3095,19 @@ function decTemplateFieldsHTML(d) {
     <label>Основание (необязательно)<input data-dtpl="reason" value="${esc(tpl.reason || "")}" placeholder="В целях совершенствования работы..."></label>`;
   }
   if (d.type === "dismiss") {
+    const actMode = tpl.dismissAction || (tpl.removePerson ? "remove" : "archive");
     return `<div class="r1">
       <label>Сотрудник<select data-dtpl="pid">${peopleOpts(pid)}</select></label>
       <label>Снимаемая должность<input data-dtpl="oldRole" value="${esc(tpl.oldRole || "")}" placeholder="Подставляется автоматически"></label>
     </div>
     <label>Причина / основание<input data-dtpl="reason" value="${esc(tpl.reason || "")}" placeholder="собственным желанием / переводом на другую должность"></label>
-    <label class="only" style="margin-top:12px!important"><input type="checkbox" data-dtpl-ck="removePerson"${tpl.removePerson ? " checked" : ""}> При применении убрать карточку сотрудника из списка</label>`;
+    <label>Действие при применении
+      <select data-dtpl="dismissAction">
+        <option value="archive"${actMode === "archive" ? " selected" : ""}>Перенести в архив (с датой и причиной из приказа)</option>
+        <option value="keep"${actMode === "keep" ? " selected" : ""}>Оставить в списке (сменить должность на «Освобождён(а)»)</option>
+        <option value="remove"${actMode === "remove" ? " selected" : ""}>Удалить карточку из списка</option>
+      </select>
+    </label>`;
   }
   if (d.type === "rank") {
     return `<div class="r2">
