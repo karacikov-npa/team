@@ -69,7 +69,7 @@ body.lock{overflow:hidden}
 h1{font:700 clamp(44px,8vw,82px)/1 var(--serif);margin:0 0 16px;letter-spacing:-.02em}
 .hero p{max-width:560px;margin:0;color:rgba(255,255,255,.82);font-size:18px;line-height:1.65}
 /* Сводка и быстрые разделы в шапке */
-.hero-stats{flex:1 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px;padding-top:20px;border-top:1px solid rgba(243,217,139,.22)}
+.hero-stats{flex:1 0 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:8px;padding-top:20px;border-top:1px solid rgba(243,217,139,.22)}
 .hstat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:12px 15px;border-radius:14px;border:1px solid rgba(243,217,139,.18);background:rgba(255,255,255,.045);color:#fff;text-align:left;font-family:var(--sans)}
 button.hstat.is-btn{cursor:pointer;border-color:rgba(243,217,139,.42);background:rgba(255,255,255,.085);box-shadow:0 6px 18px rgba(0,0,0,.16);transition:background .16s,border-color .16s,transform .14s}
 button.hstat.is-btn:hover{background:rgba(255,255,255,.15);border-color:#f3d98b;transform:translateY(-1px)}
@@ -829,6 +829,11 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .hon-item-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .hon-item-h b{font:700 13px var(--sans);color:var(--ink)}
 
+
+@media (max-width:980px){
+  .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -889,6 +894,11 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
       <span id="hsAwardsLbl">наград вручено</span>
       <small>Ордена и рейтинг →</small>
     </button>
+    <button type="button" class="hstat is-btn" id="honorBtn">
+      <b id="hsHonor">0</b>
+      <span>Доска почёта</span>
+      <small>Лучшие →</small>
+    </button>
     <button type="button" class="hstat is-btn is-dec" id="decBtn">
       <span class="hdec-l"><b id="decCnt">0</b> <span id="decCntLbl">приказов</span></span>
       <small>Все приказы →</small>
@@ -898,17 +908,6 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 
 <main class="wrap">
   <section class="sec" id="s1"><div class="sec-h"><h2>Глава команды</h2></div><div id="lead"></div></section>
-  <section class="sec honor-sec" id="sHonor" hidden>
-    <div class="honor-head">
-      <h2>Доска почёта</h2>
-      <div class="honor-pills" id="honorPills" role="group" aria-label="Фильтр доски почёта">
-        <button type="button" class="pill" data-hcat="all" aria-pressed="true">Все</button>
-        <button type="button" class="pill" data-hcat="month" aria-pressed="false">Итоги месяца</button>
-        <button type="button" class="pill" data-hcat="year" aria-pressed="false">Итоги года</button>
-      </div>
-    </div>
-    <div class="honor-grid" id="honorGrid"></div>
-  </section>
   <section class="sec" id="s2"><div class="sec-h"><h2>Старший руководящий состав</h2><span>Старшие заместители и ключевые помощники</span></div><div class="grid" id="sen"></div></section>
   <section class="sec"><div class="sec-h"><h2>Заместители и направления</h2><span>Ответственные за ключевые подразделения</span></div><div class="grid" id="dep"></div><div class="empty" id="emp">Состав пока пуст.</div></section>
   <div class="arch-bar" id="archBar">
@@ -1159,8 +1158,8 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
         </section>
         <section class="box">
           <h3>Доска почёта (Лучшие по итогам месяца и года)</h3>
-          <p class="hint" style="margin:0 0 12px">Отметьте лучших руководителей и направления по итогам месяца или года — блок появится на главной странице сразу под карточкой главы.</p>
-          <label class="only" style="margin-bottom:12px!important"><input id="hEnabled" type="checkbox" checked> Показывать «Доску почёта» на главной странице</label>
+          <p class="hint" style="margin:0 0 12px">Отметьте лучших руководителей и заместителей по итогам месяца или года — они отображаются в окне «Доска почёта» (кнопка в шапке сайта). Также их можно добавлять автоматически через приказы.</p>
+          <label class="only" style="margin-bottom:12px!important"><input id="hEnabled" type="checkbox" checked> Показывать кнопку «Доска почёта» в шапке сайта</label>
           <div class="r1">
             <label>Подпись для итогов месяца<input id="hMonthLbl" placeholder="Например: Декабрь 2026"></label>
             <label>Подпись для итогов года<input id="hYearLbl" placeholder="Например: 2026 год"></label>
@@ -1212,6 +1211,26 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   </div>
 </div>
 
+
+<!-- Модалка Доски почёта -->
+<div class="modal" id="hmodal" hidden>
+  <div class="sheet dm" role="dialog" aria-modal="true" aria-label="Доска почёта Karacikov Team">
+    <button class="x" id="hclose" type="button" aria-label="Закрыть">×</button>
+    <header class="dm-h">
+      <h2>Доска почёта Karacikov Team</h2>
+      <p>Лучшие заместители и руководители по итогам месяца и года.</p>
+    </header>
+    <div class="sm-tabs" id="honorPills" role="tablist">
+      <button type="button" role="tab" data-hcat="all" aria-selected="true">Все</button>
+      <button type="button" role="tab" data-hcat="month" aria-selected="false">Итоги месяца</button>
+      <button type="button" role="tab" data-hcat="year" aria-selected="false">Итоги года</button>
+    </div>
+    <div class="dm-body">
+      <div class="honor-grid" id="honorGrid"></div>
+    </div>
+  </div>
+</div>
+
 <!-- Просмотр фото крупно -->
 <div class="lb" id="lbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
   <button class="x" id="lbclose" type="button" aria-label="Закрыть">×</button>
@@ -1231,7 +1250,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 /* ==========================================================================
    1. КОНСТАНТЫ И УТИЛИТЫ
    ========================================================================== */
-const VER = 8;
+const VER = 9;
 const KEY = "kk-config";
 const SB_URL = "https://cpdkkzkizftmuceydyqp.supabase.co";
 const SB_KEY = "sb_publishable_De1nR8_tXRlkV-7BQB17IA_JZ30nQAt";
@@ -1254,7 +1273,7 @@ function showToast(msg, type = "") {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 function syncLock() {
-  const open = !$("modal").hidden || !$("pmodal").hidden || !$("dmodal").hidden || !$("lbox").hidden || !$("smodal").hidden || !$("amodal").hidden;
+  const open = !$("modal").hidden || !$("pmodal").hidden || !$("dmodal").hidden || !$("lbox").hidden || !$("smodal").hidden || !$("amodal").hidden || !$("hmodal").hidden;
   document.body.classList.toggle("lock", open);
 }
 
@@ -1360,11 +1379,13 @@ const RANKS = [
 ].map(r => r + " КК");
 
 const DECREE_TYPES = {
-  appoint: { label: "Назначение на должность", short: "Назначение", cat: "staff", defTitle: "О назначении на должность" },
-  dismiss: { label: "Снятие с должности",      short: "Снятие",     cat: "staff", defTitle: "Об освобождении от занимаемой должности" },
-  rank:    { label: "Присвоение спецзвания",   short: "Спецзвание", cat: "rank",  defTitle: "О присвоении специального звания" },
-  award:   { label: "Награждение",             short: "Награждение",cat: "award", defTitle: "О награждении личного состава" },
-  custom:  { label: "Свободный приказ",        short: "Приказ",     cat: "custom",defTitle: "О внесении изменений" }
+  appoint:    { label: "Назначение на должность",      short: "Назначение",   cat: "staff",  defTitle: "О назначении на должность" },
+  dismiss:    { label: "Снятие с должности",           short: "Снятие",       cat: "staff",  defTitle: "Об освобождении от занимаемой должности" },
+  rank:       { label: "Присвоение спецзвания",        short: "Спецзвание",   cat: "rank",   defTitle: "О присвоении специального звания" },
+  award:      { label: "Награждение",                  short: "Награждение",  cat: "award",  defTitle: "О награждении личного состава" },
+  best_month: { label: "Лучший заместитель месяца",    short: "Лучший месяца",cat: "award",  defTitle: "О признании лучшим заместителем месяца и награждении" },
+  best_year:  { label: "Лучший заместитель года",      short: "Лучший года",  cat: "award",  defTitle: "О признании лучшим заместителем года и награждении" },
+  custom:     { label: "Свободный приказ",             short: "Приказ",       cat: "custom", defTitle: "О внесении изменений" }
 };
 
 const RIBBON_STYLES = [
@@ -1455,6 +1476,7 @@ const RAW_AWARDS = [
   ["a142", "За особые заслуги перед штабом", "За весомую помощь высшему руководству в решении ключевых задач.", "#27496d", "#f5f5f5", "#c92a2a", "ec", "e", "crown"],
   ["a100", "Знак «Почётный ветеран команды»", "Вручается ветеранам команды за многолетнюю службу.", "#9a5c08", "#ffffff", "#1e293b", "tr", "e", "laurel"],
   ["a98", "Знак «Лучший сотрудник года»", "Присуждается лучшему сотруднику по итогам года.", "#7d4e10", "#f7e3a4", "#3d2204", "e", "e", "crown"],
+  ["a151", "Знак «Лучший заместитель месяца»", "Присуждается лучшему заместителю по итогам месяца.", "#9a5c08", "#f7e3a4", "#5a0815", "cb", "e", "star"],
   ["a49", "Знак отличия руководителя", "Вручается руководителям за выдающуюся работу.", "#3f1a85", "#f3d678", "#7cc6fe", "c", "e", "crown"],
   ["a149", "Медаль «Почётный наставник»", "Присуждается за многолетнюю подготовку и воспитание кадров команды.", "#4d257a", "#ffffff", "#e5b84b", "h", "e", "torch"],
   ["a99", "Знак «За безупречную работу отдела»", "Награда отделу с самыми стабильными результатами.", "#4d257a", "#ffffff", "#e5b84b", "w", "g", "star"],
@@ -1934,7 +1956,8 @@ function norm(c) {
       period: x.period === "year" ? "year" : "month",
       title: typeof x.title === "string" ? x.title : "",
       pid: typeof x.pid === "string" ? x.pid : "",
-      note: typeof x.note === "string" ? x.note : ""
+      note: typeof x.note === "string" ? x.note : "",
+      periodLabel: typeof x.periodLabel === "string" ? x.periodLabel : ""
     })) : []
   };
   return c;
@@ -2049,31 +2072,30 @@ function render() {
   renderHonorPublic();
 }
 
+const hm = $("hmodal");
 let honorCat = "all";
 function renderHonorPublic() {
-  const h = CFG.honor || { enabled: false, items: [] };
-  const sec = $("sHonor");
+  const h = CFG.honor || { enabled: true, items: [] };
   const validItems = (h.items || []).filter(it => it.pid && P.some(p => p.id === it.pid));
-  if (!h.enabled || !validItems.length) {
-    sec.hidden = true;
-    return;
-  }
-  sec.hidden = false;
+  $("honorBtn").hidden = h.enabled === false;
+  $("hsHonor").textContent = fmtNum(validItems.length);
+  if (hm.hidden) return;
+
   const hasMonth = validItems.some(it => it.period !== "year");
   const hasYear = validItems.some(it => it.period === "year");
   $("honorPills").hidden = !(hasMonth && hasYear);
   if (honorCat === "month" && !hasMonth) honorCat = "all";
   if (honorCat === "year" && !hasYear) honorCat = "all";
-  $("honorPills").querySelectorAll(".pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.hcat === honorCat));
+  $("honorPills").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.hcat === honorCat));
 
   const list = validItems.filter(it => honorCat === "all" || it.period === honorCat);
-  $("honorGrid").innerHTML = list.map(it => {
+  $("honorGrid").innerHTML = list.length ? list.map(it => {
     const p = P.find(x => x.id === it.pid);
     if (!p) return "";
     const isYear = it.period === "year";
-    const pLbl = isYear ? (h.yearLabel || "Итоги года") : (h.monthLabel || "Итоги месяца");
+    const pLbl = it.periodLabel || (isYear ? (h.yearLabel || "Итоги года") : (h.monthLabel || "Итоги месяца"));
     const badge = isYear ? `♛ Итоги года${pLbl ? " · " + pLbl : ""}` : `★ Итоги месяца${pLbl ? " · " + pLbl : ""}`;
-    const nom = it.title || (isYear ? "Лучший руководитель года" : "Лучший руководитель месяца");
+    const nom = it.title || (isYear ? "Лучший заместитель года" : "Лучший заместитель месяца");
     return `<button type="button" class="hcard${isYear ? " is-year" : ""}" data-hon-pid="${esc(p.id)}">
       <div class="hcard-top">
         <span class="hcard-badge">${esc(badge)}</span>
@@ -2089,16 +2111,26 @@ function renderHonorPublic() {
       </div>
       ${it.note ? `<p class="hcard-note">${esc(it.note)}</p>` : ""}
     </button>`;
-  }).join("");
+  }).join("") : '<div class="empty" style="display:block">На Доске почёта пока никого нет. Добавить лучшего заместителя месяца или года можно через приказ или в админ-разделе (вкладка «Сайт»).</div>';
 }
+function openHonor() {
+  honorCat = "all";
+  hm.hidden = false; syncLock();
+  renderHonorPublic();
+  $("hclose").focus();
+}
+function closeHonor() { hm.hidden = true; syncLock(); }
+$("honorBtn").onclick = openHonor;
+$("hclose").onclick = closeHonor;
+hm.addEventListener("click", e => { if (e.target === hm) closeHonor(); });
 $("honorPills").addEventListener("click", e => {
-  const b = e.target.closest(".pill"); if (!b) return;
+  const b = e.target.closest("[data-hcat]"); if (!b) return;
   honorCat = b.dataset.hcat;
   renderHonorPublic();
 });
 $("honorGrid").addEventListener("click", e => {
   const c = e.target.closest("[data-hon-pid]");
-  if (c) openProfile(c.dataset.honPid);
+  if (c) { closeHonor(); openProfile(c.dataset.honPid); }
 });
 
 /* Преобразование любой награды (включая орден) в планку для единой колодки */
@@ -2595,6 +2627,7 @@ document.addEventListener("keydown", e => {
   }
   if (e.key !== "Escape") return;
   if (!lbox.hidden) closeLightbox();
+  else if (!hm.hidden) closeHonor();
   else if (!am.hidden) closeArchive();
   else if (!sm.hidden) closeStats();
   else if (!dm.hidden) closeDecrees();
@@ -3193,6 +3226,33 @@ function buildDecreeText(d) {
       "2. Внести сведения о награждении в личные дела сотрудников.",
       "3. Контроль за исполнением настоящего приказа оставляю за собой."
     ].join("\n");
+  } else if (d.type === "best_month" || d.type === "best_year") {
+    const isYear = d.type === "best_year";
+    const p = pById(tpl.pid || (d.pids && d.pids[0]));
+    const defAid = isYear ? "a98" : "a151";
+    const aid = tpl.aid !== undefined ? tpl.aid : (W.awards.some(x => x.id === defAid) ? defAid : "");
+    const aw = aById(aid);
+    const pLabel = String(tpl.periodLabel || (isYear ? (W.honor && W.honor.yearLabel) || "2026 год" : (W.honor && W.honor.monthLabel) || "Декабрь 2026")).trim();
+    const nomWord = isYear ? "лучшим заместителем года" : "лучшим заместителем месяца";
+    d.title = p
+      ? `О признании ${p.n} ${nomWord}${aw ? " и награждении" : ""}`
+      : (isYear ? "О признании лучшим заместителем года и награждении" : "О признании лучшим заместителем месяца и награждении");
+    d.pids = p ? [p.id] : [];
+    d.aids = aw ? [aw.id] : [];
+    const lines = [
+      reason || `По итогам работы за ${pLabel}, за высокие показатели, инициативность и образцовое исполнение служебных обязанностей`,
+      "", "ПРИКАЗЫВАЮ:",
+      `1. Признать ${p ? `${p.k} ${p.n} (${p.r})` : "[ФИО заместителя]"} ${nomWord} (${pLabel}) и занести на Доску почёта Karacikov Team.`
+    ];
+    if (aw) {
+      lines.push(`2. Наградить ${p ? `${p.k} ${p.n}` : "[ФИО заместителя]"} наградой «${aw.n}».`);
+      lines.push("3. Внести сведения о поощрении и награждении в личное дело сотрудника.");
+      lines.push("4. Контроль за исполнением настоящего приказа оставляю за собой.");
+    } else {
+      lines.push("2. Внести сведения о поощрении в личное дело сотрудника.");
+      lines.push("3. Контроль за исполнением настоящего приказа оставляю за собой.");
+    }
+    d.body = lines.join("\n");
   }
   d.manual = false;
 }
@@ -3258,6 +3318,39 @@ function applyDecreeToCards(d) {
       });
     });
     msg = `Выдано наград: ${added} (для ${ppl.length} чел.)`;
+  } else if (d.type === "best_month" || d.type === "best_year") {
+    const isYear = d.type === "best_year";
+    const p = pById(tpl.pid || (d.pids && d.pids[0]));
+    if (!p) return "Выберите заместителя в шаблоне.";
+    const defAid = isYear ? "a98" : "a151";
+    const aid = tpl.aid !== undefined ? tpl.aid : (W.awards.some(x => x.id === defAid) ? defAid : "");
+    const aw = W.awards.find(a => a.id === aid);
+    let awMsg = "";
+    if (aw) {
+      p.a = p.a || []; p.am = p.am || {};
+      if (!p.a.includes(aw.id)) p.a.push(aw.id);
+      p.am[aw.id] = { no: String(d.no || "").trim(), dt: d.dt || "", oid: d.id };
+      awMsg = ` и вручена награда «${aw.n}»`;
+    }
+    const period = isYear ? "year" : "month";
+    const pLabel = String(tpl.periodLabel || (isYear ? W.honor.yearLabel : W.honor.monthLabel) || "").trim();
+    if (pLabel) {
+      if (isYear) W.honor.yearLabel = pLabel;
+      else W.honor.monthLabel = pLabel;
+    }
+    W.honor.enabled = true;
+    W.honor.items = W.honor.items || [];
+    const nomTitle = isYear ? "Лучший заместитель года" : "Лучший заместитель месяца";
+    const noteText = String(tpl.reason || "").trim() || `Приказ № ${d.no || "—"} от ${fmtDate(d.dt) || fmtDate(todayISO())}`;
+    const existing = W.honor.items.find(x => x.pid === p.id && x.period === period);
+    if (existing) {
+      existing.title = nomTitle;
+      existing.note = noteText;
+      existing.periodLabel = pLabel;
+    } else {
+      W.honor.items.unshift({ id: uid(), period, title: nomTitle, pid: p.id, note: noteText, periodLabel: pLabel });
+    }
+    msg = `${p.n} занесён(а) на Доску почёта${awMsg}`;
   } else {
     return "Для свободного приказа автоматических правок нет.";
   }
@@ -3290,6 +3383,10 @@ $("dlist").addEventListener("click", e => {
 function peopleOpts(selId) {
   return '<option value="">— Выберите сотрудника —</option>' +
     W.people.map(p => `<option value="${esc(p.id)}"${p.id === selId ? " selected" : ""}>${esc(p.n)} (${esc(p.k)})</option>`).join("");
+}
+function awardOpts(selId) {
+  return '<option value="">— Без награды —</option>' +
+    W.awards.map(a => `<option value="${esc(a.id)}"${a.id === selId ? " selected" : ""}>${esc(a.n)}</option>`).join("");
 }
 
 function decTemplateFieldsHTML(d) {
@@ -3357,6 +3454,18 @@ function decTemplateFieldsHTML(d) {
           ).join("")}</div>
         </div>
       </div>`;
+  }
+  if (d.type === "best_month" || d.type === "best_year") {
+    const isYear = d.type === "best_year";
+    const defAid = isYear ? "a98" : "a151";
+    const curAid = tpl.aid !== undefined ? tpl.aid : (W.awards.some(x => x.id === defAid) ? defAid : "");
+    const curPLbl = tpl.periodLabel !== undefined ? tpl.periodLabel : (isYear ? (W.honor && W.honor.yearLabel) || "2026 год" : (W.honor && W.honor.monthLabel) || "Декабрь 2026");
+    return `<div class="r2">
+      <label>Заместитель<select data-dtpl="pid">${peopleOpts(pid)}</select></label>
+      <label>Период<input data-dtpl="periodLabel" value="${esc(curPLbl)}" placeholder="${isYear ? "2026 год" : "Декабрь 2026"}"></label>
+      <label>Награда (выдастся сразу)<select data-dtpl="aid">${awardOpts(curAid)}</select></label>
+    </div>
+    <label>Основание (попадёт в приказ и на Доску почёта)<input data-dtpl="reason" value="${esc(tpl.reason || "")}" placeholder="По итогам работы, за высокие показатели и образцовую организацию работы"></label>`;
   }
   const pSet = new Set(d.pids || []);
   return `<div class="lbl" style="margin-top:0">Упомянутые сотрудники (необязательно, <b class="d-pc">${pSet.size}</b>)</div>
