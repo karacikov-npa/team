@@ -621,7 +621,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .pi-anniv{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:rgba(184,137,43,.18);color:var(--gold);font:800 10px var(--sans);margin-left:4px;vertical-align:middle}
 
 /* Кнопка архива на главной + модалка архива */
-.arch-bar{margin-top:34px;display:flex;justify-content:center}
+.arch-bar{margin-top:34px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .arch-open-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans);cursor:pointer;box-shadow:var(--shadow);transition:border-color .16s,transform .14s}
 .arch-open-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
 .arch-open-btn svg{width:18px;height:18px;color:var(--gold);flex:0 0 auto}
@@ -916,6 +916,11 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
       <span>Архив старших заместителей</span>
       <span class="arch-cnt" id="archCnt">0</span>
     </button>
+    <button type="button" class="arch-open-btn" id="archDepBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      <span>Архив заместителей</span>
+      <span class="arch-cnt" id="archDepCnt">0</span>
+    </button>
   </div>
 </main>
 
@@ -1204,8 +1209,8 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   <div class="sheet sm-modal" role="dialog" aria-modal="true" aria-label="Архив старших заместителей">
     <button class="x" id="aclose" type="button" aria-label="Закрыть">×</button>
     <header class="dm-h">
-      <h2>Архив старших заместителей</h2>
-      <p>Старшие заместители, завершившие работу на должности: звания, награды и причины увольнения.</p>
+      <h2 id="amTitle">Архив старших заместителей</h2>
+      <p id="amSub">Старшие заместители, завершившие работу на должности: звания, награды и причины увольнения.</p>
     </header>
     <div class="dm-body" id="abody"></div>
   </div>
@@ -1930,6 +1935,7 @@ function norm(c) {
     p.arch = !!p.arch;
     p.ar = typeof p.ar === "string" ? p.ar : "";
     p.ad = typeof p.ad === "string" ? p.ad : "";
+    p.ag = p.ag === "D" ? "D" : "S";
     if (p.z === undefined && Array.isArray(p.d)) p.z = p.d.length;
     delete p.d;
     p.w = p.w || "";
@@ -2053,7 +2059,8 @@ function render() {
   $("s1").style.display = L ? "" : "none";
   $("s2").style.display = S.length ? "" : "none";
   $("emp").style.display = active.length ? "none" : "block";
-  $("archCnt").textContent = fmtNum(archived.length);
+  $("archCnt").textContent = fmtNum(archived.filter(p => p.ag !== "D").length);
+  $("archDepCnt").textContent = fmtNum(archived.filter(p => p.ag === "D").length);
 
   const decN = (CFG.decrees || []).length;
   $("decCnt").textContent = fmtNum(decN);
@@ -2414,8 +2421,14 @@ $("sbody").addEventListener("click", e => {
 
 /* Модалка архива бывших руководителей */
 const am = $("amodal");
-function openArchive() {
-  const list = P.filter(p => p.arch).sort((a, b) => String(b.ad || "").localeCompare(String(a.ad || "")));
+function openArchive(scope = "S") {
+  const isDep = scope === "D";
+  $("amTitle").textContent = isDep ? "Архив заместителей" : "Архив старших заместителей";
+  $("amSub").textContent = isDep
+    ? "Заместители по направлениям, завершившие работу на должности: звания, награды и причины увольнения."
+    : "Старшие заместители, завершившие работу на должности: звания, награды и причины увольнения.";
+  const list = P.filter(p => p.arch && (isDep ? p.ag === "D" : p.ag !== "D"))
+    .sort((a, b) => String(b.ad || "").localeCompare(String(a.ad || "")));
   $("abody").innerHTML = list.length ? list.map(p => {
     const tx = p.jt ? calcTenure(p.jt, p.ad) : "";
     return `<button type="button" class="arch-card" data-arch-pid="${esc(p.id)}">
@@ -2431,12 +2444,13 @@ function openArchive() {
         <div class="arch-reason"><span>Причина увольнения: </span>${p.ar ? esc(p.ar) : "Не указана"}</div>
       </div>
     </button>`;
-  }).join("") : '<div class="empty" style="display:block">В архиве пока нет старших заместителей. Перенести старшего заместителя в архив можно через админ-раздел (кнопка внизу карточки).</div>';
+  }).join("") : `<div class="empty" style="display:block">${isDep ? "В архиве заместителей пока никого нет." : "В архиве старших заместителей пока никого нет."} Перенести сотрудника в архив можно через админ-раздел (кнопка внизу карточки).</div>`;
   am.hidden = false; syncLock();
   $("abody").scrollTop = 0; $("aclose").focus();
 }
 function closeArchive() { am.hidden = true; syncLock(); }
-$("archBtn").onclick = openArchive;
+$("archBtn").onclick = () => openArchive("S");
+$("archDepBtn").onclick = () => openArchive("D");
 $("aclose").onclick = closeArchive;
 am.addEventListener("click", e => { if (e.target === am) closeArchive(); });
 $("abody").addEventListener("click", e => {
@@ -2818,7 +2832,7 @@ function renderList() {
   $("plist").innerHTML = srcList.map(p => {
     if (q && !(p.n + " " + p.r + " " + p.k + " " + (p.ar || "")).toLocaleLowerCase("ru").includes(q)) return "";
     const tag = p.arch
-      ? (p.ad ? " · ушёл " + fmtDate(p.ad) : " · Архив")
+      ? ((p.ag === "D" ? " · Зам" : " · Старший") + (p.ad ? " · " + fmtDate(p.ad) : ""))
       : (p.L ? " · Глава" : p.S ? " · Старший" : (p.jr ? " · с " + fmtDate(p.jr) : ""));
     const an = !p.arch && p.jt ? nextAnniversaryInfo(p.jt) : null;
     const badge = an ? `<span class="pi-anniv" title="${esc(an.label)}">🎉 ${an.years}г</span>` : "";
@@ -2904,7 +2918,13 @@ function mainHTML(p) {
 
     <div class="fcard arch-zone">
       <div class="fcard-h"><h4>${p.arch ? "Сотрудник в архиве" : "Перенос в архив"}</h4></div>
-      <div class="r1">
+      <div class="r2">
+        <label>Раздел архива
+          <select data-f="ag">
+            <option value="S"${p.ag !== "D" ? " selected" : ""}>Архив старших заместителей</option>
+            <option value="D"${p.ag === "D" ? " selected" : ""}>Архив заместителей</option>
+          </select>
+        </label>
         <label>Дата увольнения / ухода<input type="date" data-f="ad" value="${esc(p.ad || "")}"></label>
         <label>Причина увольнения<input data-f="ar" value="${esc(p.ar || "")}" placeholder="По собственному желанию / перевод / снятие"></label>
       </div>
@@ -3018,7 +3038,7 @@ $("pedit").addEventListener("input", e => {
     renderList();
   } else p[f] = t.value;
   if (f === "k") $("pedit").querySelector(".pv").innerHTML = board(p.k);
-  if (f === "jr") renderList();
+  if (f === "jr" || f === "ag") renderList();
   if (f === "n" || f === "k" || f === "r") {
     $("pedit").querySelector(".pt2 h3").textContent = p.n;
     $("pedit").querySelector(".pt2 .mut").textContent = p.k + " · " + p.r;
@@ -3092,6 +3112,7 @@ $("pedit").addEventListener("click", e => {
     $("tp-people").classList.remove("m-open");
   }
   if (a === "arch") {
+    p.ag = (p.S || p.L) ? "S" : "D";
     p.arch = true;
     delete p.L; delete p.S;
     if (!p.ad) p.ad = todayISO();
@@ -3291,6 +3312,7 @@ function applyDecreeToCards(d) {
       if (ST.sel === p.id) ST.sel = (W.people[0] && W.people[0].id) || null;
       msg = `Карточка ${p.n} убрана из состава`;
     } else if (actMode === "archive") {
+      p.ag = (p.S || p.L) ? "S" : "D";
       p.arch = true;
       delete p.L; delete p.S;
       p.ad = d.dt || todayISO();
