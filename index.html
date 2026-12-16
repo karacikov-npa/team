@@ -697,7 +697,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .hero .wrap{position:relative;z-index:1}
 .hero-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .hero-crest{
-  width:78px;height:88px;flex:0 0 auto;
+  width:78px;height:88px;flex:0 0 auto;user-select:none;-webkit-user-select:none;
   filter:drop-shadow(0 8px 20px rgba(0,0,0,.38));
 }
 
@@ -986,7 +986,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .hmet{display:inline-flex;align-items:baseline;gap:6px}
 .hmet b{font:700 20px/1 var(--serif);color:#f9e6a6}
 .hmet-sep{width:4px;height:4px;border-radius:50%;background:rgba(243,217,139,.55);flex:0 0 auto}
-.hero-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hero-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .hact{
   display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;text-align:left;
   cursor:pointer;font-family:var(--sans);color:#fff;
@@ -1005,7 +1005,8 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 .hact-t{min-width:0;display:flex;flex-direction:column;gap:2px}
 .hact-t b{font:700 14.5px/1.2 var(--sans);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hact-t small{font:600 12px/1.25 var(--sans);color:rgba(249,230,166,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:900px){.hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1060px){.hero-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-actions .hact:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:520px){
   .hero-actions{gap:8px}
   .hact{padding:10px 11px;gap:9px}
@@ -1121,7 +1122,7 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
 <header class="hero"><div class="wrap">
   <div class="hero-t">
     <div class="hero-head">
-      <svg class="hero-crest" viewBox="0 0 80 92" role="img" aria-label="Герб Karacikov Team">
+      <svg class="hero-crest" id="heroCrest" viewBox="0 0 80 92" role="img" aria-label="Герб Karacikov Team">
         <defs>
           <linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e6a6"/><stop offset=".5" stop-color="#d4a438"/><stop offset="1" stop-color="#8c6212"/></linearGradient>
           <linearGradient id="crR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e142c"/><stop offset="1" stop-color="#4e0613"/></linearGradient>
@@ -1163,6 +1164,10 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
         <span class="hact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
         <span class="hact-t"><b>Приказы</b><small><span id="decCnt">0</span> <span id="decCntLbl">приказов</span></small></span>
       </button>
+      <button type="button" class="hact" id="archBtn">
+        <span class="hact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span>
+        <span class="hact-t"><b>Архив</b><small>В архиве: <span id="archCnt">0</span></small></span>
+      </button>
     </div>
   </div>
 </div></header>
@@ -1171,23 +1176,10 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   <section class="sec" id="s1"><div class="sec-h"><h2>Глава команды</h2></div><div id="lead"></div></section>
   <section class="sec" id="s2"><div class="sec-h"><h2>Старший руководящий состав</h2><span>Старшие заместители и ключевые помощники</span></div><div class="grid" id="sen"></div></section>
   <section class="sec"><div class="sec-h"><h2>Заместители и направления</h2><span>Ответственные за ключевые подразделения</span></div><div class="grid" id="dep"></div><div class="empty" id="emp">Состав пока пуст.</div></section>
-  <div class="arch-bar" id="archBar">
-    <button type="button" class="arch-open-btn" id="archBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
-      <span>Архив старших заместителей</span>
-      <span class="arch-cnt" id="archCnt">0</span>
-    </button>
-    <button type="button" class="arch-open-btn" id="archDepBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
-      <span>Архив заместителей</span>
-      <span class="arch-cnt" id="archDepCnt">0</span>
-    </button>
-  </div>
 </main>
 
 <footer class="wrap">
-  <strong>Karacikov Team</strong> — руководящий состав<br>
-  <button class="adm-link" id="admBtn" type="button">Админ-раздел</button>
+  <strong>Karacikov Team</strong> — руководящий состав
 </footer>
 
 <!-- Модалка приказов (публичная) -->
@@ -1477,14 +1469,18 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   </div>
 </div>
 
-<!-- Модалка архива старших заместителей -->
+<!-- Модалка архива заместителей -->
 <div class="modal" id="amodal" hidden>
-  <div class="sheet sm-modal" role="dialog" aria-modal="true" aria-label="Архив старших заместителей">
+  <div class="sheet sm-modal" role="dialog" aria-modal="true" aria-label="Архив заместителей">
     <button class="x" id="aclose" type="button" aria-label="Закрыть">×</button>
     <header class="dm-h">
-      <h2 id="amTitle">Архив старших заместителей</h2>
-      <p id="amSub">Старшие заместители, завершившие работу на должности: звания, награды и причины увольнения.</p>
+      <h2 id="amTitle">Архив заместителей</h2>
+      <p id="amSub">Руководители и заместители, завершившие работу на должности: звания, награды и причины увольнения.</p>
     </header>
+    <div class="sm-tabs" id="archTabs" role="tablist">
+      <button type="button" role="tab" data-ascope="S" aria-selected="true">Старшие заместители (<span id="archTabS">0</span>)</button>
+      <button type="button" role="tab" data-ascope="D" aria-selected="false">Заместители (<span id="archTabD">0</span>)</button>
+    </div>
     <div class="dm-body" id="abody"></div>
   </div>
 </div>
@@ -2380,8 +2376,7 @@ function render() {
   $("s1").style.display = L ? "" : "none";
   $("s2").style.display = S.length ? "" : "none";
   $("emp").style.display = active.length ? "none" : "block";
-  $("archCnt").textContent = fmtNum(archived.filter(p => p.ag !== "D").length);
-  $("archDepCnt").textContent = fmtNum(archived.filter(p => p.ag === "D").length);
+  $("archCnt").textContent = fmtNum(archived.length);
 
   const decN = (CFG.decrees || []).length;
   $("decCnt").textContent = fmtNum(decN);
@@ -2786,13 +2781,20 @@ $("sbody").addEventListener("click", e => {
 
 /* Модалка архива бывших руководителей */
 const am = $("amodal");
-function openArchive(scope = "S") {
-  const isDep = scope === "D";
-  $("amTitle").textContent = isDep ? "Архив заместителей" : "Архив старших заместителей";
+let archScope = "S";
+function renderArchiveBody() {
+  const isDep = archScope === "D";
+  const allArch = P.filter(p => p.arch);
+  const cntS = allArch.filter(p => p.ag !== "D").length;
+  const cntD = allArch.filter(p => p.ag === "D").length;
+  $("archTabS").textContent = fmtNum(cntS);
+  $("archTabD").textContent = fmtNum(cntD);
+  $("archTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.ascope === archScope));
   $("amSub").textContent = isDep
     ? "Заместители по направлениям, завершившие работу на должности: звания, награды и причины увольнения."
     : "Старшие заместители, завершившие работу на должности: звания, награды и причины увольнения.";
-  const list = P.filter(p => p.arch && (isDep ? p.ag === "D" : p.ag !== "D"))
+
+  const list = allArch.filter(p => isDep ? p.ag === "D" : p.ag !== "D")
     .sort((a, b) => String(b.ad || "").localeCompare(String(a.ad || "")));
   $("abody").innerHTML = list.length ? list.map(p => {
     const tx = p.jt ? calcTenure(p.jt, p.ad) : "";
@@ -2810,12 +2812,21 @@ function openArchive(scope = "S") {
       </div>
     </button>`;
   }).join("") : `<div class="empty" style="display:block">${isDep ? "В архиве заместителей пока никого нет." : "В архиве старших заместителей пока никого нет."} Перенести сотрудника в архив можно через админ-раздел (кнопка внизу карточки).</div>`;
+}
+function openArchive(scope = "S") {
+  archScope = scope === "D" ? "D" : "S";
+  renderArchiveBody();
   am.hidden = false; syncLock();
   $("abody").scrollTop = 0; $("aclose").focus();
 }
 function closeArchive() { am.hidden = true; syncLock(); }
 $("archBtn").onclick = () => openArchive("S");
-$("archDepBtn").onclick = () => openArchive("D");
+$("archTabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-ascope]"); if (!b) return;
+  archScope = b.dataset.ascope;
+  renderArchiveBody();
+  $("abody").scrollTop = 0;
+});
 $("aclose").onclick = closeArchive;
 am.addEventListener("click", e => { if (e.target === am) closeArchive(); });
 $("abody").addEventListener("click", e => {
@@ -3056,7 +3067,24 @@ function requestClose() {
   closeModal();
 }
 
-$("admBtn").onclick = openModal;
+(() => {
+  const crest = $("heroCrest");
+  let lastTap = 0;
+  crest.addEventListener("dblclick", e => {
+    e.preventDefault();
+    openModal();
+  });
+  crest.addEventListener("touchend", e => {
+    const now = Date.now();
+    if (now - lastTap > 0 && now - lastTap < 380) {
+      e.preventDefault();
+      lastTap = 0;
+      openModal();
+    } else {
+      lastTap = now;
+    }
+  }, { passive: false });
+})();
 $("closeEd").onclick = requestClose;
 $("exitStay").onclick = () => { $("exitBar").hidden = true; };
 $("exitDrop").onclick = closeModal;
