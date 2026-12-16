@@ -1098,6 +1098,49 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   .od:hover{filter:drop-shadow(0 3px 6px rgba(184,137,43,.5)) brightness(1.06);transform:translateY(-1px)}
 }
 
+
+/* ==========================================================================
+   ОБЩЕЕ КОМАНДНОЕ ФОТО ВНИЗУ СТРАНИЦЫ
+   ========================================================================== */
+.team-photo-sec{margin-top:56px}
+.tp-frame{
+  position:relative;overflow:hidden;border-radius:20px;
+  background:var(--card);border:1.5px solid rgba(201,162,74,.68);
+  box-shadow:0 16px 40px rgba(60,10,20,.14);
+  cursor:zoom-in;display:block;width:100%;padding:0;text-align:left;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,border-color .22s;
+}
+.tp-frame:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (hover:hover){
+  .tp-frame:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 22px 48px rgba(60,10,20,.2)}
+  .tp-frame:hover img{transform:scale(1.015)}
+}
+.tp-img-wrap{position:relative;overflow:hidden;background:#241115;aspect-ratio:16/9}
+.tp-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.tp-zoom-badge{
+  position:absolute;right:14px;bottom:14px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  background:rgba(20,10,13,.72);backdrop-filter:blur(6px);color:#f7e3a4;
+  border:1px solid rgba(243,217,139,.48);font:700 12px var(--sans);
+}
+.tp-zoom-badge svg{width:14px;height:14px}
+.tp-cap{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 20px;background:linear-gradient(180deg,var(--card) 0%,rgba(201,162,74,.06) 100%);
+  border-top:1px solid var(--line);
+}
+.tp-cap b{font:700 16px var(--serif);color:var(--ink)}
+.tp-cap span{font:600 13px var(--sans);color:var(--muted)}
+.lb.is-wide .lb-box{width:min(1120px,94vw)}
+.lb.is-wide img{max-width:1120px;max-height:80dvh}
+@media (max-width:700px){
+  .team-photo-sec{margin-top:40px}
+  .tp-frame{border-radius:16px}
+  .tp-cap{padding:12px 14px;gap:4px}
+  .tp-cap b{font-size:15px}
+  .tp-zoom-badge{right:10px;bottom:10px;padding:6px 10px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -1176,6 +1219,22 @@ button.ord-tag:hover{border-color:var(--gold);background:rgba(184,137,43,.1)}
   <section class="sec" id="s1"><div class="sec-h"><h2>Глава команды</h2></div><div id="lead"></div></section>
   <section class="sec" id="s2"><div class="sec-h"><h2>Старший руководящий состав</h2><span>Старшие заместители и ключевые помощники</span></div><div class="grid" id="sen"></div></section>
   <section class="sec"><div class="sec-h"><h2>Заместители и направления</h2><span>Ответственные за ключевые подразделения</span></div><div class="grid" id="dep"></div><div class="empty" id="emp">Состав пока пуст.</div></section>
+  <section class="sec team-photo-sec" id="sTeamPhoto">
+    <div class="sec-h"><h2>Общее фото руководства</h2><span>Парадный состав Karacikov Team</span></div>
+    <button type="button" class="tp-frame" id="teamPhotoBtn" aria-label="Открыть общее фото руководства крупнее">
+      <div class="tp-img-wrap">
+        <img src="team-photo.jpg" alt="Общее парадное фото руководящего состава Karacikov Team" loading="lazy">
+        <span class="tp-zoom-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          Увеличить
+        </span>
+      </div>
+      <div class="tp-cap">
+        <b>Руководящий состав Karacikov Team</b>
+        <span>Нажмите на фотографию, чтобы открыть в полном размере</span>
+      </div>
+    </button>
+  </section>
 </main>
 
 <footer class="wrap">
@@ -2638,6 +2697,7 @@ const lbox = $("lbox");
 function openLightbox(p) {
   const ph = safePhoto(p && p.ph);
   if (!ph) return;
+  lbox.classList.remove("is-wide");
   $("lbimg").src = ph;
   $("lbimg").alt = p.n || "";
   $("lbname").textContent = p.n || "";
@@ -2645,6 +2705,15 @@ function openLightbox(p) {
   lbox.hidden = false; syncLock();
   $("lbclose").focus();
 }
+$("teamPhotoBtn").onclick = () => {
+  lbox.classList.add("is-wide");
+  $("lbimg").src = "team-photo.jpg";
+  $("lbimg").alt = "Общее парадное фото руководящего состава Karacikov Team";
+  $("lbname").textContent = "Руководящий состав Karacikov Team";
+  $("lbsub").textContent = "Общее парадное фото команды";
+  lbox.hidden = false; syncLock();
+  $("lbclose").focus();
+};
 function closeLightbox() { lbox.hidden = true; syncLock(); }
 $("lbclose").onclick = closeLightbox;
 lbox.addEventListener("click", e => { if (e.target === lbox || e.target.id === "lbimg") closeLightbox(); });
