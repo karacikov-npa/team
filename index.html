@@ -2604,6 +2604,12 @@ function decreeDocHTML(d, peopleSrc, awardsSrc, interactive = true) {
 }
 
 /* Профиль человека */
+function canHaveSubs(p) {
+  if (!p || p.arch || p.L) return false;
+  if (!p.S) return true;
+  const r = String(p.r || "").toLocaleLowerCase("ru");
+  return r.includes("креатив") || r.includes("контрол");
+}
 const pm = $("pmodal");
 function openProfile(id) {
   const p = P.find(x => x.id === id);
@@ -2622,7 +2628,8 @@ function openProfile(id) {
   const medalRow = a => `<div class="aw">${medal(a)}<div class="aw-info"><div class="aw-head"><b>${esc(a.n)}</b>${ribbon(a)}</div>${metaTag(a)}<p>${esc(a.d)}</p></div></div>`;
 
   const subs = Array.isArray(p.subs) ? p.subs : [];
-  const zz = (!p.L && !p.S && subs.length) ? subs.length : (typeof p.z === "number" ? p.z : "—");
+  const allowSubs = canHaveSubs(p);
+  const zz = (allowSubs && subs.length) ? subs.length : (typeof p.z === "number" ? p.z : "—");
   const rawT = effectiveStaffCount(p, P);
   const t = (p.L && !p.arch) ? fmtNum(rawT) : (p.t === null || p.t === undefined || p.t === "" ? "—" : esc(p.t));
   const stObj = STATUS_MAP.get(p.st) || STATUS_MAP.get("active");
@@ -2638,8 +2645,8 @@ function openProfile(id) {
       </div>
       ${vrioSub ? `<div class="prof-st-vrio"><em>ВРИО:</em> ${esc(vrioSub.k)} ${esc(vrioSub.n)}</div>` : ""}
     </div>`;
-  const subsSectionHTML = (!p.L && !p.S && subs.length) ? `
-    <h3>Младшие заместители (${subs.length})</h3>
+  const subsSectionHTML = (allowSubs && subs.length) ? `
+    <h3>${p.S ? "Заместители" : "Младшие заместители"} (${subs.length})</h3>
     <div class="subs-list">${subs.map(s => `
       <div class="sub-card${s.vrio ? " is-vrio" : ""}">
         ${ava({ g: s.g })}
@@ -3521,11 +3528,13 @@ function giveHTML(p) {
 
 function subsHTML(p) {
   const list = Array.isArray(p.subs) ? p.subs : [];
+  const lbl = p.S ? "Заместители" : "Младшие заместители";
+  const btnLbl = p.S ? "+ Добавить зама" : "+ Добавить мл. зама";
   return `
     <div class="fcard" style="margin-top:10px">
       <div class="fcard-h">
-        <h4>Младшие заместители (${list.length})</h4>
-        <button class="btn pri sm" type="button" data-sub-add>+ Добавить мл. зама</button>
+        <h4>${lbl} (${list.length})</h4>
+        <button class="btn pri sm" type="button" data-sub-add>${btnLbl}</button>
       </div>
       <p class="hint" style="margin:0 0 8px">Укажите имена, спецзвания и при необходимости отметьте <b>ВРИО</b> — плашка сразу появится в профиле заместителя.</p>
       ${list.length ? list.map((s, idx) => `
@@ -3558,7 +3567,7 @@ function renderPerson() {
   const p = cur(), el = $("pedit");
   if (!p) { el.innerHTML = '<p class="hint" style="padding:24px;text-align:center">Выберите человека слева или нажмите «+ Добавить».</p>'; return; }
   const c = counts(p);
-  const canSubs = !p.L && !p.S && !p.arch;
+  const canSubs = canHaveSubs(p);
   if (ST.pt === "subs" && !canSubs) ST.pt = "main";
   const subsCnt = Array.isArray(p.subs) ? p.subs.length : 0;
   el.innerHTML = `
@@ -3578,7 +3587,7 @@ function renderPerson() {
     </div>
     <div class="subtabs" role="tablist">
       <button type="button" role="tab" data-pt="main" aria-selected="${ST.pt === "main"}">Основное</button>
-      ${canSubs ? `<button type="button" role="tab" data-pt="subs" aria-selected="${ST.pt === "subs"}">Мл. замы <span class="n">${subsCnt}</span></button>` : ""}
+      ${canSubs ? `<button type="button" role="tab" data-pt="subs" aria-selected="${ST.pt === "subs"}">${p.S ? "Замы" : "Мл. замы"} <span class="n">${subsCnt}</span></button>` : ""}
       <button type="button" role="tab" data-pt="aw" aria-selected="${ST.pt === "aw"}">Награды <span class="n cn">${c.o + c.r}</span></button>
     </div>
     <div>${ST.pt === "main" ? mainHTML(p) : (ST.pt === "subs" ? subsHTML(p) : giveHTML(p))}</div>`;
@@ -3642,6 +3651,15 @@ $("pedit").addEventListener("input", e => {
     $("pedit").querySelector(".pt2 .mut").textContent = p.k + " · " + p.r;
     const mt = $("pedit").querySelector(".mob-bar-t"); if (mt) mt.textContent = p.n;
     renderList();
+    if (f === "r") {
+      const hasTab = !!$("pedit").querySelector('[data-pt="subs"]');
+      if (hasTab !== canHaveSubs(p)) {
+        const pos = t.selectionStart;
+        renderPerson();
+        const inp = $("pedit").querySelector('input[data-f="r"]');
+        if (inp) { inp.focus(); if (pos !== null) inp.setSelectionRange(pos, pos); }
+      }
+    }
   }
   mark();
 });
@@ -3685,8 +3703,8 @@ $("pedit").addEventListener("click", e => {
   }
   if (e.target.closest("[data-sub-add]")) {
     p.subs = Array.isArray(p.subs) ? p.subs : [];
-    p.subs.push({ id: uid(), n: "Новый мл. заместитель", k: "Майор КК", g: "f", vrio: false });
-    if (!p.L && !p.S) p.z = p.subs.length;
+    p.subs.push({ id: uid(), n: p.S ? "Новый заместитель" : "Новый мл. заместитель", k: "Майор КК", g: "f", vrio: false });
+    if (canHaveSubs(p)) p.z = p.subs.length;
     mark(); renderPerson();
     return;
   }
@@ -3704,7 +3722,7 @@ $("pedit").addEventListener("click", e => {
     const idx = +row.dataset.si;
     if (Array.isArray(p.subs) && idx >= 0) {
       p.subs.splice(idx, 1);
-      if (!p.L && !p.S) p.z = p.subs.length;
+      if (canHaveSubs(p)) p.z = p.subs.length;
       mark(); renderPerson();
     }
     return;
